@@ -1,6 +1,17 @@
 # 灰灯山庄 · 2D 非对称人机原型 v0.6.2
 
-在线试玩：<https://achenh.github.io/grey-lamp-manor-2d/>
+在线试玩（旧版）：<https://achenh.github.io/grey-lamp-manor-2d/>
+
+## 第二技术切片（推荐）
+
+在线试玩（桌面端与手机端）：<https://achenh.github.io/grey-lamp-manor-2d/2d-slice-02/>
+
+- 清爽 HUD，交互提示改为紧凑上下文胶囊；触屏端直接把当前操作写进主按钮。
+- 恶灵主动改写校验结果，不再使用第一版的随机校验占位。
+- 接入新版角色立绘和海报；修复 Bot 校验/定稿、木板自我封堵与窗边反复翻越。
+- 代码、规则和测试说明见 [`2d-slice-02/README.md`](2d-slice-02/README.md)。
+
+---
 
 也可以直接用现代浏览器打开 `index.html` 运行。无需安装依赖、无需启动本地服务器；图片均使用本地 `assets/` 资源。
 

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0c0b">
+<title>灰灯山庄 · 2D 单机技术切片 02</title>
+<link rel="stylesheet" href="css/style.css?v=slice02-1">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="灰灯山庄游戏画面"></canvas>
+  <div id="dangerVignette" class="danger-vignette"></div>
+
+  <div id="hud" class="hud hidden">
+    <div class="hud-left">
+      <div class="objective">
+        <span class="objective-label">真稿</span>
+        <div id="slots" class="slots" aria-label="正确提交进度"></div>
+      </div>
+      <div id="archiveStrip" class="archive-strip" aria-label="档案状态"></div>
+    </div>
+    <div class="timer-wrap">
+      <div class="timer-label">截稿</div>
+      <div id="timer" class="timer">10:00</div>
+    </div>
+    <div class="hud-right">
+      <div id="carry" class="carry">未携带</div>
+      <button id="helpBtn" class="icon-btn" type="button" aria-label="帮助" title="规则与操作">?</button>
+    </div>
+  </div>
+
+  <div id="contextDock" class="context-dock hidden" aria-live="polite">
+    <kbd id="promptKey">E</kbd>
+    <span id="promptText"></span>
+    <i id="promptProgress"></i>
+  </div>
+
+  <div id="toastLayer" aria-live="polite"></div>
+
+  <div id="mobileControls" class="mobile-controls hidden" aria-label="触屏操作区">
+    <div id="joystick" class="joystick" aria-label="移动摇杆">
+      <div id="joystickKnob" class="joystick-knob"></div>
+    </div>
+    <div class="touch-actions">
+      <button id="btnRotate" class="touch-btn small" type="button">转屏</button>
+      <button id="btnCancel" class="touch-btn small" type="button">取消</button>
+      <button id="btnDrop" class="touch-btn small" type="button">丢盘</button>
+      <button id="btnBoard" class="touch-btn" type="button">板窗</button>
+      <button id="btnInteract" class="touch-btn primary" type="button">交互</button>
+    </div>
+  </div>
+
+  <div id="rotateHint" class="rotate-hint">
+    <div class="rotate-card">
+      <b>建议横屏进入山庄</b>
+      <span id="rotateMessage">旋转手机后会自动切换；系统不允许自动旋转时，可以使用强制横屏布局。</span>
+      <div class="rotate-actions">
+        <button id="btnForceLandscapeLeft" class="btn primary" type="button">向左横屏</button>
+        <button id="btnForceLandscapeRight" class="btn" type="button">向右横屏</button>
+        <button id="btnRetryOrientation" class="btn ghost" type="button">重新检测</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="verifyModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="校验结果">
+    <div class="modal-card">
+      <div class="modal-eyebrow">校验终端 <b id="verifyTerminal"></b></div>
+      <h2>校验结果</h2>
+      <div class="verify-line">
+        <span id="verifyBadge" class="badge normal">正常</span>
+        <span class="recommend">推荐 <strong id="verifyRecommend">甲</strong></span>
+      </div>
+      <p id="verifyHint"></p>
+      <div class="modal-actions">
+        <button id="verifyClose" class="btn ghost" type="button">去定稿</button>
+        <button id="verifyRecheck" class="btn primary" type="button">复核 · 3 秒</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="submitModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="定稿">
+    <div class="modal-card">
+      <div class="modal-eyebrow">定稿终端 <b id="submitTerminal"></b> · 档案 <b id="submitArchive"></b></div>
+      <h2>选择提交文件</h2>
+      <div class="file-grid">
+        <button class="file-btn" type="button" data-side="JIA"><b>甲</b><span>文件甲</span></button>
+        <button class="file-btn" type="button" data-side="YI"><b>乙</b><span>文件乙</span></button>
+      </div>
+      <div id="submitProgress" class="progress hidden"><i id="submitBar"></i></div>
+      <p id="submitHint">提交需要 2 秒。被击倒会失败并掉落 U 盘。</p>
+      <div class="modal-actions">
+        <button id="submitCancel" class="btn ghost" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="规则与操作">
+    <div class="modal-card help-card">
+      <div class="modal-eyebrow">山庄手记</div>
+      <h2>规则与操作</h2>
+      <div class="help-grid">
+        <div><b>移动</b><span>WASD / 方向键</span></div>
+        <div><b>交互</b><span>E：拾取、破译、校验、藏柜</span></div>
+        <div><b>丢盘</b><span>Q</span></div>
+        <div><b>板窗</b><span>空格 / F：翻窗、放板</span></div>
+        <div><b>选稿</b><span>1 / 2：甲 / 乙</span></div>
+        <div><b>取消</b><span>Esc</span></div>
+        <div><b>调试</b><span>F1：显示档案真值</span></div>
+        <div><b>触屏</b><span>左下摇杆，右下按钮</span></div>
+      </div>
+      <div class="help-rules">
+        <p><b>目标</b> 截稿前提交三份不同档案的真稿。</p>
+        <p><b>校验</b> 异常结果可能被保持，也可能被反转。相信推荐、反选，或花 3 秒复核。</p>
+        <p><b>U 盘</b> 每名侦探最多携带一枚；倒地会掉落。毁盘和错稿只消耗时间，档案仍在原机器。</p>
+        <p><b>复活</b> 第二刀会倒地掉盘，约 8 秒后在客房满状态复活。</p>
+      </div>
+      <div class="modal-actions">
+        <button id="helpClose" class="btn primary" type="button">继续</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="startScreen" class="overlay start-overlay" aria-label="开始界面">
+    <div class="start-copy">
+      <div class="eyebrow">2D SINGLEPLAYER SLICE · 02</div>
+      <h1>灰灯<span>山庄</span></h1>
+      <p class="lead">截稿之前，把三份真稿交上去。</p>
+      <div class="start-facts">
+        <span><b>1</b> 恶灵</span>
+        <span><b>4</b> 侦探</span>
+        <span><b>3</b> 真稿</span>
+      </div>
+      <p class="start-desc">破译、取盘、校验、定稿。异常结果可能是陷阱，也可能真的被反转。</p>
+      <div class="duration-row" aria-label="截稿时长">
+        <span>截稿</span>
+        <button class="duration-btn" type="button" data-sec="420">7:00</button>
+        <button class="duration-btn active" type="button" data-sec="600">10:00</button>
+      </div>
+      <button id="startBtn" class="btn primary big" type="button">进入山庄</button>
+      <div class="start-controls desktop-only">WASD 移动 · E 交互 · Q 丢盘 · 空格 板窗 · 1 / 2 选稿 · Esc 取消</div>
+      <div class="start-controls mobile-only">左下摇杆移动 · 右下按钮交互</div>
+    </div>
+  </section>
+
+  <section id="endScreen" class="overlay end-overlay hidden" aria-label="结算">
+    <div class="end-card">
+      <div class="eyebrow">本局结果</div>
+      <h2 id="endTitle"></h2>
+      <p id="endSub" class="lead"></p>
+      <div id="endStats" class="end-grid"></div>
+      <button id="restartBtn" class="btn primary big" type="button">再来一局</button>
+    </div>
+  </section>
+</div>
+
+<script src="js/config-map.js?v=slice02-1"></script>
+<script src="js/pathfinding.js?v=slice02-1"></script>
+<script src="js/state.js?v=slice02-1"></script>
+<script src="js/actions.js?v=slice02-1"></script>
+<script src="js/ai.js?v=slice02-1"></script>
+<script src="js/render.js?v=slice02-1"></script>
+<script src="js/ui.js?v=slice02-1"></script>
+<script src="js/mobile.js?v=slice02-1"></script>
+<script src="js/main.js?v=slice02-1"></script>
+<script src="js/tests.js?v=slice02-1"></script>
+</body>
+</html>
