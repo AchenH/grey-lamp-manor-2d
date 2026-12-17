@@ -104,6 +104,7 @@ function botLockerGoal(s) {
 }
 
 function updateDetectiveAI(s, dt) {
+  s.vaultCooldown = Math.max(0, (s.vaultCooldown || 0) - dt);
   if (s.health === 'downed') { updateDowned(s, dt); return; }
   if (s.vault) { updateVault(s, dt); return; }
 
@@ -259,6 +260,7 @@ function updateDetectiveAI(s, dt) {
 function updateKillerAI(dt) {
   const k = game.killer;
   k.attackCooldown = Math.max(0, k.attackCooldown - dt);
+  k.vaultCooldown = Math.max(0, (k.vaultCooldown || 0) - dt);
   if (k.vault) { updateVault(k, dt); return; }
   if (k.stunUntil > game.elapsed) return;
   if (k.action) { updateAction(k, dt); return; }
@@ -316,7 +318,7 @@ function updateKillerAI(dt) {
   }
 
   const visible = game.survivors
-    .filter(s => s.health !== 'downed' && !s.hiddenIn)
+    .filter(s => s.health !== 'downed' && !s.hiddenIn && !isInGuest(s.x, s.y, 2))
     .map(s => {
       const d = dist(k.x, k.y, s.x, s.y);
       const sensed = d <= CONFIG.killerProximitySense || killerCanSeeSurvivor(k, s);
@@ -356,9 +358,38 @@ function updateKillerAI(dt) {
     goal = MAP.fleeNodes[patrolIndex] || { x: 900, y: 560 };
   }
 
-  if (goal && isInGuest(goal.x, goal.y, 4)) goal = { x: MAP.guest.doorX, y: MAP.guest.doorY };
+  if (goal && isInGuest(goal.x, goal.y, 4)) {
+    const door = MAP.guest;
+    if (dist(k.x, k.y, door.doorX, door.doorY) < 54) {
+      // 恶灵不能进客房；堵门一小段后放弃屋内目标，避免在门口空寻路。
+      k.lastKnown = null;
+      k.targetId = null;
+      goal = MAP.fleeNodes[Math.floor(game.elapsed / 5) % MAP.fleeNodes.length] || { x: 900, y: 560 };
+      k.path = [];
+      k.repath = 0;
+    } else {
+      goal = { x: door.doorX, y: door.doorY };
+    }
+  }
 
   k.repath -= dt;
   if (goal && (k.repath <= 0 || !k.path.length)) pathTo(k, goal.x, goal.y);
+  const beforeX = k.x, beforeY = k.y;
   followPath(k, dt, CONFIG.killerSpeed);
+
+  const actualMoved = Math.hypot(k.x - beforeX, k.y - beforeY) > .05;
+  if (goal && !actualMoved && !k.action && !k.vault && k.stunUntil <= game.elapsed) {
+    k.stuckTime = (k.stuckTime || 0) + dt;
+    if (k.stuckTime > .7) {
+      k.path = [];
+      k.repath = 0;
+    }
+    if (k.stuckTime > 2.2) {
+      const escapeGoal = MAP.fleeNodes[Math.floor(Math.random() * MAP.fleeNodes.length)] || { x: 900, y: 560 };
+      pathTo(k, escapeGoal.x, escapeGoal.y);
+      k.stuckTime = 0;
+    }
+  } else {
+    k.stuckTime = 0;
+  }
 }

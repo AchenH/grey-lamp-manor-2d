@@ -1,7 +1,7 @@
 'use strict';
 
 const CONFIG = {
-  rulesetId: 'grey-lamp-v2.4.1-mobile-orientation',
+  rulesetId: 'grey-lamp-v2.4.2-ai-art-hotfix',
   matchDurationSec: 600,
   durationOptions: [420, 600],
   requiredCorrect: 3,
@@ -66,12 +66,12 @@ const CONFIG = {
   },
   art: {
     detectives: [
-      'assets/characters/detective-1.png',
-      'assets/characters/detective-2.png',
-      'assets/characters/detective-3.png',
-      'assets/characters/detective-4.png'
+      'assets/characters/web/detective-1.png',
+      'assets/characters/web/detective-2.png',
+      'assets/characters/web/detective-3.png',
+      'assets/characters/web/detective-4.png'
     ],
-    killer: 'assets/characters/killer-ink.png'
+    killer: 'assets/characters/web/killer-ink.png'
   }
 };
 
