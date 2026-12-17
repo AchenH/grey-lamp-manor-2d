@@ -226,7 +226,14 @@ try {
   })()`);
   await sleep(350);
   const mobilePrompt = await evaluate(`({ primary: document.getElementById('btnInteract').textContent, contextDisplay: getComputedStyle(document.getElementById('contextDock')).display, hud: !document.getElementById('hud').classList.contains('hidden') })`);
-  console.log('MOBILE', JSON.stringify(mobileState), JSON.stringify(mobilePrompt));
+  // Real touch path: pointerdown/up on the primary button should pick up the staged U disk.
+  await evaluate(`(() => {
+    const btn = document.getElementById('btnInteract');
+    btn.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 7, bubbles: true, cancelable: true }));
+    btn.dispatchEvent(new PointerEvent('pointerup', { pointerId: 7, bubbles: true, cancelable: true }));
+  })()`);
+  const mobilePickup = await evaluate(`GreyLamp.game.survivors[0].diskId`);
+  console.log('MOBILE', JSON.stringify(mobileState), JSON.stringify(mobilePrompt), 'PICKUP', mobilePickup);
   await screenshot('08-mobile-game.png');
 
   // Portrait should surface the rotate hint instead of squeezing the controls.
