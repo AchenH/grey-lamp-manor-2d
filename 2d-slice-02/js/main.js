@@ -108,17 +108,21 @@ function updatePlayer(dt) {
 
   if (p.vault) { updateVault(p, dt); return; }
   if (p.hiddenIn) return;
-  if (p.action) { updateAction(p, dt); return; }
-  if (game.modal) return;
 
-  let dx = Input.moveX || 0, dy = Input.moveY || 0;
-  if (Input.keys.has('KeyW') || Input.keys.has('ArrowUp')) dy -= 1;
-  if (Input.keys.has('KeyS') || Input.keys.has('ArrowDown')) dy += 1;
-  if (Input.keys.has('KeyA') || Input.keys.has('ArrowLeft')) dx -= 1;
-  if (Input.keys.has('KeyD') || Input.keys.has('ArrowRight')) dx += 1;
-  const mag = Math.hypot(dx, dy);
-  if (mag > 1) { dx /= mag; dy /= mag; }
-  moveActor(p, dx, dy, CONFIG.detectiveSpeed, dt);
+  const move = getPlayerMoveInput();
+  if (p.action) {
+    // 读条中开始移动即可中断；如果读条开始时已经在走，先松开再走才触发。
+    if (!game.modal && CANCELABLE_ACTION_TYPES.includes(p.action.type)) {
+      if (p.action.startedMoving) {
+        if (!move.moving) p.action.startedMoving = false;
+      } else if (move.moving) {
+        cancelAction(p, '移动中断了读条。');
+      }
+    }
+    if (p.action) { updateAction(p, dt); return; }
+  }
+  if (game.modal) return;
+  if (move.moving) moveActor(p, move.dx, move.dy, CONFIG.detectiveSpeed, dt);
 }
 
 function update(dt) {
@@ -166,7 +170,8 @@ window.GreyLamp = {
     pickupDisk, dropCarriedDisk, tryVault, tryDropPallet, damageSurvivor,
     startKillerBreak, startKillerDestroy, startKillerRewrite, resolveSubmit,
     resolveVerifyResult, completeAction, update, enterLocker, exitLocker,
-    findLockerAction, findInteractionContext, findInteraction, killerCanSeePoint,
+    findLockerAction, findInteractionContext, findInteraction, hasOtherDecoder,
+    getPlayerMoveInput, pressPlayerInteract, killerCanSeePoint,
     hasLineOfSight, updateDetectiveAI, updateKillerAI, startKillerLockerAction,
     chooseRewriteMode, killerRewriteOpportunity
   }

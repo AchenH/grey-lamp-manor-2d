@@ -1,6 +1,22 @@
 'use strict';
 
 const Input = { keys: new Set(), eHeld: false, moveX: 0, moveY: 0 };
+const CANCELABLE_ACTION_TYPES = ['decode', 'reexport', 'verify', 'enterLocker'];
+
+function getPlayerMoveInput() {
+  let dx = Input.moveX || 0, dy = Input.moveY || 0;
+  if (Input.keys.has('KeyW') || Input.keys.has('ArrowUp')) dy -= 1;
+  if (Input.keys.has('KeyS') || Input.keys.has('ArrowDown')) dy += 1;
+  if (Input.keys.has('KeyA') || Input.keys.has('ArrowLeft')) dx -= 1;
+  if (Input.keys.has('KeyD') || Input.keys.has('ArrowRight')) dx += 1;
+  const mag = Math.hypot(dx, dy);
+  if (mag > 1) { dx /= mag; dy /= mag; }
+  return { dx, dy, moving: mag > .01 };
+}
+
+function hasOtherDecoder(archiveId, actor) {
+  return game.survivors.some(s => s !== actor && s.action?.type === 'decode' && s.action.archiveId === archiveId);
+}
 
 function circleRectHit(x, y, r, rect) {
   const cx = clamp(x, rect.x, rect.x + rect.w);
@@ -108,7 +124,9 @@ function findInteraction(actor) {
     if (disk && disk.state === 'on_machine') {
       consider(pos.x, pos.y - 26, { kind: 'pickup', disk, prompt: `取走档案 ${id} 的 U 盘` });
     } else if (!a.decoded) {
-      consider(pos.x, pos.y, { kind: 'decode', archiveId: id, duration: CONFIG.decodeTimeSec, prompt: `破译档案 ${id}` });
+      if (!hasOtherDecoder(id, actor)) {
+        consider(pos.x, pos.y, { kind: 'decode', archiveId: id, duration: CONFIG.decodeTimeSec, prompt: `破译档案 ${id}` });
+      }
     } else if (a.needsReexport && !disk) {
       consider(pos.x, pos.y, { kind: 'reexport', archiveId: id, duration: CONFIG.reexportTimeSec, prompt: `重新导出档案 ${id}` });
     }
@@ -265,7 +283,16 @@ function startKillerLockerAction(killer, locker, emptySearch = false) {
 }
 
 function startChannel(actor, target, hold = false, extra = {}) {
-  if (!target || target.duration == null) return;
+  if (!target || target.duration == null) return false;
+  if (target.kind === 'decode' && target.archiveId) {
+    if (hasOtherDecoder(target.archiveId, actor)) return false;
+  }
+  let duration = target.duration;
+  if (target.kind === 'decode' && target.archiveId && game.archives[target.archiveId]) {
+    const progress = game.archives[target.archiveId].decodeProgress || 0;
+    // 公共进度已经存在的部分不重复修；只补剩余时间。
+    duration = Math.max(.01, CONFIG.decodeTimeSec - progress);
+  }
   actor.action = {
     type: target.kind,
     archiveId: target.archiveId || null,
@@ -276,12 +303,14 @@ function startChannel(actor, target, hold = false, extra = {}) {
     side: extra.side || null,
     mode: extra.mode || null,
     elapsed: 0,
-    duration: target.duration,
+    duration,
     hold,
     tick: 0,
     hitApplied: false,
-    witnessed: !!extra.witnessed
+    witnessed: !!extra.witnessed,
+    startedMoving: false
   };
+  return true;
 }
 
 function cancelAction(actor, reason = '') {
@@ -323,7 +352,8 @@ function validateAction(a, actor) {
   if (actor.health === 'downed') return false;
   if (a.type === 'decode') {
     const ar = game.archives[a.archiveId], pos = MAP.machines[a.archiveId];
-    return ar && !ar.decoded && dist(actor.x, actor.y, pos.x, pos.y) <= CONFIG.interactRadius + 14;
+    return ar && !ar.decoded && !hasOtherDecoder(a.archiveId, actor) &&
+      dist(actor.x, actor.y, pos.x, pos.y) <= CONFIG.interactRadius + 14;
   }
   if (a.type === 'reexport') {
     const ar = game.archives[a.archiveId], pos = MAP.machines[a.archiveId];
@@ -679,6 +709,10 @@ function updateAction(actor, dt) {
   if (a.type === 'decode') {
     const ar = game.archives[a.archiveId];
     ar.decodeProgress = Math.min(CONFIG.decodeTimeSec, ar.decodeProgress + dt);
+    if (ar.decodeProgress >= CONFIG.decodeTimeSec - 1e-6) {
+      completeAction(actor);
+      return;
+    }
   }
   if (a.type === 'attack' && !a.hitApplied && a.elapsed >= CONFIG.attackWindupSec) {
     a.hitApplied = true;
@@ -715,7 +749,14 @@ function pressPlayerInteract() {
     AudioSys.click();
     return;
   }
-  if (p.action) return;
+  if (p.action) {
+    // 再次按 E（或触屏主按钮）可以主动中断当前读条。
+    if (CANCELABLE_ACTION_TYPES.includes(p.action.type)) {
+      cancelAction(p, '你停止了当前读条。');
+      AudioSys.click();
+    }
+    return;
+  }
 
   const context = findInteractionContext(p);
   if (!context) return;
@@ -724,5 +765,6 @@ function pressPlayerInteract() {
   else if (context.kind === 'pickup') pickupDisk(p, context.disk);
   else if (context.kind === 'submit') openSubmitModal(context.terminalId, context.archiveId);
   else startChannel(p, context, false);
+  if (p.action) p.action.startedMoving = getPlayerMoveInput().moving;
   AudioSys.click();
 }

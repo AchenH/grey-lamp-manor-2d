@@ -167,6 +167,34 @@ try {
   const pauseAfter = await evaluate('GreyLamp.game.paused');
   console.log('HELP', JSON.stringify({ pauseBefore, pauseAfter, pausedTimeDelta: timePause - timePauseAfter }));
 
+  // Repair UX regression: joining at shared 50% only needs the remaining 30s, and E cancels.
+  await evaluate(`(() => {
+    GreyLamp.startMatch();
+    const g = GreyLamp.game, p = g.survivors[0];
+    g.killer.stunUntil = 9999;
+    g.archives.C.decodeProgress = 30;
+    p.x = MAP.machines.C.x; p.y = MAP.machines.C.y + 60;
+  })()`);
+  await sleep(200);
+  await pressKey('KeyE', 'e');
+  await sleep(200);
+  const repairStart = await evaluate(`(() => {
+    const g = GreyLamp.game, p = g.survivors[0];
+    return {
+      action: p.action?.type, duration: p.action?.duration,
+      progress: Math.round(g.archives.C.decodeProgress * 10) / 10,
+      key: document.getElementById('promptKey').textContent,
+      prompt: document.getElementById('promptText').textContent
+    };
+  })()`);
+  await pressKey('KeyE', 'e');
+  await sleep(150);
+  const repairCancel = await evaluate(`(() => {
+    const g = GreyLamp.game, p = g.survivors[0];
+    return { action: p.action, progress: Math.round(g.archives.C.decodeProgress * 10) / 10 };
+  })()`);
+  console.log('REPAIR_UX', JSON.stringify(repairStart), 'CANCEL', JSON.stringify(repairCancel));
+
   // Run a fresh full AI match synchronously to exercise bots and the killer rewrite loop.
   const aiRun = await evaluate(`(() => {
     GreyLamp.startMatch();

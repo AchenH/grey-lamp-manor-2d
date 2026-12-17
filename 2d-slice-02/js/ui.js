@@ -184,6 +184,13 @@ function actionText(a) {
   return ACTION_TEXT[a.type] || '读条中';
 }
 
+function actionProgress(p) {
+  const a = p?.action;
+  if (!a) return 0;
+  if (a.type === 'decode') return clamp((game.archives[a.archiveId]?.decodeProgress || 0) / CONFIG.decodeTimeSec, 0, 1);
+  return clamp(a.elapsed / a.duration, 0, 1);
+}
+
 function contextFor(p) {
   if (p.health === 'downed') {
     return {
@@ -194,9 +201,11 @@ function contextFor(p) {
   if (p.hiddenIn) return { key: 'E', text: '离开柜子', progress: 0 };
   if (p.vault) return { key: '…', text: '翻越', progress: p.vault.t / p.vault.duration };
   if (p.action) {
+    const cancelable = CANCELABLE_ACTION_TYPES.includes(p.action.type);
     return {
-      key: '…', text: actionText(p.action),
-      progress: p.action.elapsed / p.action.duration
+      key: cancelable ? 'E' : 'Esc',
+      text: cancelable ? `取消 · ${actionText(p.action)}` : actionText(p.action),
+      progress: actionProgress(p)
     };
   }
   const context = findInteractionContext(p);
@@ -220,7 +229,7 @@ function mobileActionLabel(p) {
   if (p.health === 'downed') return '倒地';
   if (p.hiddenIn) return '离开';
   if (p.vault) return '翻越';
-  if (p.action) return SHORT_ACTION[p.action.type] || '交互';
+  if (p.action) return CANCELABLE_ACTION_TYPES.includes(p.action.type) ? '取消' : (SHORT_ACTION[p.action.type] || '交互');
   const context = findInteractionContext(p);
   if (context?.kind === 'enterLocker') return '藏柜';
   if (context?.kind === 'exitLocker') return '离开';
@@ -280,7 +289,7 @@ function updateHUD() {
   if (ui.btnInteract && ui.btnInteract.textContent !== label) ui.btnInteract.textContent = label;
   let progress = 0;
   if (p.health === 'downed') progress = 1 - p.downTimer / CONFIG.reviveDelaySec;
-  else if (p.action) progress = p.action.elapsed / p.action.duration;
+  else if (p.action) progress = actionProgress(p);
   ui.btnInteract?.style.setProperty('--p', clamp(progress, 0, 1).toFixed(3));
 
   if (game.modal === 'submit' && p.action?.type === 'submit') {

@@ -94,6 +94,48 @@
       completeAction(s2);
       assert('重新导出生成新 U 盘', g.disks.C?.state === 'on_machine' && g.archives.C.needsReexport === false);
 
+      // Shared decode progress, single decoder, player interrupt.
+      g = fresh(); g.archives.C.decodeProgress = 45;
+      const dec1 = g.survivors[1], dec2 = g.survivors[2];
+      dec1.x = MAP.machines.C.x; dec1.y = MAP.machines.C.y + 60;
+      dec2.x = MAP.machines.C.x + 1; dec2.y = MAP.machines.C.y + 60;
+      const decodeTarget = { kind: 'decode', archiveId: 'C', duration: CONFIG.decodeTimeSec };
+      assert('共享进度按剩余时间起算', startChannel(dec1, decodeTarget, false) && Math.abs(dec1.action.duration - 15) < .001);
+      assert('同一机器同一时间只允许一名破译者', startChannel(dec2, decodeTarget, false) === false && dec2.action === null);
+      updateAction(dec1, 14.9);
+      assert('剩余时间未结束前不提前完成', !g.archives.C.decoded && dec1.action !== null);
+      updateAction(dec1, .2);
+      assert('公共进度修满立即完成并弹出 U 盘', g.archives.C.decoded && dec1.action === null && g.disks.C?.state === 'on_machine');
+
+      g = fresh(); Input.keys.clear(); Input.moveX = 0; Input.moveY = 0;
+      const player = g.survivors[0];
+      player.x = MAP.machines.C.x; player.y = MAP.machines.C.y + 60;
+      pressPlayerInteract();
+      assert('玩家按 E 开始破译', player.action?.type === 'decode');
+      updatePlayer(.2);
+      const progressBeforeCancel = g.archives.C.decodeProgress;
+      pressPlayerInteract();
+      assert('玩家再按 E 可中断破译并保留进度', player.action === null && progressBeforeCancel > 0 && g.archives.C.decodeProgress === progressBeforeCancel);
+      pressPlayerInteract();
+      Input.keys.add('KeyW');
+      updatePlayer(.2);
+      assert('玩家移动也能中断破译', player.action === null && g.archives.C.decodeProgress === progressBeforeCancel);
+      Input.keys.delete('KeyW');
+
+      g = fresh();
+      assert('C/D/E 机器与下方书架的通道已拓宽', ['C', 'D', 'E'].every(id => {
+        const m = MAP.machines[id];
+        const shelf = MAP.obstacles.find(o => o.kind === 'shelf' && o.y > m.y && o.x <= m.x && o.x + o.w >= m.x);
+        return shelf && shelf.y - (m.y + 23) >= 55;
+      }));
+      assert('C/D/E 机器前通道在寻路网格中开放', ['C', 'D', 'E'].every(id => {
+        const m = MAP.machines[id];
+        const shelf = MAP.obstacles.find(o => o.kind === 'shelf' && o.y > m.y && o.x <= m.x && o.x + o.w >= m.x);
+        const cy = (m.y + 23 + shelf.y) / 2;
+        const cell = PathGrid.worldToCell(m.x, cy);
+        return !PathGrid.isBlocked(cell.cx, cell.cy);
+      }));
+
       // Down / drop / revive
       g = fresh(); const victim = g.survivors[1];
       victim.x = 900; victim.y = 560; giveDisk(victim, 'A');

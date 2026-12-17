@@ -157,9 +157,10 @@ const MAP = {
   obstacles: [
     { x: 410, y: 148, w: 80, h: 14, kind: 'shelf' }, { x: 530, y: 148, w: 80, h: 14, kind: 'shelf' },
     { x: 1190, y: 148, w: 80, h: 14, kind: 'shelf' }, { x: 1310, y: 148, w: 80, h: 14, kind: 'shelf' },
-    { x: 410, y: 636, w: 200, h: 14, kind: 'shelf' },
-    { x: 800, y: 636, w: 200, h: 14, kind: 'shelf' },
-    { x: 1190, y: 636, w: 200, h: 14, kind: 'shelf' },
+    // C/D/E 机器下方的书架留出足够通道，避免形成恶灵进不去的窄缝。
+    { x: 410, y: 660, w: 200, h: 14, kind: 'shelf' },
+    { x: 800, y: 660, w: 200, h: 14, kind: 'shelf' },
+    { x: 1190, y: 660, w: 200, h: 14, kind: 'shelf' },
     { x: 810, y: 310, w: 180, h: 34, kind: 'table' },
     { x: 760, y: 930, w: 280, h: 16, kind: 'shelf' },
     // 侧院箱堆：拉长板区并提供短视野遮挡。
