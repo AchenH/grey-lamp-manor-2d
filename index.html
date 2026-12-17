@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#100f0e">
+<title>灰灯山庄 · 非对称人机原型</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+  <div id="dangerVignette"></div>
+
+  <div id="hud" class="hud hidden">
+    <div class="hud-block left">
+      <div class="slots" id="slots"></div>
+      <div class="archive-strip" id="archiveStrip"></div>
+      <div class="survivor-list" id="survivorList"></div>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-label">截稿倒计时</div>
+      <div class="timer" id="timer">10:00</div>
+      <div class="killer-state" id="killerState">污身正在巡游</div>
+    </div>
+
+    <div class="hud-block right">
+      <div class="carry" id="carry">未携带 U 盘</div>
+      <div class="stats" id="stats"></div>
+      <div class="mini-help">E 交互/藏柜 · Q 丢盘 · 空格/F 翻窗放板</div>
+    </div>
+  </div>
+
+  <div id="prompt" class="prompt hidden">
+    <div class="prompt-row"><kbd id="promptKey">E</kbd><span id="promptText"></span></div>
+    <div class="prompt-progress"><i id="promptBar"></i></div>
+  </div>
+  <div id="toastLayer"></div>
+
+  <div id="mobileControls" class="mobile-controls hidden" aria-label="触屏操作区">
+    <div id="joystick" class="joystick" aria-label="移动摇杆">
+      <div id="joystickKnob" class="joystick-knob"></div>
+    </div>
+    <div class="touch-actions">
+      <button id="btnCancel" class="touch-btn small" type="button">取消</button>
+      <button id="btnDrop" class="touch-btn small" type="button">丢盘</button>
+      <button id="btnBoard" class="touch-btn" type="button">板窗</button>
+      <button id="btnInteract" class="touch-btn primary" type="button">交互</button>
+    </div>
+  </div>
+  <div id="rotateHint" class="rotate-hint">
+    <div class="rotate-card">
+      <b>建议横屏进入山庄</b>
+      <span>旋转手机后将自动使用大屏与触屏按键</span>
+    </div>
+  </div>
+
+  <div id="verifyModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-kicker">校验终端 <b id="verifyTerminal"></b></div>
+      <h2>校验结果</h2>
+      <div id="verifyBadge" class="badge normal">正常</div>
+      <div class="recommend">推荐文件：<strong id="verifyRecommend"></strong></div>
+      <p id="verifyHint"></p>
+      <div class="modal-actions">
+        <button id="verifyRecheck" class="btn ghost">复核（3秒）</button>
+        <button id="verifyClose" class="btn primary">前往定稿</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="submitModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-kicker">定稿终端 <b id="submitTerminal"></b> · 档案 <b id="submitArchive"></b></div>
+      <h2>选择定稿文件</h2>
+      <div class="file-grid">
+        <button class="file-btn" data-side="JIA"><b>甲</b><span>提交文件甲</span></button>
+        <button class="file-btn" data-side="YI"><b>乙</b><span>提交文件乙</span></button>
+      </div>
+      <div class="progress hidden" id="submitProgress"><i id="submitBar"></i></div>
+      <p id="submitHint">提交读条 2 秒，被击倒会失败并掉落 U 盘；提交后当前 U 盘消耗。</p>
+      <div class="modal-actions"><button id="submitCancel" class="btn ghost">取消</button></div>
+    </div>
+  </div>
+
+  <div id="startScreen" class="overlay start-overlay">
+    <div class="poster-side" aria-hidden="true"></div>
+    <div class="paper-panel start-panel">
+      <div class="eyebrow">灰灯山庄 · 2D 非对称人机原型</div>
+      <h1>灰灯山庄</h1>
+      <p class="lead">在截稿前提交三份不同真稿。利用窗户、木板和柜子牵制污身；当面进柜会被它看见并直接拽出。队友会破译、取盘、校验和定稿，被两刀击倒后掉盘，8 秒后在客房复活。</p>
+      <div class="rule-grid">
+        <div><b>3 份真稿</b><span>A/B 开局可取，C/D/E 需破译。</span></div>
+        <div><b>板窗与柜子</b><span>空格放板/翻窗；E 藏柜，被目击会被拽出。</span></div>
+        <div><b>随机校验</b><span>终端变色代表触发干扰，不变色为正常。</span></div>
+        <div><b>手机可玩</b><span>手机打开自动启用横屏大屏、虚拟摇杆和触屏按键。</span></div>
+      </div>
+      <div class="duration-row">
+        <span>截稿时长</span>
+        <button class="duration-btn" data-sec="420">7:00 旧表</button>
+        <button class="duration-btn active" data-sec="600">10:00 暂定</button>
+      </div>
+      <div class="controls">
+        <span><kbd>WASD</kbd>移动</span>
+        <span><kbd>E</kbd>破译/拾取/校验/藏柜</span>
+        <span><kbd>Q</kbd>丢盘</span>
+        <span><kbd>空格</kbd>/<kbd>F</kbd>翻窗/放板</span>
+        <span><kbd>1</kbd><kbd>2</kbd>选稿</span>
+        <span><kbd>Esc</kbd>取消</span>
+        <span><kbd>F1</kbd>调试</span>
+      </div>
+      <button id="startBtn" class="btn big">进入山庄</button>
+      <p class="fine">本版无角色技能、无附身轮换、无处决永久死亡；恶灵不携带/提交 U 盘，校验干扰由装置随机触发。</p>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="paper-panel end-panel">
+      <div class="eyebrow">本局结算</div>
+      <h2 id="endTitle"></h2>
+      <p class="lead" id="endSub"></p>
+      <div class="end-grid" id="endStats"></div>
+      <button id="restartBtn" class="btn big">重新开局</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config-map.js"></script>
+<script src="js/pathfinding.js"></script>
+<script src="js/state.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

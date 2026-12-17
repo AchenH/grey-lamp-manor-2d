@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灰灯山庄 · 截稿原型</title>
+<style>
+  :root{
+    --paper:#ece7da;
+    --paper-dim:rgba(236,231,218,.62);
+    --ink:#151515;
+    --panel:rgba(24,23,21,.92);
+    --line:rgba(236,231,218,.22);
+    --teal:#4e8c8a;
+    --purple:#7a6fb0;
+    --gold:#c79a3a;
+    --red:#b33a3a;
+    --green:#5f7f68;
+  }
+  *{box-sizing:border-box}
+  html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#11100f;color:var(--paper);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;user-select:none}
+  #app{position:fixed;inset:0}
+  #game{display:block;width:100vw;height:100vh;background:#201f1c}
+  #app::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 50% 46%,transparent 48%,rgba(0,0,0,.34) 100%)}
+  .hidden{display:none !important}
+  kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;
+    border:1px solid rgba(236,231,218,.32);border-bottom-width:3px;border-radius:6px;background:rgba(236,231,218,.09);
+    color:var(--paper);font:700 12px/1 "Microsoft YaHei",sans-serif}
+
+  /* ===== HUD ===== */
+  .hud{position:absolute;inset:0;pointer-events:none;z-index:5}
+  .hud-block{position:absolute;top:16px;display:flex;flex-direction:column;gap:9px;max-width:34vw}
+  .hud-block.left{left:18px}
+  .hud-block.right{right:18px;align-items:flex-end;text-align:right}
+  .slots{display:flex;gap:8px}
+  .slot{width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:rgba(18,17,16,.72);
+    display:flex;align-items:center;justify-content:center;font:700 22px/1 KaiTi,STKaiti,SimSun,serif;color:rgba(236,231,218,.28)}
+  .slot.done{background:linear-gradient(145deg,rgba(199,154,58,.92),rgba(116,82,24,.92));color:#17120a;
+    border-color:rgba(255,230,166,.65);box-shadow:0 0 18px rgba(199,154,58,.28)}
+  .archive-strip{display:flex;flex-wrap:wrap;gap:5px;max-width:430px}
+  .chip{font-size:12px;line-height:1;padding:6px 8px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(18,17,16,.68);color:var(--paper-dim);white-space:nowrap}
+  .chip.ready,.chip.carry{color:#f3e7c8;border-color:rgba(230,217,184,.45)}
+  .chip.drop{color:#ffd98a;border-color:rgba(255,190,88,.5)}
+  .chip.decode{color:#9ed4d1;border-color:rgba(78,140,138,.5)}
+  .chip.reexport{color:#ffaaa8;border-color:rgba(179,58,58,.55)}
+  .chip.done{color:#1b1508;background:rgba(199,154,58,.86);border-color:transparent;font-weight:700}
+  .timer-wrap{position:absolute;top:12px;left:50%;transform:translateX(-50%);text-align:center;
+    padding:8px 26px 10px;border:1px solid var(--line);border-radius:0 0 16px 16px;background:rgba(18,17,16,.76);
+    box-shadow:0 10px 30px rgba(0,0,0,.22)}
+  .timer-label{font-size:11px;letter-spacing:.22em;color:var(--paper-dim)}
+  .timer{font:800 34px/1.18 ui-monospace,Consolas,"Courier New",monospace;letter-spacing:.04em}
+  .timer.urgent{color:#ff7770;animation:pulse 1s infinite}
+  @keyframes pulse{50%{text-shadow:0 0 18px rgba(179,58,58,.8);transform:scale(1.04)}}
+  .carry{padding:8px 12px;border-radius:10px;background:rgba(18,17,16,.72);border:1px solid var(--line);font-size:13px}
+  .carry.has{border-color:rgba(230,217,184,.5);color:#f5e8c9}
+  .stats{font-size:12px;color:var(--paper-dim);padding:7px 10px;border-radius:9px;background:rgba(18,17,16,.55)}
+
+  .prompt{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:6;min-width:280px;max-width:70vw;
+    padding:11px 16px 12px;border:1px solid var(--line);border-radius:13px;background:rgba(17,16,15,.86);
+    box-shadow:0 12px 34px rgba(0,0,0,.35);text-align:center}
+  .prompt-row{display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px}
+  .prompt-progress{height:5px;margin-top:9px;border-radius:99px;background:rgba(236,231,218,.13);overflow:hidden}
+  .prompt-progress i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--teal),#9ed4d1)}
+
+  #toastLayer{position:absolute;inset:0;pointer-events:none;z-index:8;display:flex;flex-direction:column;
+    align-items:center;gap:10px;padding-top:118px}
+  .toast{max-width:min(620px,86vw);padding:12px 18px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(18,17,16,.88);box-shadow:0 14px 36px rgba(0,0,0,.36);text-align:center;animation:toastIn .22s ease-out}
+  .toast b{display:block;font-size:16px;margin-bottom:3px}
+  .toast span{font-size:13px;color:var(--paper-dim)}
+  .toast.good{border-color:rgba(127,201,164,.55)} .toast.good b{color:#a9e2c2}
+  .toast.bad{border-color:rgba(255,110,104,.65);background:rgba(55,18,17,.92)} .toast.bad b{color:#ff9a94}
+  .toast.gold{border-color:rgba(199,154,58,.6)} .toast.gold b{color:#f0cc78}
+  .toast.fade{opacity:0;transform:translateY(-8px);transition:.35s}
+  @keyframes toastIn{from{opacity:0;transform:translateY(-10px)}}
+
+  /* ===== Panels ===== */
+  .overlay{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:
+      radial-gradient(circle at 18% 12%,rgba(0,0,0,.5),transparent 30%),
+      radial-gradient(circle at 82% 82%,rgba(0,0,0,.55),transparent 34%),
+      rgba(13,12,11,.68);backdrop-filter:blur(3px)}
+  .paper-panel{width:min(880px,94vw);max-height:94vh;overflow:auto;padding:38px 44px 34px;border:1px solid rgba(236,231,218,.28);
+    border-radius:18px;background:
+      linear-gradient(rgba(34,32,29,.94),rgba(24,23,21,.96)),
+      repeating-linear-gradient(0deg,transparent 0 28px,rgba(236,231,218,.035) 29px);
+    box-shadow:0 30px 90px rgba(0,0,0,.62);position:relative}
+  .paper-panel::before{content:"";position:absolute;inset:9px;border:1px solid rgba(236,231,218,.1);border-radius:12px;pointer-events:none}
+  .eyebrow{font-size:12px;letter-spacing:.24em;color:#b9aa83;text-transform:uppercase;margin-bottom:8px}
+  h1{margin:0;font:900 clamp(52px,9vw,96px)/1.02 KaiTi,STKaiti,"SimSun",serif;letter-spacing:.08em;
+    color:#f0e8d5;text-shadow:0 5px 0 rgba(0,0,0,.28),0 0 34px rgba(199,154,58,.12)}
+  h2{margin:4px 0 12px;font:800 34px/1.2 KaiTi,STKaiti,"SimSun",serif}
+  .lead{margin:16px 0 24px;max-width:720px;color:var(--paper-dim);font-size:15px;line-height:1.8}
+  .rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+  .rule-grid div{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(236,231,218,.055)}
+  .rule-grid b{display:block;color:#f1dfb4;margin-bottom:6px}.rule-grid span{font-size:12px;color:var(--paper-dim);line-height:1.5}
+  .duration-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:18px 0}
+  .duration-row>span{font-size:13px;color:var(--paper-dim);margin-right:4px}
+  .duration-btn,.file-btn,.btn{font-family:inherit;color:var(--paper);cursor:pointer;border:1px solid var(--line);
+    background:rgba(236,231,218,.08);border-radius:10px;padding:9px 14px;transition:.15s}
+  .duration-btn:hover,.file-btn:hover,.btn:hover{background:rgba(236,231,218,.15);border-color:rgba(236,231,218,.42)}
+  .duration-btn.active{background:rgba(199,154,58,.9);border-color:#e5c574;color:#1c1507;font-weight:800}
+  .controls{display:flex;flex-wrap:wrap;gap:10px 18px;margin:18px 0 26px;font-size:12px;color:var(--paper-dim)}
+  .controls span{display:flex;align-items:center;gap:7px}
+  .btn.big{width:100%;padding:15px 20px;font-size:18px;font-weight:800;letter-spacing:.18em;border-radius:13px;
+    background:linear-gradient(135deg,#d6ad55,#9a6e22);color:#171107;border-color:#f0d184;box-shadow:0 12px 30px rgba(199,154,58,.22)}
+  .btn.big:hover{filter:brightness(1.08);background:linear-gradient(135deg,#e3bd68,#aa7b28)}
+  .fine{margin:14px 0 0;font-size:12px;line-height:1.7;color:rgba(236,231,218,.42);text-align:center}
+
+  .modal{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;
+    background:rgba(8,8,7,.56);backdrop-filter:blur(2px);padding:20px}
+  .modal-card{width:min(460px,94vw);padding:26px 28px 24px;border-radius:16px;border:1px solid rgba(236,231,218,.28);
+    background:linear-gradient(160deg,rgba(38,36,32,.97),rgba(20,19,18,.98));box-shadow:0 28px 80px rgba(0,0,0,.6)}
+  .modal-kicker{font-size:12px;letter-spacing:.16em;color:var(--paper-dim)}
+  .badge{display:inline-flex;margin:8px 0 12px;padding:7px 11px;border-radius:999px;font-size:13px;font-weight:800;
+    border:1px solid var(--line);background:rgba(236,231,218,.08)}
+  .badge.normal{color:#b9e7cf;border-color:rgba(127,201,164,.5);background:rgba(95,127,104,.22)}
+  .badge.abnormal{color:#ffb0aa;border-color:rgba(255,96,88,.62);background:rgba(179,58,58,.25);animation:pulse 1.2s infinite}
+  .recommend{font-size:18px;margin:8px 0 10px}.recommend strong{color:#f2d184;font-size:25px;margin-left:6px}
+  #verifyHint,#submitHint{font-size:13px;line-height:1.75;color:var(--paper-dim);margin:8px 0 18px}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .btn.primary{background:rgba(199,154,58,.9);color:#1a1306;border-color:#e2c371;font-weight:800}
+  .btn.ghost{background:rgba(236,231,218,.07)}
+  .file-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .file-btn{padding:18px 10px;display:flex;flex-direction:column;gap:7px;align-items:center}
+  .file-btn b{font:900 30px/1 KaiTi,serif}.file-btn span{font-size:12px;color:var(--paper-dim)}
+  .file-btn:disabled{opacity:.45;cursor:not-allowed}
+  .progress{height:9px;border-radius:99px;background:rgba(236,231,218,.13);overflow:hidden;margin:12px 0}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffe09a)}
+  .end-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 26px}
+  .end-grid div{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(236,231,218,.055);text-align:center}
+  .end-grid b{display:block;font:800 24px/1.2 ui-monospace,Consolas,monospace;color:#f0d184}
+  .end-grid span{display:block;margin-top:5px;font-size:12px;color:var(--paper-dim)}
+  @media (max-width:760px){
+    .paper-panel{padding:28px 22px}.rule-grid,.end-grid{grid-template-columns:1fr}
+    .hud-block.left{max-width:46vw}.archive-strip{display:none}.hud-block.right{max-width:42vw}
+    .timer{font-size:26px}.slot{width:36px;height:36px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hud hidden">
+    <div class="hud-block left">
+      <div class="slots" id="slots"></div>
+      <div class="archive-strip" id="archiveStrip"></div>
+    </div>
+    <div class="timer-wrap">
+      <div class="timer-label">截稿倒计时</div>
+      <div class="timer" id="timer">10:00</div>
+    </div>
+    <div class="hud-block right">
+      <div class="carry" id="carry">未携带 U 盘</div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+
+  <div id="prompt" class="prompt hidden">
+    <div class="prompt-row"><kbd id="promptKey">E</kbd><span id="promptText"></span></div>
+    <div class="prompt-progress"><i id="promptBar"></i></div>
+  </div>
+  <div id="toastLayer"></div>
+
+  <div id="verifyModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-kicker">校验终端 <b id="verifyTerminal">V1</b></div>
+      <h2>校验结果</h2>
+      <div id="verifyBadge" class="badge normal">正常</div>
+      <div class="recommend">推荐文件：<strong id="verifyRecommend">甲</strong></div>
+      <p id="verifyHint"></p>
+      <div class="modal-actions">
+        <button id="verifyRecheck" class="btn ghost">复核（3秒）</button>
+        <button id="verifyClose" class="btn primary">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="submitModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-kicker">定稿终端 <b id="submitTerminal">S1</b> · 档案 <b id="submitArchive">A</b></div>
+      <h2>选择定稿文件</h2>
+      <div class="file-grid">
+        <button class="file-btn" data-side="JIA"><b>甲</b><span>提交文件甲</span></button>
+        <button class="file-btn" data-side="YI"><b>乙</b><span>提交文件乙</span></button>
+      </div>
+      <div class="progress hidden" id="submitProgress"><i id="submitBar"></i></div>
+      <p id="submitHint">提交读条 2 秒，完成瞬间才判定；提交后当前 U 盘消耗，不能在同一枚盘上改选。</p>
+      <div class="modal-actions">
+        <button id="submitCancel" class="btn ghost">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="startScreen" class="overlay">
+    <div class="paper-panel">
+      <div class="eyebrow">灰灯山庄 · 2D 人机技术实践切片</div>
+      <h1>灰灯山庄</h1>
+      <p class="lead">截稿之前，带 U 盘穿过未写完的山庄：破译档案、读取校验建议、在定稿终端提交三份不同真稿。错误提交会扣去 10 秒，并必须回原机重新导出。</p>
+      <div class="rule-grid">
+        <div><b>3 份真稿</b><span>完成三份不同档案的正确定稿即获胜。</span></div>
+        <div><b>5 份档案</b><span>A、B 开局可取；C、D、E 需各破译 60 秒。</span></div>
+        <div><b>随机校验</b><span>装置高概率触发干扰并变色；不变色即未触发改写。</span></div>
+      </div>
+      <div class="duration-row">
+        <span>截稿时长</span>
+        <button class="duration-btn" data-sec="420">7:00 旧表</button>
+        <button class="duration-btn active" data-sec="600">10:00 暂定</button>
+      </div>
+      <div class="controls">
+        <span><kbd>WASD</kbd>/方向键移动</span>
+        <span><kbd>E</kbd>交互 / 按住读条</span>
+        <span><kbd>Q</kbd>丢盘</span>
+        <span><kbd>1</kbd><kbd>2</kbd>选择甲/乙</span>
+        <span><kbd>Esc</kbd>取消 / 关闭</span>
+        <span><kbd>F1</kbd>调试信息</span>
+        <span><kbd>M</kbd>静音</span>
+      </div>
+      <button id="startBtn" class="btn big">进入山庄</button>
+      <p class="fine">当前为 M0+M1 单人侦探规则切片：包含大地图、开始界面、破译/取盘/丢盘/重导、随机校验与定稿胜负；暂未包含恶灵、侦探 Bot、倒地复活和队友交接。</p>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="paper-panel" style="width:min(620px,94vw)">
+      <div class="eyebrow">本局结算</div>
+      <h2 id="endTitle">侦探胜利</h2>
+      <p class="lead" id="endSub" style="margin-top:4px"></p>
+      <div class="end-grid" id="endStats"></div>
+      <button id="restartBtn" class="btn big">重新开局</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   1. CONFIG：所有首测数值集中在此
+   ========================================================= */
+const CONFIG = {
+  rulesetId: 'grey-lamp-m0m1-random-verify-v1.0',
+  matchDurationSec: 600,
+  durationOptions: [420, 600],
+  requiredCorrect: 3,
+  archiveIds: ['A', 'B', 'C', 'D', 'E'],
+  initialUnlocked: ['A', 'B'],
+
+  decodeTimeSec: 60,
+  reexportTimeSec: 8,
+  verifyTimeSec: 3,
+  submitTimeSec: 2,
+  wrongSubmitPenaltySec: 10,
+  carryLimit: 1,
+
+  playerSpeed: 232,
+  playerRadius: 13,
+  interactRadius: 66,
+
+  // 人机版校验：每次校验独立随机。变色只表示“触发干扰”，不泄露具体模式。
+  verifyTriggerChance: 0.72,
+  verifyReverseChanceGivenTrigger: 0.5,
+
+  urgentTimeSec: 60,
+  terminalAlertFloatSec: 2.4,
+
+  world: { w: 1600, h: 1040, wall: 24 },
+  colors: {
+    paper: '#ece7da',
+    paperDim: 'rgba(236,231,218,.62)',
+    floor: '#262522',
+    wall: '#141312',
+    obstacle: '#181715',
+    obstacleLine: '#403a31',
+    guest: '#5f7f68',
+    machine: '#315f5e',
+    machineLine: '#6fb7b3',
+    verify: '#5b518f',
+    verifyLine: '#a79bff',
+    danger: '#963434',
+    dangerLine: '#ff7770',
+    submit: '#8a6727',
+    submitLine: '#e0b95c',
+    disk: '#e6d9b8',
+    player: '#6fa8dc'
+  }
+};
+
+/* =========================================================
+   2. 地图数据：开放房间 + 矩形碰撞体，坐标为逻辑像素
+   ========================================================= */
+const W = CONFIG.world.w;
+const H = CONFIG.world.h;
+const WALL = CONFIG.world.wall;
+
+const MAP = {
+  rooms: [
+    { id: 'guest', name: '客房 · 复活点（本切片暂未启用倒地）', x: 54, y: 430, w: 232, h: 214, type: 'guest' },
+    { id: 'A', name: 'A 档案室', x: 330, y: 96, w: 252, h: 184, type: 'archive' },
+    { id: 'B', name: 'B 档案室', x: 1018, y: 96, w: 252, h: 184, type: 'archive' },
+    { id: 'C', name: 'C 档案室', x: 330, y: 420, w: 252, h: 206, type: 'archive' },
+    { id: 'D', name: 'D 档案室', x: 674, y: 420, w: 252, h: 206, type: 'archive' },
+    { id: 'E', name: 'E 档案室', x: 1018, y: 420, w: 252, h: 206, type: 'archive' },
+    { id: 'hall', name: '定稿大厅', x: 610, y: 704, w: 380, h: 170, type: 'hall' }
+  ],
+  machines: {
+    A: { x: 456, y: 190 }, B: { x: 1144, y: 190 },
+    C: { x: 456, y: 525 }, D: { x: 800, y: 525 }, E: { x: 1144, y: 525 }
+  },
+  verifyTerminals: [
+    { id: 'V1', x: 690, y: 170, altered: false, lastState: null, floatText: '', floatUntil: 0 },
+    { id: 'V2', x: 910, y: 170, altered: false, lastState: null, floatText: '', floatUntil: 0 }
+  ],
+  submitTerminals: [
+    { id: 'S1', x: 700, y: 790 },
+    { id: 'S2', x: 900, y: 790 }
+  ],
+  spawn: { x: 170, y: 540 },
+  obstacles: [
+    { x: 360, y: 112, w: 82, h: 14, kind: 'shelf' },
+    { x: 470, y: 112, w: 82, h: 14, kind: 'shelf' },
+    { x: 1048, y: 112, w: 82, h: 14, kind: 'shelf' },
+    { x: 1158, y: 112, w: 82, h: 14, kind: 'shelf' },
+    { x: 360, y: 596, w: 184, h: 14, kind: 'shelf' },
+    { x: 708, y: 596, w: 184, h: 14, kind: 'shelf' },
+    { x: 1052, y: 596, w: 184, h: 14, kind: 'shelf' },
+    { x: 710, y: 318, w: 180, h: 34, kind: 'table' },
+    { x: 660, y: 900, w: 280, h: 16, kind: 'shelf' }
+  ],
+  colliders: []
+};
+
+function buildColliders() {
+  MAP.colliders = MAP.obstacles.map(o => ({ ...o }));
+  for (const id of CONFIG.archiveIds) {
+    const p = MAP.machines[id];
+    MAP.colliders.push({ x: p.x - 27, y: p.y - 22, w: 54, h: 44, kind: 'machine', id });
+  }
+  for (const t of MAP.verifyTerminals) {
+    MAP.colliders.push({ x: t.x - 21, y: t.y - 26, w: 42, h: 52, kind: 'verify', id: t.id });
+  }
+  for (const t of MAP.submitTerminals) {
+    MAP.colliders.push({ x: t.x - 23, y: t.y - 24, w: 46, h: 48, kind: 'submit', id: t.id });
+  }
+}
+buildColliders();
+
+/* =========================================================
+   3. 工具、输入、音频、装饰
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const dist = (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1);
+const oppositeSide = side => side === 'JIA' ? 'YI' : 'JIA';
+const sideName = side => side === 'JIA' ? '甲' : '乙';
+
+function formatTime(sec) {
+  const s = Math.max(0, Math.ceil(sec));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function mulberry32(seed) {
+  return function () {
+    let t = seed += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const decorRnd = mulberry32(20261217);
+const inkSpots = Array.from({ length: 82 }, () => ({
+  x: decorRnd() * W, y: decorRnd() * H,
+  r: 2 + decorRnd() * 18, a: .025 + decorRnd() * .07
+}));
+
+const input = { keys: new Set(), eHeld: false };
+
+const AudioSys = {
+  ctx: null, muted: false,
+  init() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx?.state === 'suspended') this.ctx.resume();
+  },
+  tone(freq, dur = .08, type = 'sine', vol = .035, delay = 0) {
+    if (this.muted || !this.ctx) return;
+    const t0 = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(vol, t0 + .012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain).connect(this.ctx.destination);
+    osc.start(t0); osc.stop(t0 + dur + .03);
+  },
+  click() { this.tone(420, .045, 'triangle', .025); },
+  pickup() { this.tone(560, .07, 'triangle', .035); this.tone(760, .08, 'triangle', .025, .06); },
+  drop() { this.tone(240, .08, 'square', .022); },
+  tick() { this.tone(300 + Math.random() * 40, .035, 'square', .012); },
+  done() { [523, 659, 784].forEach((f, i) => this.tone(f, .12, 'triangle', .032, i * .07)); },
+  normal() { this.tone(620, .1, 'sine', .03); this.tone(820, .12, 'sine', .026, .09); },
+  abnormal() { this.tone(190, .18, 'sawtooth', .035); this.tone(145, .24, 'sawtooth', .03, .12); },
+  correct() { [523, 659, 784, 1046].forEach((f, i) => this.tone(f, .16, 'triangle', .035, i * .08)); },
+  wrong() { this.tone(150, .22, 'sawtooth', .04); this.tone(92, .34, 'sawtooth', .035, .12); },
+  endWin() { [392, 523, 659, 784, 1046].forEach((f, i) => this.tone(f, .22, 'triangle', .035, i * .12)); },
+  endLose() { [220, 185, 147, 110].forEach((f, i) => this.tone(f, .3, 'sine', .04, i * .16)); }
+};
+
+/* =========================================================
+   4. 游戏状态与纯规则函数
+   ========================================================= */
+let game;
+let selectedDuration = CONFIG.matchDurationSec;
+let nowSec = 0;
+
+function makeDisk(archiveId, state, x, y) {
+  return { archiveId, state, x, y, carrierId: null, bob: Math.random() * Math.PI * 2 };
+}
+
+function createGame(duration) {
+  const archives = {};
+  const disks = {};
+  for (const id of CONFIG.archiveIds) {
+    archives[id] = {
+      id,
+      decoded: CONFIG.initialUnlocked.includes(id),
+      decodeProgress: CONFIG.initialUnlocked.includes(id) ? CONFIG.decodeTimeSec : 0,
+      completed: false,
+      needsReexport: false,
+      truthSide: Math.random() < .5 ? 'JIA' : 'YI'
+    };
+    if (CONFIG.initialUnlocked.includes(id)) {
+      const p = MAP.machines[id];
+      disks[id] = makeDisk(id, 'on_machine', p.x, p.y - 34);
+    }
+  }
+  for (const t of MAP.verifyTerminals) {
+    t.altered = false; t.lastState = null; t.floatText = ''; t.floatUntil = 0;
+  }
+  return {
+    phase: 'menu',
+    timeLeft: duration,
+    elapsed: 0,
+    correctCount: 0,
+    correctIds: [],
+    archives,
+    disks,
+    player: {
+      x: MAP.spawn.x, y: MAP.spawn.y, r: CONFIG.playerRadius,
+      facingX: 0, facingY: 1, walk: 0, diskId: null, action: null
+    },
+    modal: null,
+    verifyResult: null,
+    submit: { terminalId: null, archiveId: null, side: null },
+    stats: { wrongSubmits: 0, decodeCompleted: 0, reexports: 0, verifyCount: 0, triggeredCount: 0 },
+    debug: false,
+    winner: null
+  };
+}
+
+function getCarriedDisk() {
+  const id = game.player.diskId;
+  return id ? game.disks[id] : null;
+}
+function getDiskAt(pos, radius = 24) {
+  return Object.values(game.disks).find(d => d && d.state === 'dropped' && dist(pos.x, pos.y, d.x, d.y) <= radius);
+}
+
+// 校验随机结算：无触发=真稿+正常；触发后在“保持正常陷阱/反转”中二选一。
+function rollVerify(truthSide, rng = Math.random) {
+  if (rng() >= CONFIG.verifyTriggerChance) {
+    return { triggered: false, mode: null, recommended: truthSide, displayState: 'normal' };
+  }
+  const mode = rng() < CONFIG.verifyReverseChanceGivenTrigger ? 'reverse' : 'normal_trap';
+  return {
+    triggered: true,
+    mode,
+    recommended: mode === 'reverse' ? oppositeSide(truthSide) : truthSide,
+    displayState: 'abnormal'
+  };
+}
+
+function addEvent(text) {
+  // 保留轻量事件流，便于后续调试面板或 Bot 接入。
+  game.events = game.events || [];
+  game.events.unshift({ t: game.elapsed, text });
+  if (game.events.length > 20) game.events.pop();
+}
+
+/* =========================================================
+   5. 提示、面板与音效反馈
+   ========================================================= */
+const ui = {
+  hud: $('hud'), slots: $('slots'), archiveStrip: $('archiveStrip'), timer: $('timer'),
+  carry: $('carry'), stats: $('stats'), prompt: $('prompt'), promptText: $('promptText'),
+  promptBar: $('promptBar'), promptKey: $('promptKey'),
+  toastLayer: $('toastLayer'),
+  verifyModal: $('verifyModal'), verifyTerminal: $('verifyTerminal'), verifyBadge: $('verifyBadge'),
+  verifyRecommend: $('verifyRecommend'), verifyHint: $('verifyHint'),
+  submitModal: $('submitModal'), submitTerminal: $('submitTerminal'), submitArchive: $('submitArchive'),
+  submitProgress: $('submitProgress'), submitBar: $('submitBar'), submitHint: $('submitHint'),
+  submitChoices: document.querySelectorAll('.file-btn'),
+  startScreen: $('startScreen'), endScreen: $('endScreen'), endTitle: $('endTitle'),
+  endSub: $('endSub'), endStats: $('endStats')
+};
+
+function showToast(title, sub = '', tone = 'info', duration = 3300) {
+  const el = document.createElement('div');
+  el.className = `toast ${tone}`;
+  el.innerHTML = `<b>${title}</b>${sub ? `<span>${sub}</span>` : ''}`;
+  ui.toastLayer.appendChild(el);
+  window.setTimeout(() => {
+    el.classList.add('fade');
+    window.setTimeout(() => el.remove(), 380);
+  }, duration);
+}
+
+function closeAllModals() {
+  game.modal = null;
+  ui.verifyModal.classList.add('hidden');
+  ui.submitModal.classList.add('hidden');
+}
+
+function openVerifyModal(result, terminalId) {
+  game.modal = 'verify';
+  game.verifyResult = { ...result, terminalId };
+  ui.verifyTerminal.textContent = terminalId;
+  ui.verifyRecommend.textContent = sideName(result.recommended);
+  ui.verifyBadge.className = `badge ${result.displayState}`;
+  if (result.triggered) {
+    ui.verifyBadge.textContent = '异常 · 装置已变色';
+    ui.verifyHint.textContent = '本次校验触发了随机改写。推荐可能仍是真稿，也可能已被反转；你可以相信、反选，或再次花 3 秒复核。';
+  } else {
+    ui.verifyBadge.textContent = '正常 · 装置未触发改写';
+    ui.verifyHint.textContent = '装置没有变色，本次推荐为真稿。仍需前往定稿终端完成提交。';
+  }
+  ui.verifyModal.classList.remove('hidden');
+}
+
+function openSubmitModal(terminalId, archiveId) {
+  game.modal = 'submit';
+  game.submit = { terminalId, archiveId, side: null };
+  ui.submitTerminal.textContent = terminalId;
+  ui.submitArchive.textContent = archiveId;
+  ui.submitBar.style.width = '0%';
+  ui.submitProgress.classList.add('hidden');
+  ui.submitHint.textContent = '提交读条 2 秒，完成瞬间才判定；提交后当前 U 盘消耗，不能在同一枚盘上改选。';
+  ui.submitChoices.forEach(btn => btn.disabled = false);
+  ui.submitModal.classList.remove('hidden');
+}
+
+/* =========================================================
+   6. 交互、读条、U盘、校验与定稿
+   ========================================================= */
+function findInteraction() {
+  const p = game.player;
+  let best = null;
+  const consider = (x, y, data) => {
+    const d = dist(p.x, p.y, x, y);
+    if (d <= CONFIG.interactRadius && (!best || d < best.d)) best = { d, x, y, ...data };
+  };
+
+  if (p.diskId) {
+    for (const t of MAP.verifyTerminals) {
+      consider(t.x, t.y, {
+        kind: 'verify', terminalId: t.id, archiveId: p.diskId, duration: CONFIG.verifyTimeSec,
+        prompt: `按住 E 在 ${t.id} 校验档案 ${p.diskId}`
+      });
+    }
+    for (const t of MAP.submitTerminals) {
+      consider(t.x, t.y, {
+        kind: 'submit', terminalId: t.id,
+        prompt: `按 E 在 ${t.id} 定稿档案 ${p.diskId}`
+      });
+    }
+    return best;
+  }
+
+  for (const d of Object.values(game.disks)) {
+    if (d && d.state === 'dropped') {
+      consider(d.x, d.y, { kind: 'pickup', disk: d, prompt: `按 E 拾起档案 ${d.archiveId} 的 U 盘` });
+    }
+  }
+
+  for (const id of CONFIG.archiveIds) {
+    const a = game.archives[id];
+    const pos = MAP.machines[id];
+    const disk = game.disks[id];
+    if (a.completed) continue;
+
+    if (disk && disk.state === 'on_machine') {
+      consider(pos.x, pos.y - 24, { kind: 'pickup', disk, prompt: `按 E 取走档案 ${id} 的 U 盘` });
+    } else if (!a.decoded) {
+      const pct = Math.floor(a.decodeProgress / CONFIG.decodeTimeSec * 100);
+      consider(pos.x, pos.y, {
+        kind: 'decode', archiveId: id, duration: CONFIG.decodeTimeSec,
+        prompt: `按住 E 破译档案 ${id}（${pct}%，中断保留）`
+      });
+    } else if (a.needsReexport && !disk) {
+      consider(pos.x, pos.y, {
+        kind: 'reexport', archiveId: id, duration: CONFIG.reexportTimeSec,
+        prompt: `按住 E 回原机重新导出档案 ${id}（8 秒）`
+      });
+    }
+  }
+  return best;
+}
+
+function startAction(target, options = {}) {
+  const p = game.player;
+  if (!target || target.duration == null) return;
+  p.action = {
+    type: target.kind,
+    archiveId: target.archiveId || null,
+    terminalId: target.terminalId || null,
+    diskId: p.diskId,
+    elapsed: 0,
+    duration: target.duration,
+    hold: options.hold !== false,
+    virtualHold: !!options.virtualHold,
+    tick: 0
+  };
+}
+
+function cancelAction(reason = '') {
+  const p = game.player;
+  if (!p.action) return;
+  if (p.action.type === 'submit' && game.modal === 'submit') {
+    ui.submitProgress.classList.add('hidden');
+    ui.submitBar.style.width = '0%';
+    ui.submitChoices.forEach(btn => btn.disabled = false);
+    ui.submitHint.textContent = '已取消本次提交。可重新选择文件。';
+  }
+  p.action = null;
+  if (reason) addEvent(reason);
+}
+
+function pickupDisk(disk) {
+  const p = game.player;
+  if (!disk || p.diskId || disk.state === 'consumed') return;
+  if (disk.state !== 'on_machine' && disk.state !== 'dropped') return;
+  disk.state = 'carried';
+  disk.carrierId = 'player';
+  disk.x = p.x; disk.y = p.y;
+  p.diskId = disk.archiveId;
+  AudioSys.pickup();
+  showToast(`已拾取档案 ${disk.archiveId}`, '每名侦探最多携带一枚 U 盘；按 Q 可丢在地上。', 'good', 2200);
+}
+
+function dropCarriedDisk() {
+  const p = game.player;
+  const disk = getCarriedDisk();
+  if (!disk) return;
+  if (p.action) cancelAction('主动丢盘，读条中断。');
+  disk.state = 'dropped';
+  disk.carrierId = null;
+  disk.x = clamp(p.x + p.facingX * 22, WALL + 18, W - WALL - 18);
+  disk.y = clamp(p.y + p.facingY * 22, WALL + 18, H - WALL - 18);
+  p.diskId = null;
+  AudioSys.drop();
+  showToast(`档案 ${disk.archiveId} 的 U 盘已落地`, '落地盘可被重新拾起；本切片没有恶灵毁盘。', 'info', 2200);
+}
+
+function validateAction(a) {
+  const p = game.player;
+  if (a.type === 'decode') {
+    const ar = game.archives[a.archiveId];
+    const pos = MAP.machines[a.archiveId];
+    return ar && !ar.decoded && !ar.completed && dist(p.x, p.y, pos.x, pos.y) <= CONFIG.interactRadius + 12;
+  }
+  if (a.type === 'reexport') {
+    const ar = game.archives[a.archiveId];
+    const pos = MAP.machines[a.archiveId];
+    return ar && ar.needsReexport && !game.disks[a.archiveId] &&
+      dist(p.x, p.y, pos.x, pos.y) <= CONFIG.interactRadius + 12;
+  }
+  if (a.type === 'verify') {
+    const t = MAP.verifyTerminals.find(x => x.id === a.terminalId);
+    const disk = getCarriedDisk();
+    return t && disk && disk.archiveId === a.diskId &&
+      dist(p.x, p.y, t.x, t.y) <= CONFIG.interactRadius + 12;
+  }
+  if (a.type === 'submit') {
+    const t = MAP.submitTerminals.find(x => x.id === a.terminalId);
+    const disk = getCarriedDisk();
+    return t && disk && disk.archiveId === a.archiveId &&
+      dist(p.x, p.y, t.x, t.y) <= CONFIG.interactRadius + 12;
+  }
+  return false;
+}
+
+function updateAction(dt) {
+  const p = game.player;
+  const a = p.action;
+  if (!a) return;
+
+  const movementPressed = game.modal !== 'submit' && (input.keys.has('KeyW') || input.keys.has('KeyA') ||
+    input.keys.has('KeyS') || input.keys.has('KeyD') || input.keys.has('ArrowUp') ||
+    input.keys.has('ArrowDown') || input.keys.has('ArrowLeft') || input.keys.has('ArrowRight'));
+
+  if (a.hold && !input.eHeld && !a.virtualHold) { cancelAction('交互按键松开，读条中断。'); return; }
+  if (movementPressed && a.type !== 'submit') { cancelAction('移动打断读条。'); return; }
+  if (!validateAction(a)) { cancelAction('目标状态变化或离开范围，读条中断。'); return; }
+
+  a.elapsed += dt;
+  a.tick -= dt;
+
+  if (a.type === 'decode') {
+    const ar = game.archives[a.archiveId];
+    ar.decodeProgress = Math.min(CONFIG.decodeTimeSec, ar.decodeProgress + dt);
+    if (a.tick <= 0) { AudioSys.tick(); a.tick = .55; }
+  } else if (a.type === 'reexport' || a.type === 'verify') {
+    if (a.tick <= 0) { AudioSys.tick(); a.tick = .45; }
+  } else if (a.type === 'submit') {
+    ui.submitProgress.classList.remove('hidden');
+    ui.submitBar.style.width = `${clamp(a.elapsed / a.duration, 0, 1) * 100}%`;
+  }
+
+  if (a.elapsed >= a.duration) completeAction();
+}
+
+function completeAction() {
+  const p = game.player;
+  const a = p.action;
+  if (!a) return;
+  p.action = null;
+
+  if (a.type === 'decode') {
+    const ar = game.archives[a.archiveId];
+    ar.decoded = true;
+    ar.decodeProgress = CONFIG.decodeTimeSec;
+    ar.needsReexport = false;
+    const pos = MAP.machines[a.archiveId];
+    game.disks[a.archiveId] = makeDisk(a.archiveId, 'on_machine', pos.x, pos.y - 34);
+    game.stats.decodeCompleted++;
+    AudioSys.done();
+    showToast(`档案 ${a.archiveId} 破译完成`, '机器已弹出 U 盘，按 E 取走。', 'good');
+  }
+
+  if (a.type === 'reexport') {
+    const ar = game.archives[a.archiveId];
+    ar.needsReexport = false;
+    const pos = MAP.machines[a.archiveId];
+    game.disks[a.archiveId] = makeDisk(a.archiveId, 'on_machine', pos.x, pos.y - 34);
+    game.stats.reexports++;
+    AudioSys.done();
+    showToast(`档案 ${a.archiveId} 已重新导出`, '新 U 盘位于原机器。', 'good', 2400);
+  }
+
+  if (a.type === 'verify') {
+    const disk = game.disks[a.diskId];
+    const ar = game.archives[a.archiveId];
+    const terminal = MAP.verifyTerminals.find(t => t.id === a.terminalId);
+    if (!disk || !ar || !terminal) return;
+
+    const result = rollVerify(ar.truthSide);
+    game.stats.verifyCount++;
+    if (result.triggered) {
+      game.stats.triggeredCount++;
+      terminal.altered = true;
+      terminal.lastState = 'abnormal';
+      terminal.floatText = '异常';
+      terminal.floatUntil = game.elapsed + CONFIG.terminalAlertFloatSec;
+      AudioSys.abnormal();
+      addEvent(`${terminal.id} 触发${result.mode === 'reverse' ? '逆向' : '正向陷阱'}。`);
+    } else {
+      terminal.altered = false;
+      terminal.lastState = 'normal';
+      terminal.floatText = '正常';
+      terminal.floatUntil = game.elapsed + CONFIG.terminalAlertFloatSec;
+      AudioSys.normal();
+      addEvent(`${terminal.id} 未触发改写。`);
+    }
+    openVerifyModal({ ...result, archiveId: ar.id }, terminal.id);
+  }
+
+  if (a.type === 'submit') {
+    resolveSubmit(a.archiveId, a.side);
+  }
+}
+
+function chooseSubmitSide(side) {
+  if (game.modal !== 'submit' || game.player.action) return;
+  const { terminalId, archiveId } = game.submit;
+  if (!archiveId || !getCarriedDisk()) return;
+  game.submit.side = side;
+  startAction({
+    kind: 'submit', terminalId, archiveId, duration: CONFIG.submitTimeSec
+  }, { hold: false });
+  // startAction 默认从 target 取 archiveId；补充提交选择。
+  game.player.action.archiveId = archiveId;
+  game.player.action.side = side;
+  AudioSys.click();
+  ui.submitChoices.forEach(btn => btn.disabled = true);
+  ui.submitHint.textContent = `正在提交文件${sideName(side)}，读条完成前可按 Esc 取消。`;
+}
+
+function resolveSubmit(archiveId, selectedSide) {
+  const disk = getCarriedDisk();
+  const ar = game.archives[archiveId];
+  closeAllModals();
+  if (!disk || !ar) return;
+
+  const isCorrect = selectedSide === ar.truthSide;
+  game.disks[archiveId] = null;
+  game.player.diskId = null;
+  game.submit = { terminalId: null, archiveId: null, side: null };
+
+  if (isCorrect) {
+    ar.completed = true;
+    ar.needsReexport = false;
+    ar.decodeProgress = CONFIG.decodeTimeSec;
+    if (!game.correctIds.includes(archiveId)) game.correctIds.push(archiveId);
+    game.correctCount = game.correctIds.length;
+    AudioSys.correct();
+    showToast(`档案 ${archiveId} 定稿正确`, `已完成 ${game.correctCount}/${CONFIG.requiredCorrect} 份不同真稿。`, 'gold', 3000);
+    if (game.correctCount >= CONFIG.requiredCorrect) endMatch('detective');
+  } else {
+    ar.needsReexport = true;
+    game.timeLeft -= CONFIG.wrongSubmitPenaltySec;
+    game.stats.wrongSubmits++;
+    AudioSys.wrong();
+    showToast(`档案 ${archiveId} 提交的是伪稿`,
+      `扣除 ${CONFIG.wrongSubmitPenaltySec} 秒，U 盘作废；可推断另一份为真，但必须回原机重新导出。`,
+      'bad', 4600);
+    if (game.timeLeft <= 0) endMatch('killer');
+  }
+}
+
+function pressInteract() {
+  if (game.phase !== 'playing' || game.modal) return;
+  const target = findInteraction();
+  if (!target) return;
+  if (target.kind === 'pickup') {
+    pickupDisk(target.disk);
+  } else if (target.kind === 'submit') {
+    if (game.player.diskId) openSubmitModal(target.terminalId, game.player.diskId);
+  } else {
+    startAction(target);
+  }
+}
+
+/* =========================================================
+   7. 更新循环：移动、倒计时、胜负
+   ========================================================= */
+function isBlocked(x, y) {
+  const r = game.player.r;
+  if (x < WALL + r || x > W - WALL - r || y < WALL + r || y > H - WALL - r) return true;
+  for (const c of MAP.colliders) {
+    const cx = clamp(x, c.x, c.x + c.w);
+    const cy = clamp(y, c.y, c.y + c.h);
+    if ((x - cx) ** 2 + (y - cy) ** 2 < r * r) return true;
+  }
+  return false;
+}
+
+function updatePlayerMovement(dt) {
+  const p = game.player;
+  let dx = 0, dy = 0;
+  if (input.keys.has('KeyW') || input.keys.has('ArrowUp')) dy -= 1;
+  if (input.keys.has('KeyS') || input.keys.has('ArrowDown')) dy += 1;
+  if (input.keys.has('KeyA') || input.keys.has('ArrowLeft')) dx -= 1;
+  if (input.keys.has('KeyD') || input.keys.has('ArrowRight')) dx += 1;
+  const len = Math.hypot(dx, dy);
+  if (len > 0) {
+    dx /= len; dy /= len;
+    p.facingX = dx; p.facingY = dy; p.walk += dt * 10;
+    const step = CONFIG.playerSpeed * dt;
+    if (!isBlocked(p.x + dx * step, p.y)) p.x += dx * step;
+    if (!isBlocked(p.x, p.y + dy * step)) p.y += dy * step;
+  }
+}
+
+function evaluateTimeEnd() {
+  if (game.phase === 'playing' && game.timeLeft <= 0) endMatch('killer');
+}
+
+function update(dt) {
+  if (game.phase !== 'playing') return;
+  game.elapsed += dt;
+  game.timeLeft -= dt;
+
+  if (game.modal !== 'submit') updatePlayerMovement(dt);
+  updateAction(dt);
+  evaluateTimeEnd();
+}
+
+function endMatch(winner) {
+  if (game.phase !== 'playing') return;
+  game.phase = 'ended';
+  game.winner = winner;
+  cancelAction();
+  closeAllModals();
+
+  const detectiveWin = winner === 'detective';
+  if (detectiveWin) AudioSys.endWin(); else AudioSys.endLose();
+
+  ui.endTitle.textContent = detectiveWin ? '三份真稿，赶在截稿前定稿' : '截稿时间到，真稿不足';
+  ui.endSub.textContent = detectiveWin
+    ? `你完成了 ${game.correctCount} 份不同档案的正确提交，灰灯山庄的这一章暂时收尾。`
+    : `正确提交 ${game.correctCount}/${CONFIG.requiredCorrect}；错误扣时与跑图消耗最终把倒计时压到了零。`;
+  const items = [
+    [`${Math.floor(game.elapsed / 60)}:${String(Math.floor(game.elapsed % 60)).padStart(2, '0')}`, '实际对局用时'],
+    [game.correctCount, '正确提交'],
+    [game.stats.wrongSubmits, '错误提交'],
+    [game.stats.decodeCompleted, '完成破译'],
+    [game.stats.reexports, '重新导出'],
+    [game.stats.verifyCount, `校验 / 触发 ${game.stats.triggeredCount}`]
+  ];
+  ui.endStats.innerHTML = items.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+  ui.endScreen.classList.remove('hidden');
+}
+
+/* =========================================================
+   8. 渲染：程序化纸墨美术、大地图、实体、小地图
+   ========================================================= */
+const canvas = $('game');
+const ctx = canvas.getContext('2d');
+let viewW = innerWidth, viewH = innerHeight, dpr = 1;
+let camX = 0, camY = 0;
+
+function resizeCanvas() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  viewW = window.innerWidth; viewH = window.innerHeight;
+  canvas.width = Math.floor(viewW * dpr);
+  canvas.height = Math.floor(viewH * dpr);
+  canvas.style.width = `${viewW}px`;
+  canvas.style.height = `${viewH}px`;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function updateCamera() {
+  const p = game.player;
+  const maxX = Math.max(0, W - viewW), maxY = Math.max(0, H - viewH);
+  camX = viewW >= W ? (W - viewW) / 2 : clamp(p.x - viewW / 2, 0, maxX);
+  camY = viewH >= H ? (H - viewH) / 2 : clamp(p.y - viewH / 2, 0, maxY);
+}
+
+function drawMap() {
+  ctx.fillStyle = CONFIG.colors.floor;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = 'rgba(236,231,218,.026)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 40) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y <= H; y += 40) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  for (const s of inkSpots) {
+    ctx.fillStyle = `rgba(0,0,0,${s.a})`;
+    ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r, s.r * .72, s.x * .01, 0, Math.PI * 2); ctx.fill();
+  }
+
+  for (const r of MAP.rooms) {
+    const isGuest = r.type === 'guest';
+    const isHall = r.type === 'hall';
+    ctx.fillStyle = isGuest ? 'rgba(95,127,104,.17)' : isHall ? 'rgba(199,154,58,.055)' : 'rgba(236,231,218,.045)';
+    roundRectPath(ctx, r.x, r.y, r.w, r.h, 16); ctx.fill();
+    ctx.strokeStyle = isGuest ? 'rgba(145,190,160,.34)' : isHall ? 'rgba(199,154,58,.28)' : 'rgba(236,231,218,.17)';
+    ctx.lineWidth = 2; ctx.setLineDash(isHall ? [10, 7] : []); ctx.stroke(); ctx.setLineDash([]);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = isGuest ? 'rgba(190,224,201,.62)' : 'rgba(236,231,218,.43)';
+    ctx.font = '700 16px "Microsoft YaHei",sans-serif';
+    ctx.fillText(r.name, r.x + 16, r.y + 28);
+
+    if (isGuest) {
+      ctx.fillStyle = 'rgba(236,231,218,.08)';
+      roundRectPath(ctx, r.x + 28, r.y + 62, 72, 42, 8); ctx.fill();
+      roundRectPath(ctx, r.x + 126, r.y + 62, 72, 42, 8); ctx.fill();
+      ctx.fillStyle = 'rgba(190,224,201,.32)';
+      ctx.font = '12px "Microsoft YaHei"';
+      ctx.fillText('客房保护区', r.x + 16, r.y + r.h - 18);
+    }
+  }
+
+  // 外墙
+  ctx.fillStyle = CONFIG.colors.wall;
+  ctx.fillRect(0, 0, W, WALL); ctx.fillRect(0, H - WALL, W, WALL);
+  ctx.fillRect(0, 0, WALL, H); ctx.fillRect(W - WALL, 0, WALL, H);
+  ctx.strokeStyle = 'rgba(236,231,218,.16)'; ctx.lineWidth = 2;
+  ctx.strokeRect(WALL + 1, WALL + 1, W - WALL * 2 - 2, H - WALL * 2 - 2);
+
+  for (const o of MAP.obstacles) {
+    ctx.fillStyle = CONFIG.colors.obstacle;
+    roundRectPath(ctx, o.x, o.y, o.w, o.h, 5); ctx.fill();
+    ctx.strokeStyle = CONFIG.colors.obstacleLine; ctx.lineWidth = 1.5; ctx.stroke();
+    if (o.kind === 'shelf') {
+      ctx.strokeStyle = 'rgba(236,231,218,.08)';
+      for (let x = o.x + 14; x < o.x + o.w - 6; x += 18) {
+        ctx.beginPath(); ctx.moveTo(x, o.y + 3); ctx.lineTo(x, o.y + o.h - 3); ctx.stroke();
+      }
+    }
+  }
+}
+
+function drawDiskIcon(x, y, scale = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+  ctx.fillStyle = CONFIG.colors.disk;
+  roundRectPath(ctx, -11, -7, 22, 14, 3); ctx.fill();
+  ctx.strokeStyle = 'rgba(40,32,20,.65)'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.fillStyle = '#6b5d42'; ctx.fillRect(-5, -3, 10, 3);
+  ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(-8, 3, 5, 1.5);
+  ctx.restore();
+}
+
+function drawProgressArc(x, y, progress, color) {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(0,0,0,.38)'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(x, y, 31, -Math.PI / 2, Math.PI * 1.5); ctx.stroke();
+  ctx.strokeStyle = color; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(x, y, 31, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(progress, 0, 1)); ctx.stroke();
+  ctx.restore();
+}
+
+function drawMachines() {
+  const p = game.player;
+  for (const id of CONFIG.archiveIds) {
+    const a = game.archives[id];
+    const pos = MAP.machines[id];
+    const disk = game.disks[id];
+    const near = dist(p.x, p.y, pos.x, pos.y) <= CONFIG.interactRadius;
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,.28)';
+    ctx.beginPath(); ctx.ellipse(pos.x, pos.y + 25, 31, 10, 0, 0, Math.PI * 2); ctx.fill();
+
+    const bodyColor = a.completed ? '#5c4a24' : a.needsReexport ? '#6e3a36' : CONFIG.colors.machine;
+    ctx.fillStyle = bodyColor;
+    roundRectPath(ctx, pos.x - 27, pos.y - 22, 54, 44, 8); ctx.fill();
+    ctx.strokeStyle = a.needsReexport ? 'rgba(255,130,124,.65)' : CONFIG.colors.machineLine;
+    ctx.lineWidth = near ? 2.6 : 1.6; ctx.stroke();
+
+    ctx.fillStyle = 'rgba(8,20,20,.78)';
+    roundRectPath(ctx, pos.x - 18, pos.y - 16, 36, 14, 3); ctx.fill();
+    ctx.fillStyle = a.completed ? '#f0d184' : '#d9f3ef';
+    ctx.font = '800 15px ui-monospace,Consolas,monospace'; ctx.textAlign = 'center';
+    ctx.fillText(a.completed ? '✓' : id, pos.x, pos.y - 5);
+
+    if (!a.decoded) {
+      const pct = clamp(a.decodeProgress / CONFIG.decodeTimeSec, 0, 1);
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(pos.x - 21, pos.y + 10, 42, 5);
+      ctx.fillStyle = '#8fd2ce'; ctx.fillRect(pos.x - 21, pos.y + 10, 42 * pct, 5);
+      ctx.fillStyle = 'rgba(236,231,218,.72)'; ctx.font = '10px "Microsoft YaHei"';
+      ctx.fillText(`破译 ${Math.floor(pct * 100)}%`, pos.x, pos.y + 31);
+    } else if (a.needsReexport) {
+      ctx.fillStyle = '#ffb0aa'; ctx.font = '700 10px "Microsoft YaHei"';
+      ctx.fillText('需重新导出', pos.x, pos.y + 31);
+    } else if (a.completed) {
+      ctx.fillStyle = '#f0d184'; ctx.font = '700 10px "Microsoft YaHei"';
+      ctx.fillText('已完成', pos.x, pos.y + 31);
+    } else {
+      ctx.fillStyle = 'rgba(236,231,218,.62)'; ctx.font = '10px "Microsoft YaHei"';
+      ctx.fillText('档案机', pos.x, pos.y + 31);
+    }
+
+    if (disk && disk.state === 'on_machine') {
+      const bob = Math.sin(nowSec * 2.4 + disk.bob) * 3;
+      ctx.shadowColor = 'rgba(230,217,184,.55)'; ctx.shadowBlur = 12;
+      drawDiskIcon(pos.x + 17, pos.y - 31 + bob, .82);
+      ctx.shadowBlur = 0;
+    }
+    if (game.player.action?.archiveId === id && (game.player.action.type === 'decode' || game.player.action.type === 'reexport')) {
+      drawProgressArc(pos.x, pos.y, game.player.action.elapsed / game.player.action.duration, '#9ed4d1');
+    }
+    if (game.debug) {
+      ctx.fillStyle = '#ff8f88'; ctx.font = '11px Consolas';
+      ctx.fillText(`真:${sideName(a.truthSide)}`, pos.x, pos.y - 43);
+    }
+    ctx.restore();
+  }
+}
+
+function drawVerifyTerminals() {
+  const p = game.player;
+  for (const t of MAP.verifyTerminals) {
+    const near = dist(p.x, p.y, t.x, t.y) <= CONFIG.interactRadius;
+    const active = t.altered;
+    const channel = p.action?.type === 'verify' && p.action.terminalId === t.id;
+    const glow = active ? 'rgba(179,58,58,.34)' : 'rgba(122,111,176,.28)';
+
+    ctx.save();
+    const grad = ctx.createRadialGradient(t.x, t.y, 4, t.x, t.y, 58);
+    grad.addColorStop(0, glow); grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(t.x, t.y, 58, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = active ? CONFIG.colors.danger : CONFIG.colors.verify;
+    roundRectPath(ctx, t.x - 21, t.y - 26, 42, 52, 8); ctx.fill();
+    ctx.strokeStyle = channel ? '#ffffff' : active ? CONFIG.colors.dangerLine : CONFIG.colors.verifyLine;
+    ctx.lineWidth = near || channel ? 2.8 : 1.7; ctx.stroke();
+
+    ctx.fillStyle = 'rgba(10,10,16,.72)';
+    roundRectPath(ctx, t.x - 14, t.y - 18, 28, 22, 4); ctx.fill();
+    ctx.fillStyle = active ? '#ffd0cd' : '#ded9ff';
+    ctx.font = '900 18px Georgia,serif'; ctx.textAlign = 'center';
+    ctx.fillText(active ? '!' : '?', t.x, t.y - 2);
+
+    ctx.fillStyle = 'rgba(236,231,218,.72)'; ctx.font = '700 11px "Microsoft YaHei"';
+    ctx.fillText(`校验 ${t.id}`, t.x, t.y + 40);
+
+    if (t.floatUntil > game.elapsed && t.floatText) {
+      ctx.fillStyle = active ? '#ff9a94' : '#bfe8d1';
+      ctx.font = '800 13px "Microsoft YaHei"';
+      ctx.fillText(t.floatText, t.x, t.y - 42);
+    }
+    if (channel) drawProgressArc(t.x, t.y, p.action.elapsed / CONFIG.verifyTimeSec, '#cfc8ff');
+    if (game.debug) {
+      ctx.fillStyle = '#cfc8ff'; ctx.font = '10px Consolas';
+      ctx.fillText(t.altered ? 'ALTERED' : 'STABLE', t.x, t.y + 54);
+    }
+    ctx.restore();
+  }
+}
+
+function drawSubmitTerminals() {
+  const p = game.player;
+  for (const t of MAP.submitTerminals) {
+    const near = dist(p.x, p.y, t.x, t.y) <= CONFIG.interactRadius;
+    const channel = p.action?.type === 'submit' && p.action.terminalId === t.id;
+    ctx.save();
+    const grad = ctx.createRadialGradient(t.x, t.y, 4, t.x, t.y, 60);
+    grad.addColorStop(0, 'rgba(199,154,58,.28)'); grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(t.x, t.y, 60, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = CONFIG.colors.submit;
+    roundRectPath(ctx, t.x - 23, t.y - 24, 46, 48, 8); ctx.fill();
+    ctx.strokeStyle = channel ? '#fff0bd' : CONFIG.colors.submitLine;
+    ctx.lineWidth = near || channel ? 2.8 : 1.7; ctx.stroke();
+
+    ctx.fillStyle = 'rgba(35,24,6,.55)';
+    roundRectPath(ctx, t.x - 14, t.y - 15, 28, 24, 4); ctx.fill();
+    ctx.strokeStyle = '#f4d98e'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(t.x - 8, t.y - 7); ctx.lineTo(t.x + 8, t.y - 7);
+    ctx.moveTo(t.x - 8, t.y - 1); ctx.lineTo(t.x + 8, t.y - 1);
+    ctx.moveTo(t.x - 8, t.y + 5); ctx.lineTo(t.x + 3, t.y + 5); ctx.stroke();
+
+    ctx.fillStyle = 'rgba(236,231,218,.76)'; ctx.font = '700 11px "Microsoft YaHei"'; ctx.textAlign = 'center';
+    ctx.fillText(`定稿 ${t.id}`, t.x, t.y + 39);
+    if (channel) drawProgressArc(t.x, t.y, p.action.elapsed / CONFIG.submitTimeSec, '#ffe09a');
+    ctx.restore();
+  }
+}
+
+function drawDroppedDisks() {
+  for (const d of Object.values(game.disks)) {
+    if (!d || d.state !== 'dropped') continue;
+    const y = d.y + Math.sin(nowSec * 3 + d.bob) * 3;
+    ctx.save();
+    ctx.shadowColor = 'rgba(230,217,184,.5)'; ctx.shadowBlur = 14;
+    drawDiskIcon(d.x, y, 1.05);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(236,231,218,.72)'; ctx.font = '700 11px "Microsoft YaHei"'; ctx.textAlign = 'center';
+    ctx.fillText(d.archiveId, d.x, y - 15);
+    ctx.restore();
+  }
+}
+
+function drawPlayer() {
+  const p = game.player;
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,.34)';
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 14, 15, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+  const bob = Math.sin(p.walk) * 1.5;
+  ctx.translate(p.x, p.y + bob);
+  ctx.fillStyle = CONFIG.colors.player;
+  ctx.strokeStyle = '#0d1b28'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = 'rgba(255,255,255,.86)';
+  ctx.beginPath();
+  ctx.arc(p.facingX * 5 - p.facingY * 4, p.facingY * 5 + p.facingX * 4, 2.2, 0, Math.PI * 2);
+  ctx.arc(p.facingX * 5 + p.facingY * 4, p.facingY * 5 - p.facingX * 4, 2.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (p.diskId) {
+    ctx.fillStyle = CONFIG.colors.disk;
+    roundRectPath(ctx, 8, -10, 15, 10, 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(40,32,20,.7)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  ctx.fillStyle = 'rgba(236,231,218,.82)'; ctx.font = '700 11px "Microsoft YaHei"'; ctx.textAlign = 'center';
+  ctx.fillText('你', 0, -21);
+
+  if (p.action) {
+    const ratio = clamp(p.action.elapsed / p.action.duration, 0, 1);
+    ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.stroke();
+    const color = p.action.type === 'submit' ? '#ffe09a' : p.action.type === 'verify' ? '#cfc8ff' : '#9ed4d1';
+    ctx.strokeStyle = color; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(0, 0, 22, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawNearestHighlight() {
+  if (game.modal || game.player.action) return;
+  const target = findInteraction();
+  if (!target) return;
+  ctx.save();
+  ctx.strokeStyle = 'rgba(236,231,218,.24)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]);
+  ctx.beginPath(); ctx.arc(target.x, target.y, 34 + Math.sin(nowSec * 4) * 2, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+
+function drawMinimap() {
+  const mw = 178, mh = mw * H / W, mx = viewW - mw - 18, my = 96;
+  ctx.save();
+  ctx.fillStyle = 'rgba(12,11,10,.68)';
+  roundRectPath(ctx, mx - 8, my - 8, mw + 16, mh + 28, 10); ctx.fill();
+  ctx.strokeStyle = 'rgba(236,231,218,.18)'; ctx.stroke();
+  const sx = mw / W, sy = mh / H;
+  for (const r of MAP.rooms) {
+    ctx.fillStyle = r.type === 'guest' ? 'rgba(95,127,104,.45)' : 'rgba(236,231,218,.16)';
+    ctx.fillRect(mx + r.x * sx, my + r.y * sy, r.w * sx, r.h * sy);
+  }
+  for (const id of CONFIG.archiveIds) {
+    const p = MAP.machines[id];
+    ctx.fillStyle = game.archives[id].completed ? CONFIG.colors.submitLine : CONFIG.colors.machineLine;
+    ctx.fillRect(mx + p.x * sx - 2, my + p.y * sy - 2, 4, 4);
+  }
+  for (const t of MAP.verifyTerminals) {
+    ctx.fillStyle = t.altered ? CONFIG.colors.dangerLine : CONFIG.colors.verifyLine;
+    ctx.fillRect(mx + t.x * sx - 2, my + t.y * sy - 2, 4, 4);
+  }
+  for (const t of MAP.submitTerminals) {
+    ctx.fillStyle = CONFIG.colors.submitLine;
+    ctx.fillRect(mx + t.x * sx - 2, my + t.y * sy - 2, 4, 4);
+  }
+  const p = game.player;
+  ctx.fillStyle = CONFIG.colors.player;
+  ctx.beginPath(); ctx.arc(mx + p.x * sx, my + p.y * sy, 3.4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(236,231,218,.55)'; ctx.font = '10px "Microsoft YaHei"'; ctx.textAlign = 'left';
+  ctx.fillText('山庄平面图', mx, my + mh + 15);
+  ctx.restore();
+}
+
+function render() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, viewW, viewH);
+  updateCamera();
+
+  ctx.save();
+  ctx.translate(-camX, -camY);
+  drawMap();
+  drawNearestHighlight();
+  drawDroppedDisks();
+  drawMachines();
+  drawVerifyTerminals();
+  drawSubmitTerminals();
+  drawPlayer();
+  ctx.restore();
+
+  if (game.phase === 'playing') drawMinimap();
+}
+
+/* =========================================================
+   9. HUD 同步
+   ========================================================= */
+function updateHUD() {
+  if (game.phase !== 'playing') return;
+  const p = game.player;
+  ui.timer.textContent = formatTime(game.timeLeft);
+  ui.timer.classList.toggle('urgent', game.timeLeft <= CONFIG.urgentTimeSec);
+
+  ui.slots.innerHTML = Array.from({ length: CONFIG.requiredCorrect }, (_, i) => {
+    const id = game.correctIds[i];
+    return `<div class="slot ${id ? 'done' : ''}">${id || ''}</div>`;
+  }).join('');
+
+  ui.archiveStrip.innerHTML = CONFIG.archiveIds.map(id => {
+    const a = game.archives[id], d = game.disks[id];
+    let cls = '', txt = id;
+    if (a.completed) { cls = 'done'; txt = `${id}✓`; }
+    else if (d?.state === 'carried') { cls = 'carry'; txt = `${id}·携带`; }
+    else if (d?.state === 'dropped') { cls = 'drop'; txt = `${id}·落地`; }
+    else if (d?.state === 'on_machine') { cls = 'ready'; txt = `${id}·机上盘`; }
+    else if (!a.decoded) {
+      cls = 'decode';
+      txt = `${id}·${Math.floor(a.decodeProgress / CONFIG.decodeTimeSec * 100)}%`;
+    } else if (a.needsReexport) { cls = 'reexport'; txt = `${id}·待重导`; }
+    return `<span class="chip ${cls}">${txt}</span>`;
+  }).join('');
+
+  const disk = getCarriedDisk();
+  ui.carry.textContent = disk ? `携带档案 ${disk.archiveId} 的 U 盘` : '未携带 U 盘';
+  ui.carry.classList.toggle('has', !!disk);
+  ui.stats.textContent = `错稿 ${game.stats.wrongSubmits} · 破译 ${game.stats.decodeCompleted} · 校验 ${game.stats.verifyCount} · 干扰 ${game.stats.triggeredCount}`;
+
+  if (game.modal) {
+    ui.prompt.classList.add('hidden');
+  } else if (p.action) {
+    const a = p.action;
+    const labels = {
+      decode: `正在破译档案 ${a.archiveId}`,
+      reexport: `正在重新导出档案 ${a.archiveId}`,
+      verify: `正在校验 ${a.terminalId}`,
+      submit: `正在提交档案 ${a.archiveId}`
+    };
+    ui.prompt.classList.remove('hidden');
+    ui.promptKey.textContent = a.type === 'submit' ? '…' : 'E';
+    ui.promptText.textContent = `${labels[a.type] || '交互中'}（移动或 Esc 取消）`;
+    ui.promptBar.style.width = `${clamp(a.elapsed / a.duration, 0, 1) * 100}%`;
+  } else {
+    const target = findInteraction();
+    if (target) {
+      ui.prompt.classList.remove('hidden');
+      ui.promptKey.textContent = 'E';
+      ui.promptText.textContent = target.prompt;
+      ui.promptBar.style.width = '0%';
+    } else if (disk) {
+      ui.prompt.classList.remove('hidden');
+      ui.promptKey.textContent = 'Q';
+      ui.promptText.textContent = `丢下档案 ${disk.archiveId} 的 U 盘`;
+      ui.promptBar.style.width = '0%';
+    } else {
+      ui.prompt.classList.add('hidden');
+    }
+  }
+
+  if (game.modal === 'submit' && p.action?.type === 'submit') {
+    ui.submitProgress.classList.remove('hidden');
+    ui.submitBar.style.width = `${clamp(p.action.elapsed / CONFIG.submitTimeSec, 0, 1) * 100}%`;
+  }
+}
+
+/* =========================================================
+   10. 输入、按钮、主循环
+   ========================================================= */
+window.addEventListener('keydown', e => {
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+  if (e.code === 'KeyM') { AudioSys.muted = !AudioSys.muted; showToast(AudioSys.muted ? '已静音' : '声音开启', '', 'info', 1200); return; }
+  if (e.code === 'F1') { game.debug = !game.debug; e.preventDefault(); return; }
+
+  if (game.phase === 'ended' && e.code === 'Enter') { startMatch(); return; }
+  if (game.phase !== 'playing') return;
+
+  input.keys.add(e.code);
+  if (e.code === 'KeyE' && !e.repeat) {
+    input.eHeld = true;
+    pressInteract();
+  }
+  if (e.code === 'KeyQ' && !e.repeat && !game.modal) dropCarriedDisk();
+  if (e.code === 'Escape') {
+    if (game.modal === 'verify') { closeAllModals(); }
+    else if (game.modal === 'submit') { cancelAction(); closeAllModals(); }
+    else cancelAction('已取消当前读条。');
+  }
+  if (game.modal === 'submit' && !game.player.action) {
+    if (e.code === 'Digit1') chooseSubmitSide('JIA');
+    if (e.code === 'Digit2') chooseSubmitSide('YI');
+  }
+});
+window.addEventListener('keyup', e => {
+  input.keys.delete(e.code);
+  if (e.code === 'KeyE') input.eHeld = false;
+});
+window.addEventListener('blur', () => {
+  input.keys.clear(); input.eHeld = false;
+  if (game?.player?.action && game.player.action.type !== 'submit') cancelAction('窗口失焦，读条中断。');
+});
+
+document.querySelectorAll('.duration-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectedDuration = Number(btn.dataset.sec);
+    document.querySelectorAll('.duration-btn').forEach(b => b.classList.toggle('active', b === btn));
+    AudioSys.init(); AudioSys.click();
+  });
+});
+$('startBtn').addEventListener('click', startMatch);
+$('restartBtn').addEventListener('click', startMatch);
+$('verifyClose').addEventListener('click', () => { AudioSys.click(); closeAllModals(); });
+$('verifyRecheck').addEventListener('click', () => {
+  const terminalId = game.verifyResult?.terminalId;
+  closeAllModals();
+  const disk = getCarriedDisk();
+  if (!terminalId || !disk) return;
+  startAction({
+    kind: 'verify', terminalId, duration: CONFIG.verifyTimeSec
+  }, { hold: false, virtualHold: true });
+});
+$('submitCancel').addEventListener('click', () => {
+  AudioSys.click();
+  cancelAction();
+  closeAllModals();
+});
+ui.submitChoices.forEach(btn => {
+  btn.addEventListener('click', () => chooseSubmitSide(btn.dataset.side));
+});
+
+function startMatch() {
+  AudioSys.init();
+  game = createGame(selectedDuration);
+  game.phase = 'playing';
+  input.keys.clear(); input.eHeld = false;
+  ui.toastLayer.innerHTML = '';
+  ui.startScreen.classList.add('hidden');
+  ui.endScreen.classList.add('hidden');
+  ui.hud.classList.remove('hidden');
+  closeAllModals();
+  showToast('截稿开始', '先取 A/B 的机上 U 盘，或前往 C/D/E 按住 E 破译。', 'gold', 4200);
+}
+
+let last = performance.now();
+let accumulator = 0;
+const FIXED_STEP = 1 / 30;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .1);
+  last = now;
+  nowSec = now / 1000;
+  if (game.phase === 'playing') {
+    accumulator += dt;
+    while (accumulator >= FIXED_STEP) {
+      update(FIXED_STEP);
+      accumulator -= FIXED_STEP;
+      if (game.phase !== 'playing') { accumulator = 0; break; }
+    }
+  }
+  updateHUD();
+  render();
+  requestAnimationFrame(frame);
+}
+
+/* =========================================================
+   11. 最小规则自检：控制台调用 GreyLamp.runRuleTests()
+   ========================================================= */
+function runRuleTests() {
+  const results = [];
+  const assert = (name, ok) => results.push({ name, passed: !!ok });
+  const seq = values => () => values.shift();
+
+  const none = rollVerify('JIA', seq([.9]));
+  assert('无触发时推荐真稿且显示正常', !none.triggered && none.recommended === 'JIA' && none.displayState === 'normal');
+
+  const trap = rollVerify('JIA', seq([.1, .9]));
+  assert('触发正向陷阱时推荐仍为真但显示异常',
+    trap.triggered && trap.mode === 'normal_trap' && trap.recommended === 'JIA' && trap.displayState === 'abnormal');
+
+  const reverse = rollVerify('JIA', seq([.1, .1]));
+  assert('触发逆向时推荐假稿且显示异常',
+    reverse.triggered && reverse.mode === 'reverse' && reverse.recommended === 'YI' && reverse.displayState === 'abnormal');
+
+  assert('错误扣时公式为剩余时间减10秒', 100 - CONFIG.wrongSubmitPenaltySec === 90);
+  assert('胜利阈值为3份不同档案', CONFIG.requiredCorrect === 3);
+  const passed = results.every(r => r.passed);
+  console.table(results);
+  console.log(`[${CONFIG.rulesetId}] ${passed ? '全部通过' : '存在失败'}`);
+  return { passed, results };
+}
+
+game = createGame(CONFIG.matchDurationSec);
+requestAnimationFrame(frame);
+
+window.GreyLamp = {
+  CONFIG, MAP,
+  get game() { return game; },
+  rollVerify,
+  runRuleTests,
+  startMatch
+};
+console.info(`灰灯山庄原型已加载：${CONFIG.rulesetId}。可执行 GreyLamp.runRuleTests() 查看校验规则断言。`);
+</script>
+</body>
+</html>
