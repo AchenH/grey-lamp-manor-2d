@@ -12,13 +12,18 @@ const Art = {
 
 function resizeCanvas() {
   dpr = Math.min(window.devicePixelRatio || 1, 2);
-  viewW = innerWidth; viewH = innerHeight;
+  const app = document.getElementById('app');
+  // 强制横屏使用 CSS rotate：getBoundingClientRect 是旋转后的视觉包围盒，
+  // 画布需要的是旋转前的布局尺寸，因此使用 clientWidth/clientHeight。
+  viewW = app?.clientWidth || innerWidth;
+  viewH = app?.clientHeight || innerHeight;
   canvas.width = Math.floor(viewW * dpr);
   canvas.height = Math.floor(viewH * dpr);
   canvas.style.width = `${viewW}px`;
   canvas.style.height = `${viewH}px`;
 }
 window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 180));
 resizeCanvas();
 
 function rr(x, y, w, h, r) {

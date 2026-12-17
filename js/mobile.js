@@ -2,6 +2,9 @@
 
 const MobileControls = {
   active: false,
+  forcedLandscape: false,
+  rotateDirection: 90,
+  resizeTimers: [],
   pointerId: null,
   centerX: 0,
   centerY: 0,
@@ -22,11 +25,97 @@ const MobileControls = {
 
     this.bindJoystick();
     this.bindButtons();
-    window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 180));
-    window.visualViewport?.addEventListener('resize', () => resizeCanvas());
+    this.bindOrientationFallback();
+    this.updateViewportVars();
+    this.updateOrientation();
+
+    window.addEventListener('resize', () => this.handleViewportChange());
+    window.addEventListener('orientationchange', () => {
+      this.updateViewportVars();
+      this.updateOrientation();
+      this.scheduleResize();
+    });
+    window.visualViewport?.addEventListener('resize', () => this.handleViewportChange());
+    screen.orientation?.addEventListener?.('change', () => this.handleViewportChange());
+    document.addEventListener('fullscreenchange', () => this.scheduleResize());
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) this.reset();
+      else this.scheduleResize();
     });
+    document.addEventListener('gesturestart', e => e.preventDefault());
+  },
+
+  bindOrientationFallback() {
+    const saved = Number(localStorage.getItem('greyLamp.forceRotate'));
+    this.rotateDirection = saved === -90 ? -90 : 90;
+    document.getElementById('btnForceLandscapeLeft')?.addEventListener('click', async () => {
+      await this.lockNativeLandscape();
+      this.enableForceLandscape(90);
+    });
+    document.getElementById('btnForceLandscapeRight')?.addEventListener('click', async () => {
+      await this.lockNativeLandscape();
+      this.enableForceLandscape(-90);
+    });
+    document.getElementById('btnRetryOrientation')?.addEventListener('click', async () => {
+      await this.lockNativeLandscape();
+      this.handleViewportChange();
+      this.scheduleResize();
+    });
+  },
+
+  updateViewportVars() {
+    const w = window.visualViewport?.width || window.innerWidth;
+    const h = window.visualViewport?.height || window.innerHeight;
+    document.documentElement.style.setProperty('--app-w', `${Math.round(w)}px`);
+    document.documentElement.style.setProperty('--app-h', `${Math.round(h)}px`);
+  },
+
+  updateOrientation() {
+    const portrait = this.isMobile && window.innerHeight >= window.innerWidth;
+    document.body.classList.toggle('orientation-portrait', portrait);
+    document.body.classList.toggle('orientation-landscape', !portrait);
+    if (!portrait && this.forcedLandscape) this.disableForceLandscape(false);
+  },
+
+  handleViewportChange() {
+    this.updateViewportVars();
+    this.updateOrientation();
+    this.scheduleResize();
+  },
+
+  scheduleResize() {
+    if (typeof resizeCanvas !== 'function') return;
+    resizeCanvas();
+    this.resizeTimers.forEach(clearTimeout);
+    this.resizeTimers = [90, 220, 480].map(ms => setTimeout(resizeCanvas, ms));
+  },
+
+  enableForceLandscape(direction = this.rotateDirection) {
+    this.rotateDirection = direction === -90 ? -90 : 90;
+    try { localStorage.setItem('greyLamp.forceRotate', String(this.rotateDirection)); } catch (_) {}
+    this.forcedLandscape = true;
+    this.updateViewportVars();
+    document.documentElement.style.setProperty('--force-rotate', `${this.rotateDirection}deg`);
+    document.body.classList.add('force-landscape');
+    this.scheduleResize();
+  },
+
+  disableForceLandscape(resize = true) {
+    this.forcedLandscape = false;
+    document.body.classList.remove('force-landscape');
+    if (resize) this.scheduleResize();
+  },
+
+  async lockNativeLandscape() {
+    try {
+      const el = document.documentElement;
+      if (el.requestFullscreen && !document.fullscreenElement) {
+        await el.requestFullscreen();
+      }
+    } catch (_) { /* iOS Safari 或 WebView 可能不支持全屏 */ }
+    try {
+      if (screen.orientation?.lock) await screen.orientation.lock('landscape');
+    } catch (_) { /* 系统方向锁/非全屏状态会拒绝，使用 CSS 兜底 */ }
   },
 
   bindJoystick() {
@@ -123,20 +212,27 @@ const MobileControls = {
     this.bindTapButton('btnBoard', () => pressBoardAction());
     this.bindTapButton('btnDrop', () => pressDrop());
     this.bindTapButton('btnCancel', () => pressEscape());
+    this.bindTapButton('btnRotate', () => {
+      this.enableForceLandscape(this.rotateDirection === 90 ? -90 : 90);
+    });
   },
 
-  enterImmersive() {
+  async enterImmersive() {
     if (!this.isMobile) return;
     this.setActive(true);
-    const el = document.documentElement;
-    if (el.requestFullscreen && !document.fullscreenElement) {
-      el.requestFullscreen().catch(() => {});
-    }
-    if (screen.orientation?.lock) {
-      screen.orientation.lock('landscape').catch(() => {});
-    }
     window.scrollTo(0, 0);
-    setTimeout(() => resizeCanvas(), 250);
+    this.updateViewportVars();
+    await this.lockNativeLandscape();
+    this.handleViewportChange();
+
+    // 原生锁横屏被系统方向锁/iOS WebView 拒绝时，直接旋转游戏容器，
+    // 避免用户停留在竖屏提示或看到未重排的小画面。
+    setTimeout(() => {
+      if (window.innerHeight >= window.innerWidth && !this.forcedLandscape) {
+        this.enableForceLandscape(this.rotateDirection);
+      }
+      this.scheduleResize();
+    }, 420);
   },
 
   setActive(active) {

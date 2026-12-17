@@ -1,7 +1,7 @@
 'use strict';
 
 const CONFIG = {
-  rulesetId: 'grey-lamp-v2.4-dual-device-touch',
+  rulesetId: 'grey-lamp-v2.4.1-mobile-orientation',
   matchDurationSec: 600,
   durationOptions: [420, 600],
   requiredCorrect: 3,

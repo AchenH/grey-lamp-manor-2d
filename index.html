@@ -50,12 +50,18 @@
       <button id="btnDrop" class="touch-btn small" type="button">丢盘</button>
       <button id="btnBoard" class="touch-btn" type="button">板窗</button>
       <button id="btnInteract" class="touch-btn primary" type="button">交互</button>
+      <button id="btnRotate" class="touch-btn small" type="button">转屏</button>
     </div>
   </div>
   <div id="rotateHint" class="rotate-hint">
     <div class="rotate-card">
       <b>建议横屏进入山庄</b>
-      <span>旋转手机后将自动使用大屏与触屏按键</span>
+      <span id="rotateMessage">旋转手机后会自动切换；若系统锁定了方向，可使用强制横屏布局。</span>
+      <div class="rotate-actions">
+        <button id="btnForceLandscapeLeft" class="btn primary" type="button">向左横屏</button>
+        <button id="btnForceLandscapeRight" class="btn" type="button">向右横屏</button>
+        <button id="btnRetryOrientation" class="btn ghost" type="button">重新检测</button>
+      </div>
     </div>
   </div>
 
