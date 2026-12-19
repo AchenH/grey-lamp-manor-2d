@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "cutscenes": {
+    "c01": {
+      "file": "assets/chapter01/cutscenes/c01.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C01_雨夜抵达.png",
+      "label": "雨夜抵达",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c02": {
+      "file": "assets/chapter01/cutscenes/c02.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C02_门厅集合.png",
+      "label": "门厅集合",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c03": {
+      "file": "assets/chapter01/cutscenes/c03.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C03_INK播报.png",
+      "label": "INK 播报",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c04": {
+      "file": "assets/chapter01/cutscenes/c04.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C04_截稿追逐.png",
+      "label": "截稿追逐",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c05": {
+      "file": "assets/chapter01/cutscenes/c05.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C05_预置路线.png",
+      "label": "预置路线",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c06": {
+      "file": "assets/chapter01/cutscenes/c06.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C06_伤口回滚.png",
+      "label": "伤口回滚",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c07": {
+      "file": "assets/chapter01/cutscenes/c07.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C07_时间戳异常.png",
+      "label": "时间戳异常",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c08": {
+      "file": "assets/chapter01/cutscenes/c08.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C08_缺失铭牌.png",
+      "label": "缺失铭牌",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c09": {
+      "file": "assets/chapter01/cutscenes/c09.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C09_推演中断.png",
+      "label": "推演中断",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c10": {
+      "file": "assets/chapter01/cutscenes/c10.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C10_检查点回滚.png",
+      "label": "检查点回滚",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c11": {
+      "file": "assets/chapter01/cutscenes/c11.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C11_第一组档案.png",
+      "label": "第一组档案",
+      "size": [
+        1920,
+        1080
+      ]
+    },
+    "c12": {
+      "file": "assets/chapter01/cutscenes/c12.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/触发动画/无字关键帧/C12_门未打开.png",
+      "label": "门未打开",
+      "size": [
+        1920,
+        1080
+      ]
+    }
+  },
+  "floors": {
+    "stone_inlay": {
+      "file": "assets/chapter01/map/floors/stone_inlay.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/11_现代翻新地面v2/modern-gothic-dark-stone-inlay.png",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "diamond": {
+      "file": "assets/chapter01/map/floors/diamond.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/11_现代翻新地面v2/modern-gothic-diamond-tile.png",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "herringbone": {
+      "file": "assets/chapter01/map/floors/herringbone.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/11_现代翻新地面v2/modern-gothic-herringbone-tile.png",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "slab": {
+      "file": "assets/chapter01/map/floors/slab.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/11_现代翻新地面v2/modern-gothic-sparse-slab-tile.png",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "runner": {
+      "file": "assets/chapter01/map/floors/runner.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/11_现代翻新地面v2/luxury-burgundy-gothic-runner.png",
+      "size": [
+        768,
+        1536
+      ]
+    }
+  },
+  "props": {
+    "bookshelf": {
+      "file": "assets/chapter01/map/props/bookshelf.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/04_地图精绘_家具与障碍物/04_家具障碍_哥特高书架.png",
+      "size": [
+        614,
+        900
+      ]
+    },
+    "table": {
+      "file": "assets/chapter01/map/props/table.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/04_地图精绘_家具与障碍物/03_家具障碍_雕花实木长桌.png",
+      "size": [
+        900,
+        723
+      ]
+    },
+    "wardrobe": {
+      "file": "assets/chapter01/map/props/wardrobe.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/04_地图精绘_家具与障碍物/01_家具障碍_哥特藏身衣柜.png",
+      "size": [
+        684,
+        900
+      ]
+    },
+    "crate": {
+      "file": "assets/chapter01/map/props/crate.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/04_地图精绘_家具与障碍物/02_家具障碍_金属包角旧木箱.png",
+      "size": [
+        900,
+        840
+      ]
+    },
+    "plant": {
+      "file": "assets/chapter01/map/props/plant.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/03_地图精绘_墙面与植物/01_墙面植物_旧陶盆盆景.png",
+      "size": [
+        896,
+        900
+      ]
+    },
+    "painting": {
+      "file": "assets/chapter01/map/props/painting.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/03_地图精绘_墙面与植物/02_墙面装饰_哥特山庄油画.png",
+      "size": [
+        900,
+        659
+      ]
+    },
+    "terminal": {
+      "file": "assets/chapter01/map/props/terminal.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/05_地图精绘_剧情装置/01_剧情装置_未破译密码终端.png",
+      "size": [
+        875,
+        900
+      ]
+    },
+    "terminal_active": {
+      "file": "assets/chapter01/map/props/terminal_active.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/05_地图精绘_剧情装置/02_剧情装置_破译中密码终端.png",
+      "size": [
+        887,
+        900
+      ]
+    },
+    "scanner": {
+      "file": "assets/chapter01/map/props/scanner.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/05_地图精绘_剧情装置/03_剧情装置_档案校验扫描系统.png",
+      "size": [
+        900,
+        888
+      ]
+    },
+    "typewriter": {
+      "file": "assets/chapter01/map/props/typewriter.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/05_地图精绘_剧情装置/04_剧情装置_豪华定稿打字机.png",
+      "size": [
+        900,
+        887
+      ]
+    },
+    "supply": {
+      "file": "assets/chapter01/map/props/supply.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/08_消耗道具与物资箱/03_物资箱_可搜索关闭状态.png",
+      "size": [
+        900,
+        747
+      ]
+    },
+    "statue_mourning": {
+      "file": "assets/chapter01/map/props/statue_mourning.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/v2_05_家具障碍_哀悼女神雕像_张扬高俯视.png",
+      "size": [
+        472,
+        900
+      ]
+    },
+    "dining_table_long": {
+      "file": "assets/chapter01/map/props/dining_table_long.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/v2_06_家具障碍_超长待客餐桌_高俯视.png",
+      "size": [
+        900,
+        598
+      ]
+    },
+    "crate_metal_riveted": {
+      "file": "assets/chapter01/map/props/crate_metal_riveted.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/07_物资箱_铆钉铁皮箱.png",
+      "size": [
+        900,
+        810
+      ]
+    },
+    "crate_wood_rope": {
+      "file": "assets/chapter01/map/props/crate_wood_rope.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/08_物资箱_麻绳普通木箱.png",
+      "size": [
+        900,
+        707
+      ]
+    },
+    "desk_luxury_clue": {
+      "file": "assets/chapter01/map/props/desk_luxury_clue.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/09_家具障碍_豪华书桌.png",
+      "size": [
+        900,
+        868
+      ]
+    },
+    "bonsai_tall_cypress": {
+      "file": "assets/chapter01/map/props/bonsai_tall_cypress.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/10_长廊盆景_高瘦层柏.png",
+      "size": [
+        324,
+        900
+      ]
+    },
+    "bonsai_welcome_pine": {
+      "file": "assets/chapter01/map/props/bonsai_welcome_pine.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/11_长廊盆景_迎宾宽松.png",
+      "size": [
+        900,
+        888
+      ]
+    },
+    "bonsai_corrupted_half_dead": {
+      "file": "assets/chapter01/map/props/bonsai_corrupted_half_dead.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/12_异常盆景_半枯鎏金盆.png",
+      "size": [
+        896,
+        900
+      ]
+    },
+    "painting_scratched_family": {
+      "file": "assets/chapter01/map/props/painting_scratched_family.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/13_墙面装饰_刮脸家族肖像.png",
+      "size": [
+        679,
+        900
+      ]
+    },
+    "painting_manor_panorama": {
+      "file": "assets/chapter01/map/props/painting_manor_panorama.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/14_墙面装饰_山庄横幅油画.png",
+      "size": [
+        900,
+        502
+      ]
+    },
+    "tapestry_gothic_torn": {
+      "file": "assets/chapter01/map/props/tapestry_gothic_torn.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/15_墙面装饰_哥特挂毯.png",
+      "size": [
+        703,
+        900
+      ]
+    },
+    "bookshelf_double_archive": {
+      "file": "assets/chapter01/map/props/bookshelf_double_archive.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/16_家具障碍_双拱豪华书柜.png",
+      "size": [
+        674,
+        900
+      ]
+    },
+    "wardrobe_mirror_hiding": {
+      "file": "assets/chapter01/map/props/wardrobe_mirror_hiding.webp",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/17_家具障碍_镜面豪华衣橱.png",
+      "size": [
+        573,
+        900
+      ]
+    }
+  },
+  "characters": {
+    "fengyi": {
+      "id": "fengyi",
+      "name": "风衣侦探",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏搭建区/art_source/characters_2d/characters/fengyi/model/model_master.png",
+      "model": "assets/chapter01/characters/fengyi/model.webp",
+      "avatar": "assets/chapter01/characters/fengyi/avatar.webp",
+      "idle": "assets/chapter01/characters/fengyi/idle.webp",
+      "modelSize": [
+        1024,
+        1024
+      ],
+      "walk": {
+        "id": "fengyi",
+        "type": "walk",
+        "frames": [
+          "assets/chapter01/characters/fengyi/walk/walk_0.webp",
+          "assets/chapter01/characters/fengyi/walk/walk_1.webp",
+          "assets/chapter01/characters/fengyi/walk/walk_2.webp",
+          "assets/chapter01/characters/fengyi/walk/walk_3.webp",
+          "assets/chapter01/characters/fengyi/walk/walk_4.webp",
+          "assets/chapter01/characters/fengyi/walk/walk_5.webp",
+          "assets/chapter01/characters/fengyi/walk/walk_6.webp",
+          "assets/chapter01/characters/fengyi/walk/walk_7.webp"
+        ],
+        "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/10_角色状态与技能/侦探1_风衣侦探/04_AI补帧8帧/侦探1_健康行走_8帧补帧条.png",
+        "frameSize": [
+          896,
+          768
+        ],
+        "note": "Runtime placeholder derived from delivered 8-frame walk strip; replace with formal B-level art before final action pass."
+      }
+    },
+    "lu": {
+      "id": "lu",
+      "name": "陆",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏搭建区/art_source/characters_2d/characters/lu/model/model_master.png",
+      "model": "assets/chapter01/characters/lu/model.webp",
+      "avatar": "assets/chapter01/characters/lu/avatar.webp",
+      "idle": "assets/chapter01/characters/lu/idle.webp",
+      "modelSize": [
+        1024,
+        1024
+      ],
+      "walk": {
+        "id": "lu",
+        "type": "walk",
+        "frames": [
+          "assets/chapter01/characters/lu/walk/walk_0.webp",
+          "assets/chapter01/characters/lu/walk/walk_1.webp",
+          "assets/chapter01/characters/lu/walk/walk_2.webp",
+          "assets/chapter01/characters/lu/walk/walk_3.webp",
+          "assets/chapter01/characters/lu/walk/walk_4.webp",
+          "assets/chapter01/characters/lu/walk/walk_5.webp",
+          "assets/chapter01/characters/lu/walk/walk_6.webp",
+          "assets/chapter01/characters/lu/walk/walk_7.webp"
+        ],
+        "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/10_角色状态与技能/侦探2_档案员陆/04_AI补帧8帧/侦探2_健康行走_8帧补帧条.png",
+        "frameSize": [
+          896,
+          768
+        ],
+        "note": "Runtime placeholder derived from delivered 8-frame walk strip; replace with formal B-level art before final action pass."
+      }
+    },
+    "su": {
+      "id": "su",
+      "name": "苏",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏搭建区/art_source/characters_2d/characters/su/model/model_master.png",
+      "model": "assets/chapter01/characters/su/model.webp",
+      "avatar": "assets/chapter01/characters/su/avatar.webp",
+      "idle": "assets/chapter01/characters/su/idle.webp",
+      "modelSize": [
+        1024,
+        1024
+      ],
+      "walk": {
+        "id": "su",
+        "type": "walk",
+        "frames": [
+          "assets/chapter01/characters/su/walk/walk_0.webp",
+          "assets/chapter01/characters/su/walk/walk_1.webp",
+          "assets/chapter01/characters/su/walk/walk_2.webp",
+          "assets/chapter01/characters/su/walk/walk_3.webp",
+          "assets/chapter01/characters/su/walk/walk_4.webp",
+          "assets/chapter01/characters/su/walk/walk_5.webp",
+          "assets/chapter01/characters/su/walk/walk_6.webp",
+          "assets/chapter01/characters/su/walk/walk_7.webp"
+        ],
+        "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/10_角色状态与技能/侦探3_技术侦探苏/04_AI补帧8帧/侦探3_健康行走_8帧补帧条.png",
+        "frameSize": [
+          896,
+          768
+        ],
+        "note": "Runtime placeholder derived from delivered 8-frame walk strip; replace with formal B-level art before final action pass."
+      }
+    },
+    "laoji": {
+      "id": "laoji",
+      "name": "老季",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏搭建区/art_source/characters_2d/characters/laoji/model/model_master.png",
+      "model": "assets/chapter01/characters/laoji/model.webp",
+      "avatar": "assets/chapter01/characters/laoji/avatar.webp",
+      "idle": "assets/chapter01/characters/laoji/idle.webp",
+      "modelSize": [
+        1024,
+        1024
+      ],
+      "walk": {
+        "id": "laoji",
+        "type": "walk",
+        "frames": [
+          "assets/chapter01/characters/laoji/walk/walk_0.webp",
+          "assets/chapter01/characters/laoji/walk/walk_1.webp",
+          "assets/chapter01/characters/laoji/walk/walk_2.webp",
+          "assets/chapter01/characters/laoji/walk/walk_3.webp",
+          "assets/chapter01/characters/laoji/walk/walk_4.webp",
+          "assets/chapter01/characters/laoji/walk/walk_5.webp",
+          "assets/chapter01/characters/laoji/walk/walk_6.webp",
+          "assets/chapter01/characters/laoji/walk/walk_7.webp"
+        ],
+        "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/10_角色状态与技能/侦探4_老侦探季/04_AI补帧8帧/侦探4_健康行走_8帧补帧条.png",
+        "frameSize": [
+          896,
+          768
+        ],
+        "note": "Runtime placeholder derived from delivered 8-frame walk strip; replace with formal B-level art before final action pass."
+      }
+    },
+    "wushen": {
+      "id": "wushen",
+      "name": "污身",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏搭建区/art_source/characters_2d/characters/wushen/model/model_master.png",
+      "model": "assets/chapter01/characters/wushen/model.webp",
+      "avatar": "assets/chapter01/characters/wushen/avatar.webp",
+      "idle": "assets/chapter01/characters/wushen/idle.webp",
+      "modelSize": [
+        1024,
+        1024
+      ],
+      "chase": {
+        "id": "wushen",
+        "type": "chase",
+        "frames": [
+          "assets/chapter01/characters/wushen/chase/chase_0.webp",
+          "assets/chapter01/characters/wushen/chase/chase_1.webp",
+          "assets/chapter01/characters/wushen/chase/chase_2.webp",
+          "assets/chapter01/characters/wushen/chase/chase_3.webp",
+          "assets/chapter01/characters/wushen/chase/chase_4.webp",
+          "assets/chapter01/characters/wushen/chase/chase_5.webp",
+          "assets/chapter01/characters/wushen/chase/chase_6.webp",
+          "assets/chapter01/characters/wushen/chase/chase_7.webp"
+        ],
+        "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/灰灯山庄_新增美术资料汇总_20261218/10_角色状态与技能/恶灵_污身/03_动作8帧/切帧_追击疾行_8帧",
+        "frameSize": [
+          896,
+          768
+        ],
+        "note": "Runtime placeholder derived from delivered 8-frame chase strip."
+      }
+    }
+  },
+  "ui": {
+    "ink_avatar": "assets/chapter01/ui/avatar_ink.webp",
+    "observer_avatar": "assets/chapter01/ui/avatar_observer.webp"
+  },
+  "keyart": {
+    "file": "assets/chapter01/keyart.webp",
+    "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/海报/无字底图/chapter01_generated_deduction_keyart_v1.png",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "audio": {
+    "calm": {
+      "file": "assets/chapter01/audio/bgm/bgm_calm_deduction.m4a",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/音频/bgm/chapter01_bgm_calm_deduction_v1.m4a",
+      "bytes": 3388086
+    },
+    "chase": {
+      "file": "assets/chapter01/audio/bgm/bgm_chase_pressure.m4a",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/音频/bgm/chapter01_bgm_chase_pressure_v1.m4a",
+      "bytes": 3230232
+    },
+    "roar": {
+      "file": "assets/chapter01/audio/sfx/wushen_roar.wav",
+      "source": "C:/Users/HUAWEI/Desktop/灰灯山庄/新版2D游戏内容/游戏剧情/第一章美术资源/音频/sfx/chapter01_sfx_wushen_roar_v1.wav",
+      "bytes": 635460
+    }
+  }
+}

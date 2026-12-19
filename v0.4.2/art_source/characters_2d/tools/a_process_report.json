@@ -1,0 +1,250 @@
+{
+  "characters": {
+    "fengyi": {
+      "targetHeight": 1176,
+      "rawBBox": [
+        414,
+        51,
+        1134,
+        1506
+      ],
+      "finalBBox": [
+        475,
+        217,
+        1060,
+        1393
+      ],
+      "finalVisibleHeight": 1176,
+      "scale": 0.8068751859695797,
+      "pasteOffset": [
+        143,
+        177
+      ],
+      "cutoutMethod": "native-alpha",
+      "noPropsMethod": "native-alpha",
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "files": {
+        "master": "characters/fengyi/model/model_master.png",
+        "noProps": "characters/fengyi/model/model_no_props.png",
+        "sheet": "characters/fengyi/reference/model_sheet.png",
+        "anchorGuide": "characters/fengyi/preview/fengyi_anchor_guide.png"
+      },
+      "props": [
+        {
+          "file": "characters/fengyi/props/fengyi_prop_flashlight.png",
+          "method": "native-alpha",
+          "bbox": [
+            62,
+            141,
+            450,
+            466
+          ]
+        }
+      ]
+    },
+    "lu": {
+      "targetHeight": 1098,
+      "rawBBox": [
+        434,
+        61,
+        1084,
+        1488
+      ],
+      "finalBBox": [
+        517,
+        294,
+        1019,
+        1393
+      ],
+      "finalVisibleHeight": 1099,
+      "scale": 0.7680473975918966,
+      "pasteOffset": [
+        185,
+        249
+      ],
+      "cutoutMethod": "border-flood",
+      "noPropsMethod": "border-flood",
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "files": {
+        "master": "characters/lu/model/model_master.png",
+        "noProps": "characters/lu/model/model_no_props.png",
+        "sheet": "characters/lu/reference/model_sheet.png",
+        "anchorGuide": "characters/lu/preview/lu_anchor_guide.png"
+      },
+      "props": [
+        {
+          "file": "characters/lu/props/lu_prop_folder.png",
+          "method": "border-flood",
+          "bbox": [
+            92,
+            79,
+            420,
+            466
+          ]
+        },
+        {
+          "file": "characters/lu/props/lu_prop_keys.png",
+          "method": "native-alpha",
+          "bbox": [
+            76,
+            77,
+            435,
+            466
+          ]
+        }
+      ]
+    },
+    "su": {
+      "targetHeight": 1128,
+      "rawBBox": [
+        403,
+        34,
+        1093,
+        1506
+      ],
+      "finalBBox": [
+        503,
+        264,
+        1034,
+        1394
+      ],
+      "finalVisibleHeight": 1130,
+      "scale": 0.7649480569449788,
+      "pasteOffset": [
+        196,
+        240
+      ],
+      "cutoutMethod": "native-alpha",
+      "noPropsMethod": "native-alpha",
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "files": {
+        "master": "characters/su/model/model_master.png",
+        "noProps": "characters/su/model/model_no_props.png",
+        "sheet": "characters/su/reference/model_sheet.png",
+        "anchorGuide": "characters/su/preview/su_anchor_guide.png"
+      },
+      "props": [
+        {
+          "file": "characters/su/props/su_prop_handheld.png",
+          "method": "native-alpha",
+          "bbox": [
+            62,
+            158,
+            450,
+            466
+          ]
+        }
+      ]
+    },
+    "laoji": {
+      "targetHeight": 1080,
+      "rawBBox": [
+        351,
+        44,
+        1128,
+        1504
+      ],
+      "finalBBox": [
+        480,
+        314,
+        1055,
+        1394
+      ],
+      "finalVisibleHeight": 1080,
+      "scale": 0.7376769248282927,
+      "pasteOffset": [
+        222,
+        283
+      ],
+      "cutoutMethod": "border-flood",
+      "noPropsMethod": "border-flood",
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "files": {
+        "master": "characters/laoji/model/model_master.png",
+        "noProps": "characters/laoji/model/model_no_props.png",
+        "sheet": "characters/laoji/reference/model_sheet.png",
+        "anchorGuide": "characters/laoji/preview/laoji_anchor_guide.png"
+      },
+      "props": [
+        {
+          "file": "characters/laoji/props/laoji_prop_cane.png",
+          "method": "native-alpha",
+          "bbox": [
+            158,
+            78,
+            355,
+            467
+          ]
+        },
+        {
+          "file": "characters/laoji/props/laoji_prop_folder.png",
+          "method": "border-flood",
+          "bbox": [
+            118,
+            80,
+            394,
+            467
+          ]
+        }
+      ]
+    },
+    "wushen": {
+      "targetHeight": 1320,
+      "rawBBox": [
+        153,
+        33,
+        1325,
+        1510
+      ],
+      "finalBBox": [
+        244,
+        75,
+        1292,
+        1395
+      ],
+      "finalVisibleHeight": 1320,
+      "scale": 0.8903309870849887,
+      "pasteOffset": [
+        110,
+        48
+      ],
+      "cutoutMethod": "native-alpha",
+      "noPropsMethod": "same-as-master-no-removable-props",
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "files": {
+        "master": "characters/wushen/model/model_master.png",
+        "noProps": "characters/wushen/model/model_no_props.png",
+        "sheet": "characters/wushen/reference/model_sheet.png",
+        "anchorGuide": "characters/wushen/preview/wushen_anchor_guide.png"
+      },
+      "props": []
+    }
+  },
+  "props": {},
+  "roster": "00_preview/roster_5char.png"
+}

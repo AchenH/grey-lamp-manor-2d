@@ -1,0 +1,45 @@
+{
+  "assetSet": "grey-lamp-characters-2d-a-level-raw",
+  "version": "1.0",
+  "generatedAt": "2026-12-18",
+  "note": "A级别AI生成源图链接；下载后统一去底、缩放和锚点排版。model_sheet保留深底，不做透明处理。",
+  "references": {
+    "fengyi": "https://aka.doubaocdn.com/s/S0CMkFp9py",
+    "lu": "https://aka.doubaocdn.com/s/woIth9cyCO",
+    "su": "https://aka.doubaocdn.com/s/NsIcyyagzL",
+    "laoji": "https://aka.doubaocdn.com/s/yyk4PqZOA2",
+    "wushen": "https://aka.doubaocdn.com/s/AvyV6Vmy7X"
+  },
+  "masters": {
+    "fengyi": "https://aka.doubaocdn.com/s/Uq7RpjDIRd",
+    "lu": "https://aka.doubaocdn.com/s/OeUWmp4UzV",
+    "su": "https://aka.doubaocdn.com/s/l5GmABZx5h",
+    "laoji": "https://aka.doubaocdn.com/s/QAB0jleivY",
+    "wushen": "https://aka.doubaocdn.com/s/4YBFbCKwT3"
+  },
+  "noProps": {
+    "fengyi": "https://aka.doubaocdn.com/s/cPH9Uib97H",
+    "lu": "https://aka.doubaocdn.com/s/gAps8mWsUd",
+    "su": "https://aka.doubaocdn.com/s/06bSWfLUs1",
+    "laoji": "https://aka.doubaocdn.com/s/h1L0sHGUOX",
+    "wushen": "https://aka.doubaocdn.com/s/4YBFbCKwT3"
+  },
+  "sheets": {
+    "fengyi": "https://aka.doubaocdn.com/s/ibWByDaSUR",
+    "lu": "https://aka.doubaocdn.com/s/09UehO31iJ",
+    "su": "https://aka.doubaocdn.com/s/z4XGXATY4U",
+    "laoji": "https://aka.doubaocdn.com/s/eaF6nlU7Wi",
+    "wushen": "https://aka.doubaocdn.com/s/w5UBUYkRmz"
+  },
+  "props": {
+    "fengyi_flashlight": "https://aka.doubaocdn.com/s/oTnNo75UL5",
+    "lu_folder": "https://aka.doubaocdn.com/s/Tndm9pNBU1",
+    "lu_keys": "https://aka.doubaocdn.com/s/ZcSR2s9ZLV",
+    "su_handheld": "https://aka.doubaocdn.com/s/UAN6TJZO3Q",
+    "laoji_cane": "https://aka.doubaocdn.com/s/p7MnoOdwEa",
+    "laoji_folder": "https://aka.doubaocdn.com/s/Z0eptpHObv"
+  },
+  "v1_2_corrections": {
+    "wushen_model_sheet": "https://aka.doubaocdn.com/s/hheHDgUSsP"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "order": "灰灯山庄_人物2D建模_最终动作帧补完单_v1.2",
+  "date": "2026-12-18",
+  "section0": {
+    "cCountCorrected": true,
+    "cExpected": 136,
+    "removedFalseEightFrameGap": true,
+    "wushenModelSheetCorrected": true,
+    "wushenCorrectionSourceUrl": "https://aka.doubaocdn.com/s/hheHDgUSsP"
+  },
+  "generatedCandidates": {
+    "fengyi": {
+      "static": ["stand_healthy.png", "stand_injured.png", "downed_pose.png"],
+      "walk_healthy": 8,
+      "walk_injured": 8,
+      "work_channel": 4,
+      "skill_cast_teleport": 8,
+      "total": 31,
+      "status": "draft_needs_visual_qa"
+    }
+  },
+  "visualQaFindings": [
+    "walk_injured source sheet included model-generated frame numbers and a bright flashlight glow; top-label masking reduced but did not establish final acceptance.",
+    "skill_cast_teleport frames 003-007 contain enclosed/light-gray residual background or ink-wash patches after border flood removal; these need manual alpha cleanup or regeneration.",
+    "Automatic per-cell bbox normalization guarantees 512x512/corner-alpha output but does not prove foot contact, identity consistency, prop continuity, or loop smoothness."
+  ],
+  "notGenerated": {
+    "B_absentPaths": 141,
+    "C_expected": 136,
+    "D_expected": 96,
+    "absentTotal": 373
+  },
+  "manifestNote": "sync_manifest_frames.py currently counts existing 512x512 RGBA files as structurally present; this report records that the fengyi v1.2 action set is not final-art accepted. Missing/absent paths remain in manifest.missingFrames."
+}

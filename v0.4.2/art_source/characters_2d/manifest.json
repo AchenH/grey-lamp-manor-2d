@@ -1,0 +1,2564 @@
+{
+  "assetSet": "grey-lamp-characters-2d-v1",
+  "version": "1.0-delivery-abcd-wip",
+  "generatedAt": "2026-12-18",
+  "cell": {
+    "width": 512,
+    "height": 512,
+    "pivotX": 256,
+    "pivotY": 464
+  },
+  "masterCanvas": {
+    "width": 1536,
+    "height": 1536,
+    "pivotX": 768,
+    "pivotY": 1392
+  },
+  "roster": "00_preview/roster_5char.png",
+  "characters": {
+    "fengyi": {
+      "displayName": "风衣侦探",
+      "heightPx": 392,
+      "masterHeightPx1536": 1176,
+      "accent": "#E2C47A",
+      "skill": "终章遁走",
+      "model": {
+        "master": "characters/fengyi/model/model_master.png",
+        "noProps": "characters/fengyi/model/model_no_props.png",
+        "sheet": "characters/fengyi/reference/model_sheet.png"
+      },
+      "anchorGuide": "characters/fengyi/preview/fengyi_anchor_guide.png",
+      "props": [
+        {
+          "id": "flashlight",
+          "file": "characters/fengyi/props/fengyi_prop_flashlight.png",
+          "grip": [
+            0.52,
+            0.58
+          ]
+        }
+      ],
+      "staticPoses": [
+        {
+          "id": "stand_healthy",
+          "file": "characters/fengyi/sprites/stand_healthy.png",
+          "status": "draft_needs_qa",
+          "qaAccepted": false
+        },
+        {
+          "id": "stand_injured",
+          "file": "characters/fengyi/sprites/stand_injured.png",
+          "status": "draft_needs_qa",
+          "qaAccepted": false
+        },
+        {
+          "id": "downed_pose",
+          "file": "characters/fengyi/sprites/downed_pose.png",
+          "status": "draft_needs_qa",
+          "qaAccepted": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "walk_healthy",
+          "batch": "B",
+          "frames": 8,
+          "fps": 10,
+          "loop": true,
+          "status": "draft_needs_qa",
+          "files": [
+            "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_000.png",
+            "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_001.png",
+            "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_002.png",
+            "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_003.png",
+            "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_004.png",
+            "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_005.png",
+            "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_006.png",
+            "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_007.png"
+          ],
+          "deliveredFrames": 8,
+          "qaAccepted": false
+        },
+        {
+          "id": "walk_injured",
+          "batch": "B",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "status": "draft_needs_qa",
+          "files": [
+            "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_000.png",
+            "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_001.png",
+            "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_002.png",
+            "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_003.png",
+            "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_004.png",
+            "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_005.png",
+            "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_006.png",
+            "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_007.png"
+          ],
+          "deliveredFrames": 8,
+          "qaAccepted": false
+        },
+        {
+          "id": "work_channel",
+          "batch": "B",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "status": "draft_needs_qa",
+          "files": [
+            "characters/fengyi/sprites/work_channel/fengyi_work_channel_000.png",
+            "characters/fengyi/sprites/work_channel/fengyi_work_channel_001.png",
+            "characters/fengyi/sprites/work_channel/fengyi_work_channel_002.png",
+            "characters/fengyi/sprites/work_channel/fengyi_work_channel_003.png"
+          ],
+          "deliveredFrames": 4,
+          "qaAccepted": false
+        },
+        {
+          "id": "skill_cast_teleport",
+          "batch": "B",
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "status": "draft_needs_qa",
+          "files": [
+            "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_000.png",
+            "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_001.png",
+            "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_002.png",
+            "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_003.png",
+            "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_004.png",
+            "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_005.png",
+            "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_006.png",
+            "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_007.png"
+          ],
+          "note": "fengyi starts from downed_pose; lu injured-to-healthy; su and laoji return to healthy pose.",
+          "deliveredFrames": 8,
+          "qaAccepted": false
+        },
+        {
+          "id": "hit_react",
+          "batch": "C",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/fengyi/sprites/hit_react/fengyi_hit_react_000.png",
+            "characters/fengyi/sprites/hit_react/fengyi_hit_react_001.png",
+            "characters/fengyi/sprites/hit_react/fengyi_hit_react_002.png",
+            "characters/fengyi/sprites/hit_react/fengyi_hit_react_003.png"
+          ],
+          "missingFrames": [
+            "characters/fengyi/sprites/hit_react/fengyi_hit_react_000.png",
+            "characters/fengyi/sprites/hit_react/fengyi_hit_react_001.png",
+            "characters/fengyi/sprites/hit_react/fengyi_hit_react_002.png",
+            "characters/fengyi/sprites/hit_react/fengyi_hit_react_003.png"
+          ],
+          "note": "ends at stand_injured",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "downed_react",
+          "batch": "C",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_000.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_001.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_002.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_003.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_004.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_005.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_006.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_007.png"
+          ],
+          "missingFrames": [
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_000.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_001.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_002.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_003.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_004.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_005.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_006.png",
+            "characters/fengyi/sprites/downed_react/fengyi_downed_react_007.png"
+          ],
+          "note": "ends at downed_pose",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "getup",
+          "batch": "C",
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/fengyi/sprites/getup/fengyi_getup_000.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_001.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_002.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_003.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_004.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_005.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_006.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_007.png"
+          ],
+          "missingFrames": [
+            "characters/fengyi/sprites/getup/fengyi_getup_000.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_001.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_002.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_003.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_004.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_005.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_006.png",
+            "characters/fengyi/sprites/getup/fengyi_getup_007.png"
+          ],
+          "note": "starts at downed_pose and ends at stand_healthy",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "vault",
+          "batch": "C",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/fengyi/sprites/vault/fengyi_vault_000.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_001.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_002.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_003.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_004.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_005.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_006.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_007.png"
+          ],
+          "missingFrames": [
+            "characters/fengyi/sprites/vault/fengyi_vault_000.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_001.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_002.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_003.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_004.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_005.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_006.png",
+            "characters/fengyi/sprites/vault/fengyi_vault_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "idle_healthy",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_000.png",
+            "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_001.png",
+            "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_002.png",
+            "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_003.png"
+          ],
+          "missingFrames": [
+            "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_000.png",
+            "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_001.png",
+            "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_002.png",
+            "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "idle_injured",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_000.png",
+            "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_001.png",
+            "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_002.png",
+            "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_003.png"
+          ],
+          "missingFrames": [
+            "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_000.png",
+            "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_001.png",
+            "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_002.png",
+            "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "downed_crawl",
+          "batch": "D",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_000.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_001.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_002.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_003.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_004.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_005.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_006.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_007.png"
+          ],
+          "missingFrames": [
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_000.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_001.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_002.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_003.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_004.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_005.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_006.png",
+            "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_007.png"
+          ],
+          "note": "Expansion asset only; current competitive rules do not enable downed crawling.",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hide_enter",
+          "batch": "D",
+          "frames": 4,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_000.png",
+            "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_001.png",
+            "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_002.png",
+            "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_003.png"
+          ],
+          "missingFrames": [
+            "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_000.png",
+            "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_001.png",
+            "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_002.png",
+            "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_003.png"
+          ],
+          "note": "fps default assigned because order did not specify fps",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hidden_idle",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_000.png",
+            "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_001.png",
+            "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_002.png",
+            "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_003.png"
+          ],
+          "missingFrames": [
+            "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_000.png",
+            "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_001.png",
+            "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_002.png",
+            "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_003.png"
+          ],
+          "note": "fps default assigned because order did not specify fps",
+          "deliveredFrames": 0
+        }
+      ]
+    },
+    "lu": {
+      "displayName": "陆",
+      "heightPx": 366,
+      "masterHeightPx1536": 1098,
+      "accent": "#63C7B2",
+      "skill": "紧急处理",
+      "model": {
+        "master": "characters/lu/model/model_master.png",
+        "noProps": "characters/lu/model/model_no_props.png",
+        "sheet": "characters/lu/reference/model_sheet.png"
+      },
+      "anchorGuide": "characters/lu/preview/lu_anchor_guide.png",
+      "props": [
+        {
+          "id": "folder",
+          "file": "characters/lu/props/lu_prop_folder.png",
+          "grip": [
+            0.5,
+            0.56
+          ]
+        },
+        {
+          "id": "keys",
+          "file": "characters/lu/props/lu_prop_keys.png",
+          "grip": [
+            0.52,
+            0.3
+          ]
+        }
+      ],
+      "staticPoses": [
+        {
+          "id": "stand_healthy",
+          "file": "characters/lu/sprites/stand_healthy.png",
+          "status": "missing",
+          "missingFile": "characters/lu/sprites/stand_healthy.png"
+        },
+        {
+          "id": "stand_injured",
+          "file": "characters/lu/sprites/stand_injured.png",
+          "status": "missing",
+          "missingFile": "characters/lu/sprites/stand_injured.png"
+        },
+        {
+          "id": "downed_pose",
+          "file": "characters/lu/sprites/downed_pose.png",
+          "status": "missing",
+          "missingFile": "characters/lu/sprites/downed_pose.png"
+        }
+      ],
+      "actions": [
+        {
+          "id": "walk_healthy",
+          "batch": "B",
+          "frames": 8,
+          "fps": 10,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_000.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_001.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_002.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_003.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_004.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_005.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_006.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_007.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_000.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_001.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_002.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_003.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_004.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_005.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_006.png",
+            "characters/lu/sprites/walk_healthy/lu_walk_healthy_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "walk_injured",
+          "batch": "B",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/walk_injured/lu_walk_injured_000.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_001.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_002.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_003.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_004.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_005.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_006.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_007.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/walk_injured/lu_walk_injured_000.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_001.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_002.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_003.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_004.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_005.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_006.png",
+            "characters/lu/sprites/walk_injured/lu_walk_injured_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "work_channel",
+          "batch": "B",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/work_channel/lu_work_channel_000.png",
+            "characters/lu/sprites/work_channel/lu_work_channel_001.png",
+            "characters/lu/sprites/work_channel/lu_work_channel_002.png",
+            "characters/lu/sprites/work_channel/lu_work_channel_003.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/work_channel/lu_work_channel_000.png",
+            "characters/lu/sprites/work_channel/lu_work_channel_001.png",
+            "characters/lu/sprites/work_channel/lu_work_channel_002.png",
+            "characters/lu/sprites/work_channel/lu_work_channel_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "skill_cast_heal",
+          "batch": "B",
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_000.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_001.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_002.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_003.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_004.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_005.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_006.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_007.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_000.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_001.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_002.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_003.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_004.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_005.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_006.png",
+            "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_007.png"
+          ],
+          "note": "fengyi starts from downed_pose; lu injured-to-healthy; su and laoji return to healthy pose.",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hit_react",
+          "batch": "C",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/hit_react/lu_hit_react_000.png",
+            "characters/lu/sprites/hit_react/lu_hit_react_001.png",
+            "characters/lu/sprites/hit_react/lu_hit_react_002.png",
+            "characters/lu/sprites/hit_react/lu_hit_react_003.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/hit_react/lu_hit_react_000.png",
+            "characters/lu/sprites/hit_react/lu_hit_react_001.png",
+            "characters/lu/sprites/hit_react/lu_hit_react_002.png",
+            "characters/lu/sprites/hit_react/lu_hit_react_003.png"
+          ],
+          "note": "ends at stand_injured",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "downed_react",
+          "batch": "C",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/downed_react/lu_downed_react_000.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_001.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_002.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_003.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_004.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_005.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_006.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_007.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/downed_react/lu_downed_react_000.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_001.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_002.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_003.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_004.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_005.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_006.png",
+            "characters/lu/sprites/downed_react/lu_downed_react_007.png"
+          ],
+          "note": "ends at downed_pose",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "getup",
+          "batch": "C",
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/getup/lu_getup_000.png",
+            "characters/lu/sprites/getup/lu_getup_001.png",
+            "characters/lu/sprites/getup/lu_getup_002.png",
+            "characters/lu/sprites/getup/lu_getup_003.png",
+            "characters/lu/sprites/getup/lu_getup_004.png",
+            "characters/lu/sprites/getup/lu_getup_005.png",
+            "characters/lu/sprites/getup/lu_getup_006.png",
+            "characters/lu/sprites/getup/lu_getup_007.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/getup/lu_getup_000.png",
+            "characters/lu/sprites/getup/lu_getup_001.png",
+            "characters/lu/sprites/getup/lu_getup_002.png",
+            "characters/lu/sprites/getup/lu_getup_003.png",
+            "characters/lu/sprites/getup/lu_getup_004.png",
+            "characters/lu/sprites/getup/lu_getup_005.png",
+            "characters/lu/sprites/getup/lu_getup_006.png",
+            "characters/lu/sprites/getup/lu_getup_007.png"
+          ],
+          "note": "starts at downed_pose and ends at stand_healthy",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "vault",
+          "batch": "C",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/vault/lu_vault_000.png",
+            "characters/lu/sprites/vault/lu_vault_001.png",
+            "characters/lu/sprites/vault/lu_vault_002.png",
+            "characters/lu/sprites/vault/lu_vault_003.png",
+            "characters/lu/sprites/vault/lu_vault_004.png",
+            "characters/lu/sprites/vault/lu_vault_005.png",
+            "characters/lu/sprites/vault/lu_vault_006.png",
+            "characters/lu/sprites/vault/lu_vault_007.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/vault/lu_vault_000.png",
+            "characters/lu/sprites/vault/lu_vault_001.png",
+            "characters/lu/sprites/vault/lu_vault_002.png",
+            "characters/lu/sprites/vault/lu_vault_003.png",
+            "characters/lu/sprites/vault/lu_vault_004.png",
+            "characters/lu/sprites/vault/lu_vault_005.png",
+            "characters/lu/sprites/vault/lu_vault_006.png",
+            "characters/lu/sprites/vault/lu_vault_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "idle_healthy",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/idle_healthy/lu_idle_healthy_000.png",
+            "characters/lu/sprites/idle_healthy/lu_idle_healthy_001.png",
+            "characters/lu/sprites/idle_healthy/lu_idle_healthy_002.png",
+            "characters/lu/sprites/idle_healthy/lu_idle_healthy_003.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/idle_healthy/lu_idle_healthy_000.png",
+            "characters/lu/sprites/idle_healthy/lu_idle_healthy_001.png",
+            "characters/lu/sprites/idle_healthy/lu_idle_healthy_002.png",
+            "characters/lu/sprites/idle_healthy/lu_idle_healthy_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "idle_injured",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/idle_injured/lu_idle_injured_000.png",
+            "characters/lu/sprites/idle_injured/lu_idle_injured_001.png",
+            "characters/lu/sprites/idle_injured/lu_idle_injured_002.png",
+            "characters/lu/sprites/idle_injured/lu_idle_injured_003.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/idle_injured/lu_idle_injured_000.png",
+            "characters/lu/sprites/idle_injured/lu_idle_injured_001.png",
+            "characters/lu/sprites/idle_injured/lu_idle_injured_002.png",
+            "characters/lu/sprites/idle_injured/lu_idle_injured_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "downed_crawl",
+          "batch": "D",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_000.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_001.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_002.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_003.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_004.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_005.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_006.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_007.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_000.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_001.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_002.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_003.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_004.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_005.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_006.png",
+            "characters/lu/sprites/downed_crawl/lu_downed_crawl_007.png"
+          ],
+          "note": "Expansion asset only; current competitive rules do not enable downed crawling.",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hide_enter",
+          "batch": "D",
+          "frames": 4,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/hide_enter/lu_hide_enter_000.png",
+            "characters/lu/sprites/hide_enter/lu_hide_enter_001.png",
+            "characters/lu/sprites/hide_enter/lu_hide_enter_002.png",
+            "characters/lu/sprites/hide_enter/lu_hide_enter_003.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/hide_enter/lu_hide_enter_000.png",
+            "characters/lu/sprites/hide_enter/lu_hide_enter_001.png",
+            "characters/lu/sprites/hide_enter/lu_hide_enter_002.png",
+            "characters/lu/sprites/hide_enter/lu_hide_enter_003.png"
+          ],
+          "note": "fps default assigned because order did not specify fps",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hidden_idle",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/lu/sprites/hidden_idle/lu_hidden_idle_000.png",
+            "characters/lu/sprites/hidden_idle/lu_hidden_idle_001.png",
+            "characters/lu/sprites/hidden_idle/lu_hidden_idle_002.png",
+            "characters/lu/sprites/hidden_idle/lu_hidden_idle_003.png"
+          ],
+          "missingFrames": [
+            "characters/lu/sprites/hidden_idle/lu_hidden_idle_000.png",
+            "characters/lu/sprites/hidden_idle/lu_hidden_idle_001.png",
+            "characters/lu/sprites/hidden_idle/lu_hidden_idle_002.png",
+            "characters/lu/sprites/hidden_idle/lu_hidden_idle_003.png"
+          ],
+          "note": "fps default assigned because order did not specify fps",
+          "deliveredFrames": 0
+        }
+      ]
+    },
+    "su": {
+      "displayName": "苏",
+      "heightPx": 376,
+      "masterHeightPx1536": 1128,
+      "accent": "#A78BFA",
+      "skill": "墨雾诱饵",
+      "model": {
+        "master": "characters/su/model/model_master.png",
+        "noProps": "characters/su/model/model_no_props.png",
+        "sheet": "characters/su/reference/model_sheet.png"
+      },
+      "anchorGuide": "characters/su/preview/su_anchor_guide.png",
+      "props": [
+        {
+          "id": "handheld",
+          "file": "characters/su/props/su_prop_handheld.png",
+          "grip": [
+            0.5,
+            0.52
+          ]
+        }
+      ],
+      "staticPoses": [
+        {
+          "id": "stand_healthy",
+          "file": "characters/su/sprites/stand_healthy.png",
+          "status": "missing",
+          "missingFile": "characters/su/sprites/stand_healthy.png"
+        },
+        {
+          "id": "stand_injured",
+          "file": "characters/su/sprites/stand_injured.png",
+          "status": "missing",
+          "missingFile": "characters/su/sprites/stand_injured.png"
+        },
+        {
+          "id": "downed_pose",
+          "file": "characters/su/sprites/downed_pose.png",
+          "status": "missing",
+          "missingFile": "characters/su/sprites/downed_pose.png"
+        }
+      ],
+      "actions": [
+        {
+          "id": "walk_healthy",
+          "batch": "B",
+          "frames": 8,
+          "fps": 10,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/walk_healthy/su_walk_healthy_000.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_001.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_002.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_003.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_004.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_005.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_006.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_007.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/walk_healthy/su_walk_healthy_000.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_001.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_002.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_003.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_004.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_005.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_006.png",
+            "characters/su/sprites/walk_healthy/su_walk_healthy_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "walk_injured",
+          "batch": "B",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/walk_injured/su_walk_injured_000.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_001.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_002.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_003.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_004.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_005.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_006.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_007.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/walk_injured/su_walk_injured_000.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_001.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_002.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_003.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_004.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_005.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_006.png",
+            "characters/su/sprites/walk_injured/su_walk_injured_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "work_channel",
+          "batch": "B",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/work_channel/su_work_channel_000.png",
+            "characters/su/sprites/work_channel/su_work_channel_001.png",
+            "characters/su/sprites/work_channel/su_work_channel_002.png",
+            "characters/su/sprites/work_channel/su_work_channel_003.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/work_channel/su_work_channel_000.png",
+            "characters/su/sprites/work_channel/su_work_channel_001.png",
+            "characters/su/sprites/work_channel/su_work_channel_002.png",
+            "characters/su/sprites/work_channel/su_work_channel_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "skill_cast_smoke",
+          "batch": "B",
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_000.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_001.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_002.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_003.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_004.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_005.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_006.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_007.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_000.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_001.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_002.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_003.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_004.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_005.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_006.png",
+            "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_007.png"
+          ],
+          "note": "fengyi starts from downed_pose; lu injured-to-healthy; su and laoji return to healthy pose.",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hit_react",
+          "batch": "C",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/hit_react/su_hit_react_000.png",
+            "characters/su/sprites/hit_react/su_hit_react_001.png",
+            "characters/su/sprites/hit_react/su_hit_react_002.png",
+            "characters/su/sprites/hit_react/su_hit_react_003.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/hit_react/su_hit_react_000.png",
+            "characters/su/sprites/hit_react/su_hit_react_001.png",
+            "characters/su/sprites/hit_react/su_hit_react_002.png",
+            "characters/su/sprites/hit_react/su_hit_react_003.png"
+          ],
+          "note": "ends at stand_injured",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "downed_react",
+          "batch": "C",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/downed_react/su_downed_react_000.png",
+            "characters/su/sprites/downed_react/su_downed_react_001.png",
+            "characters/su/sprites/downed_react/su_downed_react_002.png",
+            "characters/su/sprites/downed_react/su_downed_react_003.png",
+            "characters/su/sprites/downed_react/su_downed_react_004.png",
+            "characters/su/sprites/downed_react/su_downed_react_005.png",
+            "characters/su/sprites/downed_react/su_downed_react_006.png",
+            "characters/su/sprites/downed_react/su_downed_react_007.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/downed_react/su_downed_react_000.png",
+            "characters/su/sprites/downed_react/su_downed_react_001.png",
+            "characters/su/sprites/downed_react/su_downed_react_002.png",
+            "characters/su/sprites/downed_react/su_downed_react_003.png",
+            "characters/su/sprites/downed_react/su_downed_react_004.png",
+            "characters/su/sprites/downed_react/su_downed_react_005.png",
+            "characters/su/sprites/downed_react/su_downed_react_006.png",
+            "characters/su/sprites/downed_react/su_downed_react_007.png"
+          ],
+          "note": "ends at downed_pose",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "getup",
+          "batch": "C",
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/getup/su_getup_000.png",
+            "characters/su/sprites/getup/su_getup_001.png",
+            "characters/su/sprites/getup/su_getup_002.png",
+            "characters/su/sprites/getup/su_getup_003.png",
+            "characters/su/sprites/getup/su_getup_004.png",
+            "characters/su/sprites/getup/su_getup_005.png",
+            "characters/su/sprites/getup/su_getup_006.png",
+            "characters/su/sprites/getup/su_getup_007.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/getup/su_getup_000.png",
+            "characters/su/sprites/getup/su_getup_001.png",
+            "characters/su/sprites/getup/su_getup_002.png",
+            "characters/su/sprites/getup/su_getup_003.png",
+            "characters/su/sprites/getup/su_getup_004.png",
+            "characters/su/sprites/getup/su_getup_005.png",
+            "characters/su/sprites/getup/su_getup_006.png",
+            "characters/su/sprites/getup/su_getup_007.png"
+          ],
+          "note": "starts at downed_pose and ends at stand_healthy",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "vault",
+          "batch": "C",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/vault/su_vault_000.png",
+            "characters/su/sprites/vault/su_vault_001.png",
+            "characters/su/sprites/vault/su_vault_002.png",
+            "characters/su/sprites/vault/su_vault_003.png",
+            "characters/su/sprites/vault/su_vault_004.png",
+            "characters/su/sprites/vault/su_vault_005.png",
+            "characters/su/sprites/vault/su_vault_006.png",
+            "characters/su/sprites/vault/su_vault_007.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/vault/su_vault_000.png",
+            "characters/su/sprites/vault/su_vault_001.png",
+            "characters/su/sprites/vault/su_vault_002.png",
+            "characters/su/sprites/vault/su_vault_003.png",
+            "characters/su/sprites/vault/su_vault_004.png",
+            "characters/su/sprites/vault/su_vault_005.png",
+            "characters/su/sprites/vault/su_vault_006.png",
+            "characters/su/sprites/vault/su_vault_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "idle_healthy",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/idle_healthy/su_idle_healthy_000.png",
+            "characters/su/sprites/idle_healthy/su_idle_healthy_001.png",
+            "characters/su/sprites/idle_healthy/su_idle_healthy_002.png",
+            "characters/su/sprites/idle_healthy/su_idle_healthy_003.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/idle_healthy/su_idle_healthy_000.png",
+            "characters/su/sprites/idle_healthy/su_idle_healthy_001.png",
+            "characters/su/sprites/idle_healthy/su_idle_healthy_002.png",
+            "characters/su/sprites/idle_healthy/su_idle_healthy_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "idle_injured",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/idle_injured/su_idle_injured_000.png",
+            "characters/su/sprites/idle_injured/su_idle_injured_001.png",
+            "characters/su/sprites/idle_injured/su_idle_injured_002.png",
+            "characters/su/sprites/idle_injured/su_idle_injured_003.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/idle_injured/su_idle_injured_000.png",
+            "characters/su/sprites/idle_injured/su_idle_injured_001.png",
+            "characters/su/sprites/idle_injured/su_idle_injured_002.png",
+            "characters/su/sprites/idle_injured/su_idle_injured_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "downed_crawl",
+          "batch": "D",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/downed_crawl/su_downed_crawl_000.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_001.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_002.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_003.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_004.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_005.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_006.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_007.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/downed_crawl/su_downed_crawl_000.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_001.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_002.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_003.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_004.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_005.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_006.png",
+            "characters/su/sprites/downed_crawl/su_downed_crawl_007.png"
+          ],
+          "note": "Expansion asset only; current competitive rules do not enable downed crawling.",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hide_enter",
+          "batch": "D",
+          "frames": 4,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/hide_enter/su_hide_enter_000.png",
+            "characters/su/sprites/hide_enter/su_hide_enter_001.png",
+            "characters/su/sprites/hide_enter/su_hide_enter_002.png",
+            "characters/su/sprites/hide_enter/su_hide_enter_003.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/hide_enter/su_hide_enter_000.png",
+            "characters/su/sprites/hide_enter/su_hide_enter_001.png",
+            "characters/su/sprites/hide_enter/su_hide_enter_002.png",
+            "characters/su/sprites/hide_enter/su_hide_enter_003.png"
+          ],
+          "note": "fps default assigned because order did not specify fps",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hidden_idle",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/su/sprites/hidden_idle/su_hidden_idle_000.png",
+            "characters/su/sprites/hidden_idle/su_hidden_idle_001.png",
+            "characters/su/sprites/hidden_idle/su_hidden_idle_002.png",
+            "characters/su/sprites/hidden_idle/su_hidden_idle_003.png"
+          ],
+          "missingFrames": [
+            "characters/su/sprites/hidden_idle/su_hidden_idle_000.png",
+            "characters/su/sprites/hidden_idle/su_hidden_idle_001.png",
+            "characters/su/sprites/hidden_idle/su_hidden_idle_002.png",
+            "characters/su/sprites/hidden_idle/su_hidden_idle_003.png"
+          ],
+          "note": "fps default assigned because order did not specify fps",
+          "deliveredFrames": 0
+        }
+      ]
+    },
+    "laoji": {
+      "displayName": "老季",
+      "heightPx": 360,
+      "masterHeightPx1536": 1080,
+      "accent": "#B08D57",
+      "skill": "淡墨隐身",
+      "model": {
+        "master": "characters/laoji/model/model_master.png",
+        "noProps": "characters/laoji/model/model_no_props.png",
+        "sheet": "characters/laoji/reference/model_sheet.png"
+      },
+      "anchorGuide": "characters/laoji/preview/laoji_anchor_guide.png",
+      "props": [
+        {
+          "id": "cane",
+          "file": "characters/laoji/props/laoji_prop_cane.png",
+          "grip": [
+            0.34,
+            0.2
+          ]
+        },
+        {
+          "id": "folder",
+          "file": "characters/laoji/props/laoji_prop_folder.png",
+          "grip": [
+            0.54,
+            0.56
+          ]
+        }
+      ],
+      "staticPoses": [
+        {
+          "id": "stand_healthy",
+          "file": "characters/laoji/sprites/stand_healthy.png",
+          "status": "missing",
+          "missingFile": "characters/laoji/sprites/stand_healthy.png"
+        },
+        {
+          "id": "stand_injured",
+          "file": "characters/laoji/sprites/stand_injured.png",
+          "status": "missing",
+          "missingFile": "characters/laoji/sprites/stand_injured.png"
+        },
+        {
+          "id": "downed_pose",
+          "file": "characters/laoji/sprites/downed_pose.png",
+          "status": "missing",
+          "missingFile": "characters/laoji/sprites/downed_pose.png"
+        }
+      ],
+      "actions": [
+        {
+          "id": "walk_healthy",
+          "batch": "B",
+          "frames": 8,
+          "fps": 10,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_000.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_001.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_002.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_003.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_004.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_005.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_006.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_007.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_000.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_001.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_002.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_003.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_004.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_005.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_006.png",
+            "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "walk_injured",
+          "batch": "B",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_000.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_001.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_002.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_003.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_004.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_005.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_006.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_007.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_000.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_001.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_002.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_003.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_004.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_005.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_006.png",
+            "characters/laoji/sprites/walk_injured/laoji_walk_injured_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "work_channel",
+          "batch": "B",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/work_channel/laoji_work_channel_000.png",
+            "characters/laoji/sprites/work_channel/laoji_work_channel_001.png",
+            "characters/laoji/sprites/work_channel/laoji_work_channel_002.png",
+            "characters/laoji/sprites/work_channel/laoji_work_channel_003.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/work_channel/laoji_work_channel_000.png",
+            "characters/laoji/sprites/work_channel/laoji_work_channel_001.png",
+            "characters/laoji/sprites/work_channel/laoji_work_channel_002.png",
+            "characters/laoji/sprites/work_channel/laoji_work_channel_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "skill_cast_veil",
+          "batch": "B",
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_000.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_001.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_002.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_003.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_004.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_005.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_006.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_007.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_000.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_001.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_002.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_003.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_004.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_005.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_006.png",
+            "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_007.png"
+          ],
+          "note": "fengyi starts from downed_pose; lu injured-to-healthy; su and laoji return to healthy pose.",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hit_react",
+          "batch": "C",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/hit_react/laoji_hit_react_000.png",
+            "characters/laoji/sprites/hit_react/laoji_hit_react_001.png",
+            "characters/laoji/sprites/hit_react/laoji_hit_react_002.png",
+            "characters/laoji/sprites/hit_react/laoji_hit_react_003.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/hit_react/laoji_hit_react_000.png",
+            "characters/laoji/sprites/hit_react/laoji_hit_react_001.png",
+            "characters/laoji/sprites/hit_react/laoji_hit_react_002.png",
+            "characters/laoji/sprites/hit_react/laoji_hit_react_003.png"
+          ],
+          "note": "ends at stand_injured",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "downed_react",
+          "batch": "C",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/downed_react/laoji_downed_react_000.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_001.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_002.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_003.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_004.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_005.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_006.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_007.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/downed_react/laoji_downed_react_000.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_001.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_002.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_003.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_004.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_005.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_006.png",
+            "characters/laoji/sprites/downed_react/laoji_downed_react_007.png"
+          ],
+          "note": "ends at downed_pose",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "getup",
+          "batch": "C",
+          "frames": 8,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/getup/laoji_getup_000.png",
+            "characters/laoji/sprites/getup/laoji_getup_001.png",
+            "characters/laoji/sprites/getup/laoji_getup_002.png",
+            "characters/laoji/sprites/getup/laoji_getup_003.png",
+            "characters/laoji/sprites/getup/laoji_getup_004.png",
+            "characters/laoji/sprites/getup/laoji_getup_005.png",
+            "characters/laoji/sprites/getup/laoji_getup_006.png",
+            "characters/laoji/sprites/getup/laoji_getup_007.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/getup/laoji_getup_000.png",
+            "characters/laoji/sprites/getup/laoji_getup_001.png",
+            "characters/laoji/sprites/getup/laoji_getup_002.png",
+            "characters/laoji/sprites/getup/laoji_getup_003.png",
+            "characters/laoji/sprites/getup/laoji_getup_004.png",
+            "characters/laoji/sprites/getup/laoji_getup_005.png",
+            "characters/laoji/sprites/getup/laoji_getup_006.png",
+            "characters/laoji/sprites/getup/laoji_getup_007.png"
+          ],
+          "note": "starts at downed_pose and ends at stand_healthy",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "vault",
+          "batch": "C",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/vault/laoji_vault_000.png",
+            "characters/laoji/sprites/vault/laoji_vault_001.png",
+            "characters/laoji/sprites/vault/laoji_vault_002.png",
+            "characters/laoji/sprites/vault/laoji_vault_003.png",
+            "characters/laoji/sprites/vault/laoji_vault_004.png",
+            "characters/laoji/sprites/vault/laoji_vault_005.png",
+            "characters/laoji/sprites/vault/laoji_vault_006.png",
+            "characters/laoji/sprites/vault/laoji_vault_007.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/vault/laoji_vault_000.png",
+            "characters/laoji/sprites/vault/laoji_vault_001.png",
+            "characters/laoji/sprites/vault/laoji_vault_002.png",
+            "characters/laoji/sprites/vault/laoji_vault_003.png",
+            "characters/laoji/sprites/vault/laoji_vault_004.png",
+            "characters/laoji/sprites/vault/laoji_vault_005.png",
+            "characters/laoji/sprites/vault/laoji_vault_006.png",
+            "characters/laoji/sprites/vault/laoji_vault_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "idle_healthy",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_000.png",
+            "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_001.png",
+            "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_002.png",
+            "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_003.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_000.png",
+            "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_001.png",
+            "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_002.png",
+            "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "idle_injured",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/idle_injured/laoji_idle_injured_000.png",
+            "characters/laoji/sprites/idle_injured/laoji_idle_injured_001.png",
+            "characters/laoji/sprites/idle_injured/laoji_idle_injured_002.png",
+            "characters/laoji/sprites/idle_injured/laoji_idle_injured_003.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/idle_injured/laoji_idle_injured_000.png",
+            "characters/laoji/sprites/idle_injured/laoji_idle_injured_001.png",
+            "characters/laoji/sprites/idle_injured/laoji_idle_injured_002.png",
+            "characters/laoji/sprites/idle_injured/laoji_idle_injured_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "downed_crawl",
+          "batch": "D",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_000.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_001.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_002.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_003.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_004.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_005.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_006.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_007.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_000.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_001.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_002.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_003.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_004.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_005.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_006.png",
+            "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_007.png"
+          ],
+          "note": "Expansion asset only; current competitive rules do not enable downed crawling.",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hide_enter",
+          "batch": "D",
+          "frames": 4,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/hide_enter/laoji_hide_enter_000.png",
+            "characters/laoji/sprites/hide_enter/laoji_hide_enter_001.png",
+            "characters/laoji/sprites/hide_enter/laoji_hide_enter_002.png",
+            "characters/laoji/sprites/hide_enter/laoji_hide_enter_003.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/hide_enter/laoji_hide_enter_000.png",
+            "characters/laoji/sprites/hide_enter/laoji_hide_enter_001.png",
+            "characters/laoji/sprites/hide_enter/laoji_hide_enter_002.png",
+            "characters/laoji/sprites/hide_enter/laoji_hide_enter_003.png"
+          ],
+          "note": "fps default assigned because order did not specify fps",
+          "deliveredFrames": 0
+        },
+        {
+          "id": "hidden_idle",
+          "batch": "D",
+          "frames": 4,
+          "fps": 5,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_000.png",
+            "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_001.png",
+            "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_002.png",
+            "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_003.png"
+          ],
+          "missingFrames": [
+            "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_000.png",
+            "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_001.png",
+            "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_002.png",
+            "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_003.png"
+          ],
+          "note": "fps default assigned because order did not specify fps",
+          "deliveredFrames": 0
+        }
+      ]
+    },
+    "wushen": {
+      "displayName": "污身",
+      "heightPx": 440,
+      "masterHeightPx1536": 1320,
+      "accent": "#C64038",
+      "skill": "踹机干扰 / 污身突进",
+      "model": {
+        "master": "characters/wushen/model/model_master.png",
+        "noProps": "characters/wushen/model/model_no_props.png",
+        "sheet": "characters/wushen/reference/model_sheet.png"
+      },
+      "anchorGuide": "characters/wushen/preview/wushen_anchor_guide.png",
+      "props": [],
+      "staticPoses": [],
+      "actions": [
+        {
+          "id": "patrol_float",
+          "batch": "B",
+          "frames": 8,
+          "fps": 8,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_000.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_001.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_002.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_003.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_004.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_005.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_006.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_007.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_000.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_001.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_002.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_003.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_004.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_005.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_006.png",
+            "characters/wushen/sprites/patrol_float/wushen_patrol_float_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "chase_run",
+          "batch": "B",
+          "frames": 8,
+          "fps": 12,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/chase_run/wushen_chase_run_000.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_001.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_002.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_003.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_004.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_005.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_006.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_007.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/chase_run/wushen_chase_run_000.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_001.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_002.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_003.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_004.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_005.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_006.png",
+            "characters/wushen/sprites/chase_run/wushen_chase_run_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "attack",
+          "batch": "B",
+          "frames": 8,
+          "fps": 14,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/attack/wushen_attack_000.png",
+            "characters/wushen/sprites/attack/wushen_attack_001.png",
+            "characters/wushen/sprites/attack/wushen_attack_002.png",
+            "characters/wushen/sprites/attack/wushen_attack_003.png",
+            "characters/wushen/sprites/attack/wushen_attack_004.png",
+            "characters/wushen/sprites/attack/wushen_attack_005.png",
+            "characters/wushen/sprites/attack/wushen_attack_006.png",
+            "characters/wushen/sprites/attack/wushen_attack_007.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/attack/wushen_attack_000.png",
+            "characters/wushen/sprites/attack/wushen_attack_001.png",
+            "characters/wushen/sprites/attack/wushen_attack_002.png",
+            "characters/wushen/sprites/attack/wushen_attack_003.png",
+            "characters/wushen/sprites/attack/wushen_attack_004.png",
+            "characters/wushen/sprites/attack/wushen_attack_005.png",
+            "characters/wushen/sprites/attack/wushen_attack_006.png",
+            "characters/wushen/sprites/attack/wushen_attack_007.png"
+          ],
+          "events": {
+            "hitFrame": 3,
+            "activeFrames": [
+              3,
+              4
+            ]
+          },
+          "deliveredFrames": 0
+        },
+        {
+          "id": "pallet_stun",
+          "batch": "B",
+          "frames": 4,
+          "fps": 8,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_000.png",
+            "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_001.png",
+            "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_002.png",
+            "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_003.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_000.png",
+            "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_001.png",
+            "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_002.png",
+            "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "kick_cipher",
+          "batch": "B",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_000.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_001.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_002.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_003.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_004.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_005.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_006.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_007.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_000.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_001.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_002.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_003.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_004.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_005.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_006.png",
+            "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_007.png"
+          ],
+          "events": {
+            "hitFrame": 3
+          },
+          "deliveredFrames": 0
+        },
+        {
+          "id": "rewrite_channel",
+          "batch": "B",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_000.png",
+            "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_001.png",
+            "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_002.png",
+            "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_003.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_000.png",
+            "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_001.png",
+            "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_002.png",
+            "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "destroy_channel",
+          "batch": "B",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_000.png",
+            "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_001.png",
+            "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_002.png",
+            "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_003.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_000.png",
+            "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_001.png",
+            "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_002.png",
+            "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "haste_cast",
+          "batch": "B",
+          "frames": 4,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/haste_cast/wushen_haste_cast_000.png",
+            "characters/wushen/sprites/haste_cast/wushen_haste_cast_001.png",
+            "characters/wushen/sprites/haste_cast/wushen_haste_cast_002.png",
+            "characters/wushen/sprites/haste_cast/wushen_haste_cast_003.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/haste_cast/wushen_haste_cast_000.png",
+            "characters/wushen/sprites/haste_cast/wushen_haste_cast_001.png",
+            "characters/wushen/sprites/haste_cast/wushen_haste_cast_002.png",
+            "characters/wushen/sprites/haste_cast/wushen_haste_cast_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "vault",
+          "batch": "C",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/vault/wushen_vault_000.png",
+            "characters/wushen/sprites/vault/wushen_vault_001.png",
+            "characters/wushen/sprites/vault/wushen_vault_002.png",
+            "characters/wushen/sprites/vault/wushen_vault_003.png",
+            "characters/wushen/sprites/vault/wushen_vault_004.png",
+            "characters/wushen/sprites/vault/wushen_vault_005.png",
+            "characters/wushen/sprites/vault/wushen_vault_006.png",
+            "characters/wushen/sprites/vault/wushen_vault_007.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/vault/wushen_vault_000.png",
+            "characters/wushen/sprites/vault/wushen_vault_001.png",
+            "characters/wushen/sprites/vault/wushen_vault_002.png",
+            "characters/wushen/sprites/vault/wushen_vault_003.png",
+            "characters/wushen/sprites/vault/wushen_vault_004.png",
+            "characters/wushen/sprites/vault/wushen_vault_005.png",
+            "characters/wushen/sprites/vault/wushen_vault_006.png",
+            "characters/wushen/sprites/vault/wushen_vault_007.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "break_pallet",
+          "batch": "C",
+          "frames": 8,
+          "fps": 12,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_000.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_001.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_002.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_003.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_004.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_005.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_006.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_007.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_000.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_001.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_002.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_003.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_004.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_005.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_006.png",
+            "characters/wushen/sprites/break_pallet/wushen_break_pallet_007.png"
+          ],
+          "events": {
+            "hitFrame": 3
+          },
+          "deliveredFrames": 0
+        },
+        {
+          "id": "locker_search",
+          "batch": "C",
+          "frames": 4,
+          "fps": 6,
+          "loop": true,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/locker_search/wushen_locker_search_000.png",
+            "characters/wushen/sprites/locker_search/wushen_locker_search_001.png",
+            "characters/wushen/sprites/locker_search/wushen_locker_search_002.png",
+            "characters/wushen/sprites/locker_search/wushen_locker_search_003.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/locker_search/wushen_locker_search_000.png",
+            "characters/wushen/sprites/locker_search/wushen_locker_search_001.png",
+            "characters/wushen/sprites/locker_search/wushen_locker_search_002.png",
+            "characters/wushen/sprites/locker_search/wushen_locker_search_003.png"
+          ],
+          "deliveredFrames": 0
+        },
+        {
+          "id": "locker_pull",
+          "batch": "C",
+          "frames": 4,
+          "fps": 10,
+          "loop": false,
+          "status": "missing",
+          "files": [
+            "characters/wushen/sprites/locker_pull/wushen_locker_pull_000.png",
+            "characters/wushen/sprites/locker_pull/wushen_locker_pull_001.png",
+            "characters/wushen/sprites/locker_pull/wushen_locker_pull_002.png",
+            "characters/wushen/sprites/locker_pull/wushen_locker_pull_003.png"
+          ],
+          "missingFrames": [
+            "characters/wushen/sprites/locker_pull/wushen_locker_pull_000.png",
+            "characters/wushen/sprites/locker_pull/wushen_locker_pull_001.png",
+            "characters/wushen/sprites/locker_pull/wushen_locker_pull_002.png",
+            "characters/wushen/sprites/locker_pull/wushen_locker_pull_003.png"
+          ],
+          "deliveredFrames": 0
+        }
+      ]
+    }
+  },
+  "deliveryCounts": {
+    "A": {
+      "expected": 27,
+      "delivered": 27
+    },
+    "B": {
+      "expected": 172,
+      "delivered": 31,
+      "missingEnumerated": 141,
+      "structuralCandidatesPendingQA": 31,
+      "acceptedDelivered": 0
+    },
+    "C": {
+      "expected": 136,
+      "delivered": 0,
+      "missingEnumerated": 136
+    },
+    "D": {
+      "expected": 96,
+      "delivered": 0,
+      "missingEnumerated": 96
+    },
+    "missingEnumeratedTotal": 373
+  },
+  "knownIssues": [
+    "model_no_props was generated as a separate reference edit and normalized to the same canvas/scale, but pixel-perfect overlap with model_master requires manual mask/inpaint QA.",
+    "Generated RGB backgrounds were removed by border flood fill; laoji cane used product matting. Edge halos and fine paper fragments still require manual alpha QA.",
+    "Ground pivot was estimated from visible alpha bbox bottom; coat hems, cane tips, ink drips and feet may need per-action pivot adjustment during engine import.",
+    "model_sheet source images were generated at 1773x1330 and resized to the required 2048x1536 canvas.",
+    "WIP: 373 enumerated action/static frame paths are absent or invalid; see missingFrames/invalidFrames."
+  ],
+  "missingFrames": [
+    "characters/fengyi/sprites/hit_react/fengyi_hit_react_000.png",
+    "characters/fengyi/sprites/hit_react/fengyi_hit_react_001.png",
+    "characters/fengyi/sprites/hit_react/fengyi_hit_react_002.png",
+    "characters/fengyi/sprites/hit_react/fengyi_hit_react_003.png",
+    "characters/fengyi/sprites/downed_react/fengyi_downed_react_000.png",
+    "characters/fengyi/sprites/downed_react/fengyi_downed_react_001.png",
+    "characters/fengyi/sprites/downed_react/fengyi_downed_react_002.png",
+    "characters/fengyi/sprites/downed_react/fengyi_downed_react_003.png",
+    "characters/fengyi/sprites/downed_react/fengyi_downed_react_004.png",
+    "characters/fengyi/sprites/downed_react/fengyi_downed_react_005.png",
+    "characters/fengyi/sprites/downed_react/fengyi_downed_react_006.png",
+    "characters/fengyi/sprites/downed_react/fengyi_downed_react_007.png",
+    "characters/fengyi/sprites/getup/fengyi_getup_000.png",
+    "characters/fengyi/sprites/getup/fengyi_getup_001.png",
+    "characters/fengyi/sprites/getup/fengyi_getup_002.png",
+    "characters/fengyi/sprites/getup/fengyi_getup_003.png",
+    "characters/fengyi/sprites/getup/fengyi_getup_004.png",
+    "characters/fengyi/sprites/getup/fengyi_getup_005.png",
+    "characters/fengyi/sprites/getup/fengyi_getup_006.png",
+    "characters/fengyi/sprites/getup/fengyi_getup_007.png",
+    "characters/fengyi/sprites/vault/fengyi_vault_000.png",
+    "characters/fengyi/sprites/vault/fengyi_vault_001.png",
+    "characters/fengyi/sprites/vault/fengyi_vault_002.png",
+    "characters/fengyi/sprites/vault/fengyi_vault_003.png",
+    "characters/fengyi/sprites/vault/fengyi_vault_004.png",
+    "characters/fengyi/sprites/vault/fengyi_vault_005.png",
+    "characters/fengyi/sprites/vault/fengyi_vault_006.png",
+    "characters/fengyi/sprites/vault/fengyi_vault_007.png",
+    "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_000.png",
+    "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_001.png",
+    "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_002.png",
+    "characters/fengyi/sprites/idle_healthy/fengyi_idle_healthy_003.png",
+    "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_000.png",
+    "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_001.png",
+    "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_002.png",
+    "characters/fengyi/sprites/idle_injured/fengyi_idle_injured_003.png",
+    "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_000.png",
+    "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_001.png",
+    "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_002.png",
+    "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_003.png",
+    "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_004.png",
+    "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_005.png",
+    "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_006.png",
+    "characters/fengyi/sprites/downed_crawl/fengyi_downed_crawl_007.png",
+    "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_000.png",
+    "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_001.png",
+    "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_002.png",
+    "characters/fengyi/sprites/hide_enter/fengyi_hide_enter_003.png",
+    "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_000.png",
+    "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_001.png",
+    "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_002.png",
+    "characters/fengyi/sprites/hidden_idle/fengyi_hidden_idle_003.png",
+    "characters/lu/sprites/stand_healthy.png",
+    "characters/lu/sprites/stand_injured.png",
+    "characters/lu/sprites/downed_pose.png",
+    "characters/lu/sprites/walk_healthy/lu_walk_healthy_000.png",
+    "characters/lu/sprites/walk_healthy/lu_walk_healthy_001.png",
+    "characters/lu/sprites/walk_healthy/lu_walk_healthy_002.png",
+    "characters/lu/sprites/walk_healthy/lu_walk_healthy_003.png",
+    "characters/lu/sprites/walk_healthy/lu_walk_healthy_004.png",
+    "characters/lu/sprites/walk_healthy/lu_walk_healthy_005.png",
+    "characters/lu/sprites/walk_healthy/lu_walk_healthy_006.png",
+    "characters/lu/sprites/walk_healthy/lu_walk_healthy_007.png",
+    "characters/lu/sprites/walk_injured/lu_walk_injured_000.png",
+    "characters/lu/sprites/walk_injured/lu_walk_injured_001.png",
+    "characters/lu/sprites/walk_injured/lu_walk_injured_002.png",
+    "characters/lu/sprites/walk_injured/lu_walk_injured_003.png",
+    "characters/lu/sprites/walk_injured/lu_walk_injured_004.png",
+    "characters/lu/sprites/walk_injured/lu_walk_injured_005.png",
+    "characters/lu/sprites/walk_injured/lu_walk_injured_006.png",
+    "characters/lu/sprites/walk_injured/lu_walk_injured_007.png",
+    "characters/lu/sprites/work_channel/lu_work_channel_000.png",
+    "characters/lu/sprites/work_channel/lu_work_channel_001.png",
+    "characters/lu/sprites/work_channel/lu_work_channel_002.png",
+    "characters/lu/sprites/work_channel/lu_work_channel_003.png",
+    "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_000.png",
+    "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_001.png",
+    "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_002.png",
+    "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_003.png",
+    "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_004.png",
+    "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_005.png",
+    "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_006.png",
+    "characters/lu/sprites/skill_cast_heal/lu_skill_cast_heal_007.png",
+    "characters/lu/sprites/hit_react/lu_hit_react_000.png",
+    "characters/lu/sprites/hit_react/lu_hit_react_001.png",
+    "characters/lu/sprites/hit_react/lu_hit_react_002.png",
+    "characters/lu/sprites/hit_react/lu_hit_react_003.png",
+    "characters/lu/sprites/downed_react/lu_downed_react_000.png",
+    "characters/lu/sprites/downed_react/lu_downed_react_001.png",
+    "characters/lu/sprites/downed_react/lu_downed_react_002.png",
+    "characters/lu/sprites/downed_react/lu_downed_react_003.png",
+    "characters/lu/sprites/downed_react/lu_downed_react_004.png",
+    "characters/lu/sprites/downed_react/lu_downed_react_005.png",
+    "characters/lu/sprites/downed_react/lu_downed_react_006.png",
+    "characters/lu/sprites/downed_react/lu_downed_react_007.png",
+    "characters/lu/sprites/getup/lu_getup_000.png",
+    "characters/lu/sprites/getup/lu_getup_001.png",
+    "characters/lu/sprites/getup/lu_getup_002.png",
+    "characters/lu/sprites/getup/lu_getup_003.png",
+    "characters/lu/sprites/getup/lu_getup_004.png",
+    "characters/lu/sprites/getup/lu_getup_005.png",
+    "characters/lu/sprites/getup/lu_getup_006.png",
+    "characters/lu/sprites/getup/lu_getup_007.png",
+    "characters/lu/sprites/vault/lu_vault_000.png",
+    "characters/lu/sprites/vault/lu_vault_001.png",
+    "characters/lu/sprites/vault/lu_vault_002.png",
+    "characters/lu/sprites/vault/lu_vault_003.png",
+    "characters/lu/sprites/vault/lu_vault_004.png",
+    "characters/lu/sprites/vault/lu_vault_005.png",
+    "characters/lu/sprites/vault/lu_vault_006.png",
+    "characters/lu/sprites/vault/lu_vault_007.png",
+    "characters/lu/sprites/idle_healthy/lu_idle_healthy_000.png",
+    "characters/lu/sprites/idle_healthy/lu_idle_healthy_001.png",
+    "characters/lu/sprites/idle_healthy/lu_idle_healthy_002.png",
+    "characters/lu/sprites/idle_healthy/lu_idle_healthy_003.png",
+    "characters/lu/sprites/idle_injured/lu_idle_injured_000.png",
+    "characters/lu/sprites/idle_injured/lu_idle_injured_001.png",
+    "characters/lu/sprites/idle_injured/lu_idle_injured_002.png",
+    "characters/lu/sprites/idle_injured/lu_idle_injured_003.png",
+    "characters/lu/sprites/downed_crawl/lu_downed_crawl_000.png",
+    "characters/lu/sprites/downed_crawl/lu_downed_crawl_001.png",
+    "characters/lu/sprites/downed_crawl/lu_downed_crawl_002.png",
+    "characters/lu/sprites/downed_crawl/lu_downed_crawl_003.png",
+    "characters/lu/sprites/downed_crawl/lu_downed_crawl_004.png",
+    "characters/lu/sprites/downed_crawl/lu_downed_crawl_005.png",
+    "characters/lu/sprites/downed_crawl/lu_downed_crawl_006.png",
+    "characters/lu/sprites/downed_crawl/lu_downed_crawl_007.png",
+    "characters/lu/sprites/hide_enter/lu_hide_enter_000.png",
+    "characters/lu/sprites/hide_enter/lu_hide_enter_001.png",
+    "characters/lu/sprites/hide_enter/lu_hide_enter_002.png",
+    "characters/lu/sprites/hide_enter/lu_hide_enter_003.png",
+    "characters/lu/sprites/hidden_idle/lu_hidden_idle_000.png",
+    "characters/lu/sprites/hidden_idle/lu_hidden_idle_001.png",
+    "characters/lu/sprites/hidden_idle/lu_hidden_idle_002.png",
+    "characters/lu/sprites/hidden_idle/lu_hidden_idle_003.png",
+    "characters/su/sprites/stand_healthy.png",
+    "characters/su/sprites/stand_injured.png",
+    "characters/su/sprites/downed_pose.png",
+    "characters/su/sprites/walk_healthy/su_walk_healthy_000.png",
+    "characters/su/sprites/walk_healthy/su_walk_healthy_001.png",
+    "characters/su/sprites/walk_healthy/su_walk_healthy_002.png",
+    "characters/su/sprites/walk_healthy/su_walk_healthy_003.png",
+    "characters/su/sprites/walk_healthy/su_walk_healthy_004.png",
+    "characters/su/sprites/walk_healthy/su_walk_healthy_005.png",
+    "characters/su/sprites/walk_healthy/su_walk_healthy_006.png",
+    "characters/su/sprites/walk_healthy/su_walk_healthy_007.png",
+    "characters/su/sprites/walk_injured/su_walk_injured_000.png",
+    "characters/su/sprites/walk_injured/su_walk_injured_001.png",
+    "characters/su/sprites/walk_injured/su_walk_injured_002.png",
+    "characters/su/sprites/walk_injured/su_walk_injured_003.png",
+    "characters/su/sprites/walk_injured/su_walk_injured_004.png",
+    "characters/su/sprites/walk_injured/su_walk_injured_005.png",
+    "characters/su/sprites/walk_injured/su_walk_injured_006.png",
+    "characters/su/sprites/walk_injured/su_walk_injured_007.png",
+    "characters/su/sprites/work_channel/su_work_channel_000.png",
+    "characters/su/sprites/work_channel/su_work_channel_001.png",
+    "characters/su/sprites/work_channel/su_work_channel_002.png",
+    "characters/su/sprites/work_channel/su_work_channel_003.png",
+    "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_000.png",
+    "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_001.png",
+    "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_002.png",
+    "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_003.png",
+    "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_004.png",
+    "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_005.png",
+    "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_006.png",
+    "characters/su/sprites/skill_cast_smoke/su_skill_cast_smoke_007.png",
+    "characters/su/sprites/hit_react/su_hit_react_000.png",
+    "characters/su/sprites/hit_react/su_hit_react_001.png",
+    "characters/su/sprites/hit_react/su_hit_react_002.png",
+    "characters/su/sprites/hit_react/su_hit_react_003.png",
+    "characters/su/sprites/downed_react/su_downed_react_000.png",
+    "characters/su/sprites/downed_react/su_downed_react_001.png",
+    "characters/su/sprites/downed_react/su_downed_react_002.png",
+    "characters/su/sprites/downed_react/su_downed_react_003.png",
+    "characters/su/sprites/downed_react/su_downed_react_004.png",
+    "characters/su/sprites/downed_react/su_downed_react_005.png",
+    "characters/su/sprites/downed_react/su_downed_react_006.png",
+    "characters/su/sprites/downed_react/su_downed_react_007.png",
+    "characters/su/sprites/getup/su_getup_000.png",
+    "characters/su/sprites/getup/su_getup_001.png",
+    "characters/su/sprites/getup/su_getup_002.png",
+    "characters/su/sprites/getup/su_getup_003.png",
+    "characters/su/sprites/getup/su_getup_004.png",
+    "characters/su/sprites/getup/su_getup_005.png",
+    "characters/su/sprites/getup/su_getup_006.png",
+    "characters/su/sprites/getup/su_getup_007.png",
+    "characters/su/sprites/vault/su_vault_000.png",
+    "characters/su/sprites/vault/su_vault_001.png",
+    "characters/su/sprites/vault/su_vault_002.png",
+    "characters/su/sprites/vault/su_vault_003.png",
+    "characters/su/sprites/vault/su_vault_004.png",
+    "characters/su/sprites/vault/su_vault_005.png",
+    "characters/su/sprites/vault/su_vault_006.png",
+    "characters/su/sprites/vault/su_vault_007.png",
+    "characters/su/sprites/idle_healthy/su_idle_healthy_000.png",
+    "characters/su/sprites/idle_healthy/su_idle_healthy_001.png",
+    "characters/su/sprites/idle_healthy/su_idle_healthy_002.png",
+    "characters/su/sprites/idle_healthy/su_idle_healthy_003.png",
+    "characters/su/sprites/idle_injured/su_idle_injured_000.png",
+    "characters/su/sprites/idle_injured/su_idle_injured_001.png",
+    "characters/su/sprites/idle_injured/su_idle_injured_002.png",
+    "characters/su/sprites/idle_injured/su_idle_injured_003.png",
+    "characters/su/sprites/downed_crawl/su_downed_crawl_000.png",
+    "characters/su/sprites/downed_crawl/su_downed_crawl_001.png",
+    "characters/su/sprites/downed_crawl/su_downed_crawl_002.png",
+    "characters/su/sprites/downed_crawl/su_downed_crawl_003.png",
+    "characters/su/sprites/downed_crawl/su_downed_crawl_004.png",
+    "characters/su/sprites/downed_crawl/su_downed_crawl_005.png",
+    "characters/su/sprites/downed_crawl/su_downed_crawl_006.png",
+    "characters/su/sprites/downed_crawl/su_downed_crawl_007.png",
+    "characters/su/sprites/hide_enter/su_hide_enter_000.png",
+    "characters/su/sprites/hide_enter/su_hide_enter_001.png",
+    "characters/su/sprites/hide_enter/su_hide_enter_002.png",
+    "characters/su/sprites/hide_enter/su_hide_enter_003.png",
+    "characters/su/sprites/hidden_idle/su_hidden_idle_000.png",
+    "characters/su/sprites/hidden_idle/su_hidden_idle_001.png",
+    "characters/su/sprites/hidden_idle/su_hidden_idle_002.png",
+    "characters/su/sprites/hidden_idle/su_hidden_idle_003.png",
+    "characters/laoji/sprites/stand_healthy.png",
+    "characters/laoji/sprites/stand_injured.png",
+    "characters/laoji/sprites/downed_pose.png",
+    "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_000.png",
+    "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_001.png",
+    "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_002.png",
+    "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_003.png",
+    "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_004.png",
+    "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_005.png",
+    "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_006.png",
+    "characters/laoji/sprites/walk_healthy/laoji_walk_healthy_007.png",
+    "characters/laoji/sprites/walk_injured/laoji_walk_injured_000.png",
+    "characters/laoji/sprites/walk_injured/laoji_walk_injured_001.png",
+    "characters/laoji/sprites/walk_injured/laoji_walk_injured_002.png",
+    "characters/laoji/sprites/walk_injured/laoji_walk_injured_003.png",
+    "characters/laoji/sprites/walk_injured/laoji_walk_injured_004.png",
+    "characters/laoji/sprites/walk_injured/laoji_walk_injured_005.png",
+    "characters/laoji/sprites/walk_injured/laoji_walk_injured_006.png",
+    "characters/laoji/sprites/walk_injured/laoji_walk_injured_007.png",
+    "characters/laoji/sprites/work_channel/laoji_work_channel_000.png",
+    "characters/laoji/sprites/work_channel/laoji_work_channel_001.png",
+    "characters/laoji/sprites/work_channel/laoji_work_channel_002.png",
+    "characters/laoji/sprites/work_channel/laoji_work_channel_003.png",
+    "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_000.png",
+    "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_001.png",
+    "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_002.png",
+    "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_003.png",
+    "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_004.png",
+    "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_005.png",
+    "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_006.png",
+    "characters/laoji/sprites/skill_cast_veil/laoji_skill_cast_veil_007.png",
+    "characters/laoji/sprites/hit_react/laoji_hit_react_000.png",
+    "characters/laoji/sprites/hit_react/laoji_hit_react_001.png",
+    "characters/laoji/sprites/hit_react/laoji_hit_react_002.png",
+    "characters/laoji/sprites/hit_react/laoji_hit_react_003.png",
+    "characters/laoji/sprites/downed_react/laoji_downed_react_000.png",
+    "characters/laoji/sprites/downed_react/laoji_downed_react_001.png",
+    "characters/laoji/sprites/downed_react/laoji_downed_react_002.png",
+    "characters/laoji/sprites/downed_react/laoji_downed_react_003.png",
+    "characters/laoji/sprites/downed_react/laoji_downed_react_004.png",
+    "characters/laoji/sprites/downed_react/laoji_downed_react_005.png",
+    "characters/laoji/sprites/downed_react/laoji_downed_react_006.png",
+    "characters/laoji/sprites/downed_react/laoji_downed_react_007.png",
+    "characters/laoji/sprites/getup/laoji_getup_000.png",
+    "characters/laoji/sprites/getup/laoji_getup_001.png",
+    "characters/laoji/sprites/getup/laoji_getup_002.png",
+    "characters/laoji/sprites/getup/laoji_getup_003.png",
+    "characters/laoji/sprites/getup/laoji_getup_004.png",
+    "characters/laoji/sprites/getup/laoji_getup_005.png",
+    "characters/laoji/sprites/getup/laoji_getup_006.png",
+    "characters/laoji/sprites/getup/laoji_getup_007.png",
+    "characters/laoji/sprites/vault/laoji_vault_000.png",
+    "characters/laoji/sprites/vault/laoji_vault_001.png",
+    "characters/laoji/sprites/vault/laoji_vault_002.png",
+    "characters/laoji/sprites/vault/laoji_vault_003.png",
+    "characters/laoji/sprites/vault/laoji_vault_004.png",
+    "characters/laoji/sprites/vault/laoji_vault_005.png",
+    "characters/laoji/sprites/vault/laoji_vault_006.png",
+    "characters/laoji/sprites/vault/laoji_vault_007.png",
+    "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_000.png",
+    "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_001.png",
+    "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_002.png",
+    "characters/laoji/sprites/idle_healthy/laoji_idle_healthy_003.png",
+    "characters/laoji/sprites/idle_injured/laoji_idle_injured_000.png",
+    "characters/laoji/sprites/idle_injured/laoji_idle_injured_001.png",
+    "characters/laoji/sprites/idle_injured/laoji_idle_injured_002.png",
+    "characters/laoji/sprites/idle_injured/laoji_idle_injured_003.png",
+    "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_000.png",
+    "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_001.png",
+    "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_002.png",
+    "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_003.png",
+    "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_004.png",
+    "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_005.png",
+    "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_006.png",
+    "characters/laoji/sprites/downed_crawl/laoji_downed_crawl_007.png",
+    "characters/laoji/sprites/hide_enter/laoji_hide_enter_000.png",
+    "characters/laoji/sprites/hide_enter/laoji_hide_enter_001.png",
+    "characters/laoji/sprites/hide_enter/laoji_hide_enter_002.png",
+    "characters/laoji/sprites/hide_enter/laoji_hide_enter_003.png",
+    "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_000.png",
+    "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_001.png",
+    "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_002.png",
+    "characters/laoji/sprites/hidden_idle/laoji_hidden_idle_003.png",
+    "characters/wushen/sprites/patrol_float/wushen_patrol_float_000.png",
+    "characters/wushen/sprites/patrol_float/wushen_patrol_float_001.png",
+    "characters/wushen/sprites/patrol_float/wushen_patrol_float_002.png",
+    "characters/wushen/sprites/patrol_float/wushen_patrol_float_003.png",
+    "characters/wushen/sprites/patrol_float/wushen_patrol_float_004.png",
+    "characters/wushen/sprites/patrol_float/wushen_patrol_float_005.png",
+    "characters/wushen/sprites/patrol_float/wushen_patrol_float_006.png",
+    "characters/wushen/sprites/patrol_float/wushen_patrol_float_007.png",
+    "characters/wushen/sprites/chase_run/wushen_chase_run_000.png",
+    "characters/wushen/sprites/chase_run/wushen_chase_run_001.png",
+    "characters/wushen/sprites/chase_run/wushen_chase_run_002.png",
+    "characters/wushen/sprites/chase_run/wushen_chase_run_003.png",
+    "characters/wushen/sprites/chase_run/wushen_chase_run_004.png",
+    "characters/wushen/sprites/chase_run/wushen_chase_run_005.png",
+    "characters/wushen/sprites/chase_run/wushen_chase_run_006.png",
+    "characters/wushen/sprites/chase_run/wushen_chase_run_007.png",
+    "characters/wushen/sprites/attack/wushen_attack_000.png",
+    "characters/wushen/sprites/attack/wushen_attack_001.png",
+    "characters/wushen/sprites/attack/wushen_attack_002.png",
+    "characters/wushen/sprites/attack/wushen_attack_003.png",
+    "characters/wushen/sprites/attack/wushen_attack_004.png",
+    "characters/wushen/sprites/attack/wushen_attack_005.png",
+    "characters/wushen/sprites/attack/wushen_attack_006.png",
+    "characters/wushen/sprites/attack/wushen_attack_007.png",
+    "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_000.png",
+    "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_001.png",
+    "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_002.png",
+    "characters/wushen/sprites/pallet_stun/wushen_pallet_stun_003.png",
+    "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_000.png",
+    "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_001.png",
+    "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_002.png",
+    "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_003.png",
+    "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_004.png",
+    "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_005.png",
+    "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_006.png",
+    "characters/wushen/sprites/kick_cipher/wushen_kick_cipher_007.png",
+    "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_000.png",
+    "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_001.png",
+    "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_002.png",
+    "characters/wushen/sprites/rewrite_channel/wushen_rewrite_channel_003.png",
+    "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_000.png",
+    "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_001.png",
+    "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_002.png",
+    "characters/wushen/sprites/destroy_channel/wushen_destroy_channel_003.png",
+    "characters/wushen/sprites/haste_cast/wushen_haste_cast_000.png",
+    "characters/wushen/sprites/haste_cast/wushen_haste_cast_001.png",
+    "characters/wushen/sprites/haste_cast/wushen_haste_cast_002.png",
+    "characters/wushen/sprites/haste_cast/wushen_haste_cast_003.png",
+    "characters/wushen/sprites/vault/wushen_vault_000.png",
+    "characters/wushen/sprites/vault/wushen_vault_001.png",
+    "characters/wushen/sprites/vault/wushen_vault_002.png",
+    "characters/wushen/sprites/vault/wushen_vault_003.png",
+    "characters/wushen/sprites/vault/wushen_vault_004.png",
+    "characters/wushen/sprites/vault/wushen_vault_005.png",
+    "characters/wushen/sprites/vault/wushen_vault_006.png",
+    "characters/wushen/sprites/vault/wushen_vault_007.png",
+    "characters/wushen/sprites/break_pallet/wushen_break_pallet_000.png",
+    "characters/wushen/sprites/break_pallet/wushen_break_pallet_001.png",
+    "characters/wushen/sprites/break_pallet/wushen_break_pallet_002.png",
+    "characters/wushen/sprites/break_pallet/wushen_break_pallet_003.png",
+    "characters/wushen/sprites/break_pallet/wushen_break_pallet_004.png",
+    "characters/wushen/sprites/break_pallet/wushen_break_pallet_005.png",
+    "characters/wushen/sprites/break_pallet/wushen_break_pallet_006.png",
+    "characters/wushen/sprites/break_pallet/wushen_break_pallet_007.png",
+    "characters/wushen/sprites/locker_search/wushen_locker_search_000.png",
+    "characters/wushen/sprites/locker_search/wushen_locker_search_001.png",
+    "characters/wushen/sprites/locker_search/wushen_locker_search_002.png",
+    "characters/wushen/sprites/locker_search/wushen_locker_search_003.png",
+    "characters/wushen/sprites/locker_pull/wushen_locker_pull_000.png",
+    "characters/wushen/sprites/locker_pull/wushen_locker_pull_001.png",
+    "characters/wushen/sprites/locker_pull/wushen_locker_pull_002.png",
+    "characters/wushen/sprites/locker_pull/wushen_locker_pull_003.png"
+  ],
+  "validation": {
+    "passed": [
+      {
+        "file": "characters/fengyi/model/model_master.png",
+        "width": 1536,
+        "height": 1536,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/fengyi/model/model_no_props.png",
+        "width": 1536,
+        "height": 1536,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/fengyi/reference/model_sheet.png",
+        "width": 2048,
+        "height": 1536,
+        "mode": "RGB"
+      },
+      {
+        "file": "characters/fengyi/preview/fengyi_anchor_guide.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGB"
+      },
+      {
+        "file": "characters/fengyi/props/fengyi_prop_flashlight.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/lu/model/model_master.png",
+        "width": 1536,
+        "height": 1536,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/lu/model/model_no_props.png",
+        "width": 1536,
+        "height": 1536,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/lu/reference/model_sheet.png",
+        "width": 2048,
+        "height": 1536,
+        "mode": "RGB"
+      },
+      {
+        "file": "characters/lu/preview/lu_anchor_guide.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGB"
+      },
+      {
+        "file": "characters/lu/props/lu_prop_folder.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/lu/props/lu_prop_keys.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/su/model/model_master.png",
+        "width": 1536,
+        "height": 1536,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/su/model/model_no_props.png",
+        "width": 1536,
+        "height": 1536,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/su/reference/model_sheet.png",
+        "width": 2048,
+        "height": 1536,
+        "mode": "RGB"
+      },
+      {
+        "file": "characters/su/preview/su_anchor_guide.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGB"
+      },
+      {
+        "file": "characters/su/props/su_prop_handheld.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/laoji/model/model_master.png",
+        "width": 1536,
+        "height": 1536,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/laoji/model/model_no_props.png",
+        "width": 1536,
+        "height": 1536,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/laoji/reference/model_sheet.png",
+        "width": 2048,
+        "height": 1536,
+        "mode": "RGB"
+      },
+      {
+        "file": "characters/laoji/preview/laoji_anchor_guide.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGB"
+      },
+      {
+        "file": "characters/laoji/props/laoji_prop_cane.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/laoji/props/laoji_prop_folder.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/wushen/model/model_master.png",
+        "width": 1536,
+        "height": 1536,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/wushen/model/model_no_props.png",
+        "width": 1536,
+        "height": 1536,
+        "mode": "RGBA",
+        "cornerAlpha": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "file": "characters/wushen/reference/model_sheet.png",
+        "width": 2048,
+        "height": 1536,
+        "mode": "RGB"
+      },
+      {
+        "file": "characters/wushen/preview/wushen_anchor_guide.png",
+        "width": 512,
+        "height": 512,
+        "mode": "RGB"
+      },
+      {
+        "file": "00_preview/roster_5char.png",
+        "width": 2048,
+        "height": 1152,
+        "mode": "RGB"
+      }
+    ],
+    "failed": []
+  },
+  "invalidFrames": [],
+  "v1_2ExecutionStatus": "incomplete_with_draft_candidates",
+  "pendingQAFrames": [
+    "characters/fengyi/sprites/stand_healthy.png",
+    "characters/fengyi/sprites/stand_injured.png",
+    "characters/fengyi/sprites/downed_pose.png",
+    "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_000.png",
+    "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_001.png",
+    "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_002.png",
+    "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_003.png",
+    "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_004.png",
+    "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_005.png",
+    "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_006.png",
+    "characters/fengyi/sprites/walk_healthy/fengyi_walk_healthy_007.png",
+    "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_000.png",
+    "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_001.png",
+    "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_002.png",
+    "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_003.png",
+    "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_004.png",
+    "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_005.png",
+    "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_006.png",
+    "characters/fengyi/sprites/walk_injured/fengyi_walk_injured_007.png",
+    "characters/fengyi/sprites/work_channel/fengyi_work_channel_000.png",
+    "characters/fengyi/sprites/work_channel/fengyi_work_channel_001.png",
+    "characters/fengyi/sprites/work_channel/fengyi_work_channel_002.png",
+    "characters/fengyi/sprites/work_channel/fengyi_work_channel_003.png",
+    "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_000.png",
+    "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_001.png",
+    "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_002.png",
+    "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_003.png",
+    "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_004.png",
+    "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_005.png",
+    "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_006.png",
+    "characters/fengyi/sprites/skill_cast_teleport/fengyi_skill_cast_teleport_007.png"
+  ],
+  "v1_2ProgressReport": "tools/v1_2_progress_report.json",
+  "dshHandoffNote": "DSH_美术未完成项与开工判断_20261218.txt"
+}

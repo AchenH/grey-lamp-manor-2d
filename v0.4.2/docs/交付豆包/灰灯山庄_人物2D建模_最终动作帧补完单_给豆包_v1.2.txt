@@ -1,0 +1,319 @@
+================================================================
+灰灯山庄 · 人物 2D 建模「最终动作帧补完单」（交付豆包）
+版本：v1.2    日期：2026-12-18
+配套：v1.1 人物 2D 建模制作单 + characters_2d A 级交付首包
+================================================================
+
+【先看这里】
+
+A 级首包已经交付并验收：27/27 张图像。
+当前唯一工作目录：
+C:\Users\HUAWEI\Desktop\灰灯山庄\新版2D游戏内容\游戏搭建区\art_source\characters_2d
+
+本单是人物 2D 阶段的最后一次工作，只有一个硬目标：
+把 B / C / D 共 404 张人物静态帧与动作帧全部补齐，并完成本单第 0 节的文档勘误与两个小修正。
+
+不要再做新一版 A 级母版，不要重新设计角色，不要改人物服装/年龄/性别/发型/配色。
+不要做地图、家具、技能特效、UI、图标、连环画、海报、字体或代码。
+不要修改 characters_2d 之外的任何文件。
+
+如果平台单次生成额度有限：
+- 必须先保证 B 级 172 张全部交付；
+- 然后继续 C 级 136 张、D 级 96 张；
+- 只能在完整动作边界停下，不能只交某个动作的前几帧；
+- 最后在最终回复里列出已完成/未完成数量。
+不要只交完 B 级就自行宣布结束；能继续就继续到 404/404。
+
+
+================================================================
+0. 先做两个修正（做完再开始动作帧）
+================================================================
+
+0.1 修正 C 级帧数说明（这是上一版制作单的笔误）
+- 事实：C 级恶灵只有 4 个动作：
+  vault 8 + break_pallet 8 + locker_search 4 + locker_pull 4 = 24 帧。
+- 侦探 C 级 4 人 × 28 帧 = 112 帧。
+- 所以 C 级合计 = 136 帧，不是 144 帧。
+- B = 172 帧，C = 136 帧，D = 96 帧，B+C+D = 404 帧。
+- 不存在 8 个未命名恶灵帧，不要虚构这 8 帧。
+- 请修改 manifest.json 的 deliveryCounts：
+  先把 C 的 expected=136、missingEnumerated=136，去掉 claimedBySection8_3=144、
+  undefinedFrameGap=8 及相关的“C 冲突”说明；这是开工前状态。
+  完成 C 级后，C 的 delivered=136、missingEnumerated=0。B、D 同理：完成后 missingEnumerated=0。
+- 请修改 README_delivery.txt：删除“第 8.3 节 144 帧 / 8 帧未定义缺口 / B+C+D 412”的段落，
+  改成：B=172、C=136、D=96、合计 404；本题没有未定义动作。
+- manifest.json 现有 404 个 missingFrames 路径本身是对的，保留这份 404 条预期清单；
+  每完成一个动作，就把对应路径从 missingFrames 里移除，并把状态改成 delivered。
+- 最终 manifest 中 missingFrames 应为空数组 []；README_delivery 不得再保留旧冲突说明。
+
+0.2 修正 wushen 的 model_sheet.png（只修这一张参考板）
+- 文件：characters\wushen\reference\model_sheet.png
+- 问题：右上第三个表情头画成了有牙齿/张口的人类嘴；这违反“污身无脸、无口”的设定。
+- 修正：第三个头改成无口、无牙、无人类下颌的墨质头部，只保留暗红眼裂/裂纹或压低头部的威压姿态；
+  头发状墨丝可以保留，但不能像人脸；纸片上的字必须是不可读的墨迹/装饰线，不能出现可辨认文字。
+- 不要因此重做 wushen 的 model_master.png 或 model_no_props.png。
+
+除以上两项外，不再修改 A 级任何文件。
+A 级的 model_no_props 像素叠合误差、透明边缘轻微毛边、手杖/衣摆/墨滴的轻微锚点偏差都已知，
+本单不为它们返工；动作帧一律按第 2 节的 512×512 固定锚点重新制作。
+
+
+================================================================
+1. 身份与参考（冻结）
+================================================================
+
+五个角色的最终造型只认已经交付的：
+- characters/fengyi/model/model_master.png 与 reference/model_sheet.png
+- characters/lu/model/model_master.png 与 reference/model_sheet.png
+- characters/su/model/model_master.png 与 reference/model_sheet.png
+- characters/laoji/model/model_master.png 与 reference/model_sheet.png
+- characters/wushen/model/model_master.png 与 reference/model_sheet.png
+
+它们已经分别锁定：
+- fengyi：深灰蓝/炭灰长风衣、披肩肩片、白衬衫深领带、棕色邮差包、黑色手电筒；不能画成旧版深蓝风衣。
+- lu：低盘发女性、暗青绿连帽披肩、长裙、文件夹、钥匙、棕色皮包；不是旧版马尾绿夹克。
+- su：用户指定的黑报童帽、紫星、灰紫连帽机能夹克、背包、USB 吊坠、掌上终端；不是旧版白衬衫马甲眼镜；不要换脸、换年龄、换帽子。
+- laoji：灰白胡须老人、宽檐旧帽、棕色旧长外套、深绿马甲、木手杖、旧文件夹；不是年轻围巾相机那版。
+- wushen：无脸墨质怪物、暗红眼裂、纸片披肩、长爪、滴墨、上重下轻；不要嘴、不要牙、不要盔甲、不要武器、不要人类脸。
+- 5 个角色的动作帧都要以各自 model_master 为外观参考；不要混用不同角色的部件、衣服或道具。
+- 禁止使用 2D原型服务DS美术资源\characters 里的旧 detective-2/3/4 或 killer-ink 作为任何参考。
+- 禁止使用旧 animation-frames 的 2048×600 程序预览条当动作成品。
+
+画风仍为：半厚涂 + 墨线/水彩边缘 + 低饱和现代悬疑哥特。
+不要画成 3D、写实照片、Q 版、像素风、古装、魔法风。
+su 保持用户指定的脸与造型；动作帧只统一光影和线条密度，不要重新设计成其他角色。
+
+
+================================================================
+2. 所有动作帧的硬规格
+================================================================
+
+- 单帧最终文件：512×512 PNG，RGBA，sRGB，透明背景。
+- 四角 Alpha=0；不能有白底、灰底、棋盘格、场景背景、地面、投影、文字、UI、Logo、水印。
+- 脚底/接地锚点：x=256，y=464。画布底部留下 48px 透明区；每个单帧四周至少 16px 透明安全边。
+- 3/4 俯视视角；人物朝画面右前方 3/4；需要向左由游戏运行时水平翻转，不做 8 方向。
+- 角色静立可见高度目标：fengyi 392px、lu 366px、su 376px、laoji 360px、wushen 440px。
+  同动作中头部/身体高度变化不超过 ±4%；不要把人物缩放得忽大忽小。
+- 每个动作的 0 帧和最后一帧的角色大小、服装、头身比必须一致；循环动作首帧与末帧能顺畅衔接。
+- 脚底不能上下漂移；站立/行走/工作时的水平中心围绕 x=256 摆动，同动作内偏移不超过 6px。
+- 倒地帧可以横向展开，但最低点须对齐地面 y=464，不能裁出 512 画布；角色主体仍居中。
+- 标志道具固定同一只手/同一侧；除倒地状态和 fengyi 传送技能可以把手电/文件夹/手杖放下外，其他动作不能丢道具、换手或变形。
+- 不做整体阴影、不做大范围技能特效、不做烟雾/斩击波/传送门/速度线/粒子光效；这些留给游戏 FX 层。
+- 不写可读文字；纸片上的字只能是不可辨认的装饰线。
+
+【动作格板方式（建议，用来一次做完 404 帧）】
+最终交付必须是单帧 512×512 PNG；但为了效率，允许先生成多格动作板再切分：
+- 8 帧动作：生成 4 列×2 行格板，2048×1024；每格 512×512；顺序为上行 0–3、下行 4–7。
+- 4 帧动作：生成 2 列×2 行格板，1024×1024；顺序为上行 0–1、下行 2–3。
+- 格板内每格人物必须完整、互不跨格、脚底/地面线一致；不要可见格线、文字或编号。
+- 格板可用纯白或纯中性底（便于去底），但切出的每个最终帧仍必须是透明 RGBA；
+  如果可以直接出透明底的格板更好。切帧后逐帧检查，不得把白底/格线/半格人物带入最终帧。
+- 如果动作板里出现比例漂移、跨格、错位、重复帧、丢道具，退回逐帧生成；质量优先于速度。
+- 不要把未切分的动作板当作最终游戏帧交付。最终目录只认单帧文件。
+- 只有最终单帧文件的完整路径写入 manifest；格板只是中间产物，可以放进 _raw_generated 下。
+
+
+================================================================
+3. B 级：核心动作（优先；必须全部完成）
+================================================================
+
+B 级总数：侦探 4 人 × 31 = 124 张 + wushen 48 张 = 172 张。
+
+3.1 侦探每人 3 张静态单帧（不要求循环）
+文件放到 characters\<id>\sprites\：
+- stand_healthy.png：512×512，透明，标准站姿，从各自 model_master 缩小并重排到 y=464，不要有白底。
+  自然站姿：面向右前 3/4，手臂略离身体，双脚与肩同宽，带完整服装和标志道具。
+- stand_injured.png：512×512，透明，受伤站姿；基于新增状态图中的半血/受伤设计图，
+  但要重画成与 model_master 同一比例、同一 3/4 视角；微弯腰、单肩下沉、捂伤/收肩，
+  不要直接把 1536 图拉伸；不得白底。用于第一次受击后的状态。
+- downed_pose.png：512×512，透明，静止倒地位；侧卧/仰卧，地面点 y=464，身体横向展开但不裁切；
+  对应现有倒地立绘/倒地游戏内图，但不要照搬白底或极端俯视角。该姿势是 C 级 downed_react 的终点。
+- 注意：这三张是本单 C 级过渡动作的“接续帧”；三张必须与对应模型外观一致。
+
+3.2 侦探每人 4 个动作（B 级核心）
+这些动作文件都放进 characters\<id>\sprites\<action>\，文件名 <id>_<action>_<三位帧号>.png：
+
+1) walk_healthy（8 帧，10fps，循环）
+   - 3/4 右前健康行走；0/4 为左右脚接触帧，1–3、5–7 为过渡；
+   - 手臂对侧摆动；长风衣/长裙/包/钥匙等有轻微跟随；脚底 y=464 不漂移。
+   - 参考旧 8f 补帧的姿态方向即可，但使用当前母版造型，重画，不要复制旧图。
+
+2) walk_injured（8 帧，8fps，循环）
+   - 受伤跛行：步幅变短，身体偏向健侧，一侧肩膀下沉；保留标志道具；
+   - 不要变成普通走路；每帧仍为同一 3/4 视角与锚点。
+
+3) work_channel（4 帧，6fps，循环）
+   - 读条/交互通用动作：站立微前倾，一只手做按压/操作动作，另一只手保留标志道具；
+   - 下半身尽量稳定；不画机器、终端、文件、U 盘、UI。
+
+4) skill_cast 动作（8 帧，10fps，一次性）
+   - fengyi：sprites\skill_cast_teleport\，从 downed_pose 起手；0 帧≈downed_pose，
+     1–3 帧身体墨化/抬身，4–5 帧轮廓化作墨流，6–7 帧基本消散（只留残墨）。不画传送门和紫色大爆炸。
+   - lu：sprites\skill_cast_heal\，从 stand_injured 起手到 stand_healthy 结束；
+     处理/包扎伤处，末帧恢复健康站姿；不画绿色大光柱。
+   - su：sprites\skill_cast_smoke\，从 stand_healthy 回到 stand_healthy；
+     取小型装置、甩出/放下、回身；不画大烟雾和恶灵。
+   - laoji：sprites\skill_cast_veil\，从 stand_healthy 回到 stand_healthy；
+     收拢重心、后撤半步、抬手/抬手杖遮掩；隐身透明化由程序处理，不画黑雾/飞蛾。
+   - 技能目录名必须精确：skill_cast_teleport / heal / smoke / veil。
+
+3.3 污身 wushen 的 B 级 8 个动作（48 张）
+目录 characters\wushen\sprites\<action>\，文件名 wushen_<action>_<三位帧号>.png：
+- patrol_float：8 帧，8fps，循环；低伏浮行、长臂垂落、纸片慢飘。
+- chase_run：8 帧，12fps，循环；前倾、长臂摆动、下摆墨流拖尾；不画大片墨浪。
+- attack：8 帧，14fps，一次性；0–2 蓄力，3–4 挥爪命中（0 起算，hitFrame=3、activeFrames=[3,4]），5–7 收招；不画斩击特效。
+- pallet_stun：4 帧，8fps，循环；受板击后的踉跄/纸片散乱，不画木板碎片。
+- kick_cipher：8 帧，12fps，一次性；0–2 抬腿蓄力，3 踢中（hitFrame=3），4–7 回位；不画机器。
+- rewrite_channel：4 帧，6fps，循环；双臂/墨须前伸，低身干预校验终端；不画终端和文字。
+- destroy_channel：4 帧，6fps，循环；屈膝俯身，双爪朝地面按压/收紧；不画 U 盘。
+- haste_cast：4 帧，12fps，一次性；压低蓄力后前冲舒展，回位；不画速度线。
+- 污身在全部帧中保持：无脸无口、暗红眼裂、纸片披肩、长爪数量/形状一致、下摆滴墨；不要多手多指。
+
+B 级优先级：先完成每个角色的 3 张静态，再做 walk_healthy、walk_injured、work_channel、skill_cast；
+全部侦探 B 级完成后做 wushen 的 8 个动作。不要跳过 B 级去做 D 级。
+
+
+================================================================
+4. C 级：状态衔接与交互（B 级全部完成后立即继续）
+================================================================
+
+C 级总数：侦探 112 + wushen 24 = 136 张。
+
+4.1 侦探每人 4 个动作（28 帧/人）
+- hit_react：4 帧，12fps，一次性。起点 stand_healthy → 受击后仰/捂伤 → 末帧为 stand_injured。
+- downed_react：8 帧，12fps，一次性。起点 stand_injured → 失衡/跪倒 → 末帧与 downed_pose 姿势、比例、锚点一致。
+- getup：8 帧，10fps，一次性。起点 downed_pose → 撑地起身 → 末帧与 stand_healthy 一致。
+- vault：8 帧，12fps，一次性。接近障碍、撑越、收腿、落地、回站姿；不画窗户/木板/家具；
+  腾空时底部仍留透明安全区，人物不越界。
+
+4.2 污身 C 级 4 个动作（24 帧）
+- vault：8 帧，12fps，一次性；越过障碍后回到近似 patrol_float 起手；不画障碍物。
+- break_pallet：8 帧，12fps，一次性；蓄力砸下、命中（hitFrame=3）、收招；不画木板/碎木。
+- locker_search：4 帧，6fps，循环；在柜前低身翻找/爪探；不画柜子、锁具。
+- locker_pull：4 帧，10fps，一次性；伸爪抓出/拖拽；不画柜门和被拖人物。
+- C 级合计 136 帧；没有第 5 个恶灵动作，不要补不存在的 8 帧。
+
+
+================================================================
+5. D 级：扩展动作（C 级完成后继续）
+================================================================
+
+D 级总数：侦探 4×24 = 96 张；wushen 无。
+侦探每人 5 个动作（24 帧/人）：
+- idle_healthy：4 帧，5fps，循环；从 stand_healthy 起，细微呼吸/手指调整，不移动脚。
+- idle_injured：4 帧，5fps，循环；从 stand_injured 起，呼吸更沉、伤侧轻颤。
+- downed_crawl：8 帧，8fps，循环；撑地爬行。注意现行竞技规则尚未确认倒地爬行，
+  本动作只作为扩展资产交付，manifest/README 标注“规则待定，暂不启用”。
+- hide_enter：4 帧，12fps，一次性；侧身/收肩进入柜子方向，不画柜子；末帧可被引擎隐藏。
+- hidden_idle：4 帧，6fps，循环；柜内待机姿态；不画柜体、门；用于未来柜内状态。
+- D 级完成后，本单人物 2D 资产目标 = 404/404；加上已有 A 级的 27 张，总计 431 张人物图像。
+
+
+================================================================
+6. 文件命名、清单与更新
+================================================================
+
+目录结构沿用现有交付：
+characters\<id>\sprites\stand_healthy.png
+characters\<id>\sprites\stand_injured.png
+characters\<id>\sprites\downed_pose.png
+characters\<id>\sprites\<action>\<id>_<action>_<000>.png ...
+
+- 角色 id 只用 fengyi / lu / su / laoji / wushen；
+- 所有文件名小写英文、下划线；帧号从 000 连续，不得跳号；
+- 动作目录名必须与 manifest 的 action.id 完全一致；
+- 不得覆盖或改动 A 级的 model_master / model_no_props / props / roster / anchor 预览；
+  除了本单 0.2 的 wushen model_sheet.png 修正外，不改 reference 目录其他文件。
+
+manifest.json 完成后的最低要求：
+- version 可改为 "1.0-final" 或 "1.0-delivery-abcd"，自选但要写清；
+- deliveryCounts 更新为：
+  A expected=27 delivered=27；
+  B expected=172 delivered=172、missingEnumerated=0；
+  C expected=136 delivered=136、missingEnumerated=0；
+  D expected=96 delivered=96、missingEnumerated=0；
+  missingEnumeratedTotal=0；
+  删除 claimedBySection8_3 / undefinedFrameGap / C 冲突说明；
+- 所有 staticPoses 状态改为 delivered，删除 missingFile；
+- 所有 actions 的 status 改为 delivered，删除对应缺失说明，files 数组仍保持完整路径列表；
+- 为 attack、kick_cipher、break_pallet 在对应 action 里写 events.hitFrame（0 起算）和 activeFrames；
+  其他动作如无命中事件可省略；
+- missingFrames 最终为 []；
+- 在 manifest 的 knownIssues 中删除 C 级冲突与“B/C/D 未生成”，保留已经存在的 A 级已知限制说明即可；
+- 如果某帧因平台原因仍然缺失，不要把 missingFrames 清空，也不要伪造状态；
+  在最终回复和 README 里如实列出缺的文件路径。
+
+README_delivery.txt 更新内容：
+- 本批最终交付数量：B 172、C 136、D 96、共 404 帧；
+- 加上 A 级 27 张，总计 431 张人物图像；
+- 写明 C=136（侦探 112 + 恶灵 24），不存在 8 帧缺口；
+- 写明 downed_crawl 为规则待定扩展帧，当前不启用；
+- 写明 action 采用固定 512×512、pivot=(256,464)，以及格板切帧方式（如使用）。
+
+
+================================================================
+7. 验收清单（交付前逐项过）
+================================================================
+
+[ ] C 级冲突已从 manifest 与 README 删除；C=136，B=172，D=96，总缺失 0。
+[ ] wushen model_sheet.png 第三个头已改成无口无牙的墨头；纸片文字不可读。
+[ ] 12 张侦探静态单帧全部完成，512×512、透明、y=464，和 A 级母版外观一致。
+[ ] 4 个侦探的 B 级 124 张全部完成：
+   每人 stand_healthy、stand_injured、downed_pose；
+   walk_healthy 8、walk_injured 8、work_channel 4、skill_cast_* 8。
+[ ] wushen B 级 48 张全部完成：patrol_float 8、chase_run 8、attack 8、pallet_stun 4、
+   kick_cipher 8、rewrite_channel 4、destroy_channel 4、haste_cast 4。
+[ ] C 级 136 张全部完成；4 个侦探各 hit_react 4、downed_react 8、getup 8、vault 8；
+   wushen vault 8、break_pallet 8、locker_search 4、locker_pull 4。
+[ ] D 级 96 张全部完成；每个侦探 idle_healthy 4、idle_injured 4、downed_crawl 8、
+   hide_enter 4、hidden_idle 4。
+[ ] 所有最终单帧 512×512 RGBA，四角 Alpha=0，无白底/棋盘格/灰边/场景/阴影/文字/UI。
+[ ] 所有帧脚底 y=464 或倒地最低点 y=464；身体中心 x≈256；四周至少 16px 安全边。
+[ ] 循环动作首尾连续：walk_healthy、walk_injured、work_channel、patrol_float、chase_run、
+   pallet_stun、rewrite_channel、destroy_channel、locker_search、idle_healthy、idle_injured、
+   downed_crawl、hidden_idle。
+[ ] 一次性动作首尾衔接：hit_react(末=stand_injured)、downed_react(末=downed_pose)、
+   getup(末=stand_healthy)、fengyi skill_cast_teleport(起=downed_pose)。
+[ ] 标志道具不换手、不消失（倒地/传送允许按规则落地）；无多手、多脚、多余手指。
+[ ] 恶灵全部帧无脸无口、无牙；纸片/墨滴不越界；长爪数量一致。
+[ ] 所有文件名、目录名、帧号、manifest 路径准确；manifest missingFrames=[]。
+[ ] README_delivery.txt 已更新为最终状态。
+
+
+================================================================
+8. 最终回复格式（做完后回复）
+================================================================
+
+1) 最终交付根目录；
+2) B / C / D 各交付多少张，合计是否 404/404；
+3) 加上 A 级后总计图像数量（应为 431）；
+4) manifest.json 路径与 missingFrames 数量（完成后应为 0）；
+5) 是否使用动作格板、是否有白底源图需要后处理；
+6) wushen model_sheet 修正是否完成；
+7) 若有未完成：逐项列出动作名、帧号、文件路径。没有就写“无”。
+
+不要贴长篇解释，不要反问，不要再新增动作或新版本母版。
+按本单直接开始：先做第 0 节修正，再 B → C → D。
+
+
+================================================================
+9. 参考快捷表
+================================================================
+
+A 级已交付根目录：
+C:\Users\HUAWEI\Desktop\灰灯山庄\新版2D游戏内容\游戏搭建区\art_source\characters_2d
+
+角色母版与参考板：
+characters\fengyi\model\model_master.png + reference\model_sheet.png
+characters\lu\model\model_master.png + reference\model_sheet.png
+characters\su\model\model_master.png + reference\model_sheet.png
+characters\laoji\model\model_master.png + reference\model_sheet.png
+characters\wushen\model\model_master.png + reference\model_sheet.png
+
+本轮必须补齐的清单以 manifest.json 中 404 个缺失路径为准：
+- 侦探每人 83 张，共 332 张；
+- 污身 72 张；
+- 合计 404 张。
+
+现在开始。先做第 0 节修正，再生成 B 级。B=172，C=136，D=96，不得遗漏。
+================================================================

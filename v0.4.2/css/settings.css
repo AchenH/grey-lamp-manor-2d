@@ -1,0 +1,309 @@
+.settings-wrap {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  height: 100%;
+  padding: 4.6rem var(--page-pad-x) 1.7rem;
+}
+
+.page-heading--settings {
+  margin-bottom: .1rem;
+}
+
+.page-heading--settings h2 {
+  font-size: clamp(2.05rem, 2.9vw, 2.85rem);
+}
+
+.settings-frame {
+  --panel-w: min(75rem, 94vw, calc((100vh - 12.5rem) * 1.3333));
+}
+
+.settings-inner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.settings-tabs {
+  position: absolute;
+  top: 15.2%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  max-width: 84%;
+  margin: 0;
+  padding: 0 .2rem;
+  overflow-x: auto;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.settings-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.settings-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45rem;
+  height: 2.3rem;
+  padding: 0 1.05rem;
+  border: 1px solid rgba(176, 141, 87, .3);
+  background: rgba(5, 7, 10, .72);
+  color: var(--paper-dim);
+  font-family: var(--font-serif);
+  font-size: .87rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 2.15rem;
+  transition: color var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur-fast);
+}
+
+.settings-tab small {
+  color: rgba(183, 169, 136, .46);
+  font-family: var(--font-mono);
+  font-size: .5rem;
+  font-weight: 400;
+  letter-spacing: .13em;
+}
+
+.settings-tab:hover {
+  border-color: rgba(226, 196, 122, .6);
+  color: var(--paper-bright);
+}
+
+.settings-tab.is-active {
+  border-color: rgba(255, 244, 205, .72);
+  background: linear-gradient(180deg, #ecd59d 0%, #caa463 55%, #a9854f 100%);
+  box-shadow: 0 .35rem .9rem rgba(0, 0, 0, .42), 0 0 1.15rem rgba(226, 196, 122, .22);
+  color: #1d1409;
+  text-shadow: 0 1px rgba(255, 255, 255, .2);
+}
+
+.settings-tab.is-active small {
+  color: rgba(29, 20, 9, .66);
+}
+
+.settings-tab:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: .2rem;
+}
+
+.settings-scroll {
+  position: absolute;
+  top: 29.2%;
+  left: 26%;
+  right: 26%;
+  bottom: 15.4%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: .1rem .35rem .25rem .05rem;
+  scrollbar-gutter: stable;
+}
+
+.settings-pane {
+  animation: screenFade .24s ease both;
+}
+
+.settings-rows {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-height: 4rem;
+  padding: .6rem .95rem;
+  border: 1px solid rgba(176, 141, 87, .18);
+  background: rgba(5, 7, 10, .37);
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.setting-row:hover {
+  border-color: rgba(176, 141, 87, .32);
+  background: rgba(5, 7, 10, .44);
+}
+
+.setting-row--readonly {
+  opacity: .86;
+}
+
+.setting-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.setting-copy h3 {
+  color: #e9dec6;
+  font-family: var(--font-serif);
+  font-size: .98rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1.4;
+}
+
+.setting-copy p {
+  margin-top: .16rem;
+  color: rgba(183, 169, 136, .62);
+  font-size: .69rem;
+  line-height: 1.6;
+}
+
+.setting-row .segmented,
+.setting-row .range-wrap,
+.setting-row .switch,
+.setting-row .readonly-value {
+  flex: 0 0 auto;
+}
+
+.settings-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem 1rem;
+  margin-top: .95rem;
+}
+
+.settings-inline-actions--danger {
+  justify-content: space-between;
+  margin-top: 1.1rem;
+  padding: .85rem 1rem;
+  border: 1px solid rgba(196, 58, 52, .25);
+  background: rgba(196, 58, 52, .045);
+}
+
+.settings-inline-actions--danger h3 {
+  color: #e5d4c9;
+  font-family: var(--font-serif);
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.settings-inline-actions--danger p {
+  margin-top: .18rem;
+  color: rgba(183, 169, 136, .6);
+  font-size: .7rem;
+  line-height: 1.65;
+}
+
+.keys-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .7rem;
+}
+
+.keys-head h3 {
+  color: #eee2c8;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.keys-head p {
+  margin-top: .2rem;
+  color: rgba(183, 169, 136, .63);
+  font-size: .71rem;
+  line-height: 1.65;
+}
+
+.key-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.3rem, 1fr));
+  gap: .5rem .85rem;
+}
+
+.key-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  min-height: 3.4rem;
+  padding: .38rem .65rem .38rem .88rem;
+  border: 1px solid rgba(176, 141, 87, .18);
+  background: rgba(5, 7, 10, .37);
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.key-row:hover {
+  border-color: rgba(176, 141, 87, .35);
+  background: rgba(5, 7, 10, .46);
+}
+
+.key-row-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: #d7cfbf;
+  font-family: var(--font-serif);
+  font-size: .83rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.key-row-keys {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .32rem;
+}
+
+.key-row .keycap {
+  min-width: 2.85rem;
+  height: 2.25rem;
+  padding: 0 .58rem;
+  font-size: .78rem;
+}
+
+.key-row .keycap--editable.is-capturing {
+  min-width: 7.8rem;
+  padding: 0 .8rem;
+  font-size: .7rem;
+}
+
+.keyboard-hint {
+  margin-top: .65rem;
+  color: rgba(183, 169, 136, .58);
+  font-size: .69rem;
+  line-height: 1.7;
+  transition: color var(--dur-fast);
+}
+
+.keyboard-hint.is-capturing {
+  color: var(--brass-hi);
+  animation: softPulse 1.4s ease-in-out infinite;
+}
+
+.settings-save {
+  position: absolute;
+  left: 26%;
+  bottom: 6%;
+  z-index: 3;
+  max-width: 17%;
+  margin: 0;
+  color: rgba(183, 169, 136, .5);
+  font-family: var(--font-mono);
+  font-size: .55rem;
+  letter-spacing: .06em;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.settings-back {
+  bottom: 5.5%;
+}

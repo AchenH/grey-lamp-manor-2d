@@ -1,0 +1,159 @@
+第一章《生成推演》· 美术与音频待补清单 v1
+============================================================
+记录日期：2026-12-18
+适用页面：游戏搭建区 / #chapter-one
+说明：本清单只记录当前代码已经留位、但尚无正式源资源的内容。
+      当前运行版本不会主动请求下面仍缺失的音频占位文件，因此不会产生 404。
+
+一、角色正式动作与关键帧缺口
+------------------------------------------------------------
+[已接入的运行时资源]
+- 风衣侦探 / 陆 / 苏 / 老季：
+  大型透明立绘：assets/chapter01/characters/<id>/model.webp
+  头像：assets/chapter01/characters/<id>/avatar.webp
+  站立关键帧：assets/chapter01/characters/<id>/idle.webp
+  8 帧健康行走循环：assets/chapter01/characters/<id>/walk/walk_0..7.webp
+- 污身：
+  assets/chapter01/characters/wushen/model.webp
+  assets/chapter01/characters/wushen/idle.webp
+  assets/chapter01/characters/wushen/chase/chase_0..7.webp
+- 来源：
+  8 帧循环取自《新增美术资料汇总》中“10_角色状态与技能”的 8 帧行走/追击条；
+  大型立绘与头像取自豆包刚交付的 A 级模型（art_source/characters_2d）。
+  这些 8 帧条属于当前可用的临时动作关键帧，尚未经过最终 B 级动作验收。
+
+[建议后期补齐]
+1. 风衣侦探：31 张 B 级候选帧仍待 QA（数字残留、手电异常高光、残底等）；
+2. 陆 / 苏 / 老季：正式 B 级动作关键帧、C 级互动帧、D 级倒地/回房帧；
+3. 污身：正式追击、攻击、受牵制、退场关键帧（当前追击画面使用临时 8 帧条）；
+4. 角色表情差分与半身剧情立绘（当前使用 A 级全身母版缩放，不含表情差）；
+5. 如后续要做 Live2D / 分层视差，需要额外的透明分层源文件：
+   风衣侦探、陆、苏、老季、污身的独立角色层、前景层、道具层。
+   建议落盘至：
+   assets/chapter01/characters/<角色>/future_layers/
+
+二、触发动画关键帧缺口
+------------------------------------------------------------
+[已接入]
+- C01–C12 无字关键帧（1920×1080 WebP）：
+  assets/chapter01/cutscenes/c01.webp ... c12.webp
+- 来源：游戏剧情/第一章美术资源/触发动画/无字关键帧/
+- 主视觉：assets/chapter01/keyart.webp
+- 已在代码中实现：缓慢推拉、横向扫描线、C09 故障位移、C11 档案屏构图、C12 门扉后拉。
+
+[建议后期补齐]
+1. C01–C12 的逐帧动画或视频版（每个镜头中间帧、雨/雾/纸张/墨流粒子层）；
+2. 角色层与背景层分离的 PSD / PNG 分层（口型、眨眼、转头、手部差分）；
+3. C05–C08 四名角色的独立近景差分；
+4. C09–C10 回滚转场的短序列帧或视频；
+5. C11 可交互档案屏的独立 UI 分层；
+6. C12 片尾“作者层”短演出（当前以文字收束）。
+   建议落盘至：
+   assets/chapter01/cutscenes/future_animation/
+
+三、剧情对话立绘与专用图标
+------------------------------------------------------------
+[已接入]
+- 四名侦探的大型透明剧情立绘：A 级 model.webp。
+- 底部头像框：按角色裁剪的 avatar.webp。
+- INK：临时用打字机素材制作头像：assets/chapter01/ui/avatar_ink.webp。
+- 观测系统：临时用档案校验扫描仪制作头像：assets/chapter01/ui/avatar_observer.webp。
+
+[建议后期补齐]
+1. INK 的独立人形 / 机械打字机头像与半身立绘：
+   assets/chapter01/portraits/ink.png
+2. 观测系统的独立半身像或终端核心图标：
+   assets/chapter01/portraits/observer.png
+3. 四名侦探的对话差分（冷静 / 警觉 / 受伤 / 震惊 / 沉默）：
+   assets/chapter01/portraits/<id>/<emotion>.png
+4. 底部一体式文本框的专属装饰框与按键图标（当前为 CSS + 通用按钮）。
+
+四、第一章地图专用素材（可选增强）
+------------------------------------------------------------
+[2026-12-18 地图扩充包 v2 接入后更新]
+- 地面材质：stone_inlay / diamond / herringbone / slab / runner
+- 交互装置（旧包保留）：terminal / terminal_active / scanner / typewriter
+- 家具与墙饰（v2 扩充包，已接入）：
+  statue_mourning / dining_table_long / crate_metal_riveted / crate_wood_rope /
+  desk_luxury_clue / bonsai_tall_cypress / bonsai_welcome_pine /
+  bonsai_corrupted_half_dead / painting_scratched_family /
+  painting_manor_panorama / tapestry_gothic_torn / bookshelf_double_archive /
+  wardrobe_mirror_hiding
+- 来源：灰灯山庄_新增美术资料汇总_20261218/12_地图精绘_家具扩充包_剧情障碍/
+  （女神像与超长餐桌使用 v2_ 高俯视修正版；历史母版不参与运行时）
+- 地图为 4600×3000 的大场景；当前运行时 45 个环境件（含墙面画框/挂毯），
+  按门厅、长廊、档案室、书房、校验室、配药间、中央档案厅成组布置。
+- 板子 / 窗户是后续对战地图的牵制点预留：
+  - 12 扇窗（4 扇木板封窗）；数据见 js/data/chapter-one.js → map.windows；
+  - 3 处板子（pallet_gallery_west / pallet_gallery_east / pallet_study），
+    当前用 Canvas 程序化木板绘制，未启用翻越/放板逻辑；
+    数据见 map.pallets 与 map.battleHooks。
+- 地图由地面材质、墙体、地毯、窗户/封窗、门扉、地板纹章、吊灯式光池、
+  墙面画饰、雾粒子和深度排序家具组成，不是单张贴图。
+
+[可选补图]
+1. 药房专用药柜/吊柜组合（当前用双拱书柜、衣橱与半枯盆景组合代替）；
+2. 中央档案厅的墙面铭牌组合与空白相框（当前由 Canvas 程序绘制）；
+3. 定稿终端/隐藏档案屏的桌面大装置（当前用最终打字机素材）；
+4. 正式的对战用板子 SpriteSheet（ready / dropped / broken、翻越提示与碰撞层）；
+5. 正式的可翻越窗框 / 窗板交互图层（当前窗玻璃与封板由 Canvas 绘制）；
+6. 山庄外墙 / 窗台 / 雨幕的纯背景分层（用于未来窗口演出）；
+   建议落盘至：
+   assets/chapter01/map/future_props/
+   建议未来命名：
+   map/pallet_ready.webp、map/pallet_dropped.webp、map/pallet_broken.webp
+   map/window_vault_open.webp、map/window_vault_boarded.webp
+
+五、音频接入与剩余空位（音乐、环境、音效、配音）
+------------------------------------------------------------
+[已接入：2026-12-18 交付的第一章 BGM 与污身咆哮]
+- 平静推演曲（约 140 秒，loop）：
+  assets/chapter01/audio/bgm/bgm_calm_deduction.m4a
+  来源：游戏剧情/第一章美术资源/音频/bgm/chapter01_bgm_calm_deduction_v1.m4a
+- 追击曲（约 134 秒，loop）：
+  assets/chapter01/audio/bgm/bgm_chase_pressure.m4a
+  来源：游戏剧情/第一章美术资源/音频/bgm/chapter01_bgm_chase_pressure_v1.m4a
+- 污身咆哮（3.48 秒，one-shot）：
+  assets/chapter01/audio/sfx/wushen_roar.wav
+  来源：游戏剧情/第一章美术资源/音频/sfx/chapter01_sfx_wushen_roar_v1.wav
+- 触发：章节载入/C01–C03/探索/对话/C05–C08/C11–C12 = 平静曲；
+  C04 前切追击曲；追逐开场/命中/被抓 C09 播咆哮；C09→C10 淡出并静音，
+  回滚后平缓淡入平静曲；关键对话、暂停、历史时 BGM 压低约 6 dB。
+- 当前实现：js/game/chapter-one-audio.js（GL.ChapterAudio）；
+  数据：js/data/chapter-one.js → audioSlots.tracks / audioSlots.mix。
+- 混音：calm 0.55 / chase 0.80 / roar 0.90，再乘总音量与音乐或音效滑块；
+  咆哮单声部、音高/音量 ±4% 随机。说明中的 -18/-14/-3 dB 已按源文件
+  平均响度换算为便于当前无配音版本聆听的初始值，后续可按真机外放微调。
+
+[仍留空：不主动请求以下占位文件]
+- 环境底噪：assets/chapter01/audio/ambient_placeholder.ogg
+- 配音目录：assets/chapter01/audio/voice_placeholder/
+- C10 回滚/电流/倒放音效：assets/chapter01/audio/sfx_placeholder/rewind_checkpoint.wav
+- UI/交互音效目录：assets/chapter01/audio/sfx_placeholder/
+- 角色逐句配音：风衣侦探 / 陆 / 苏 / 老季 / INK / 观测系统 / 旁白；
+  建议按节点编号：
+  ch01.opening.ink_welcome
+  ch01.clue.c05 / c06 / c07 / c08
+  ch01.observer.identity / variable / question_<角色>
+  ch01.ending.door_locked
+- 音效建议：雨声、脚步、纸张、打字机字锤、终端提示、扫描电流、
+  墨流、故障噪声、时钟倒转、门锁、受击、牵制冲击。
+- 两首 BGM 当前使用原生 loop=true；首尾 1.5–3 秒交叉淡化/loop region
+  尚未做离线循环剪辑，建议后续交付短循环版（30–60 秒）或混音母版。
+
+六、验收备注
+------------------------------------------------------------
+- 第一章当前可完整游玩：选择视角 → C01/C02 → 大厅多类型对话 →
+  INK 任务 C03 → 大场景探索 → 角色专属线索 C05–C08 →
+  U 盘/校验 → C04 追逐（可被抓住，也可坚持到回传完成）→
+  C09/C10 推演中断/回放或异常结算 → C11 第一组档案 →
+  队友反应 + 观测系统 → C12 门未打开 → 章节完成并回章节地图。
+- 剧情杀参数保证：被抓住与未被抓住都会进入 C10 并继续到隐藏档案；
+  不会因失败进入死路。
+- 污身寻路修复：追逐寻路改用带净空的地图掩码并带地板回退，
+  不再把“椅子/桌脚/箱体角”当成不可绕出的死点；被转移视角玩家时
+  仍会跨房间追随。
+- 第一章 BGM/咆哮已接入并通过 158 条冒烟断言与 31/31 自检：
+  平静 BGM（140 秒）、追击 BGM（134 秒）、咆哮（3.48 秒）均能加载；
+  C04 切换、C09→C10 静音、C10 后恢复平静曲、离场恢复主菜单 BGM 均已验证。
+- 第二章保持锁定，第一章完成后节点显示已完成并可“重温章节”。

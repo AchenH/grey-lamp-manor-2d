@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="zh-CN" data-quality="high" data-reduced-motion="false" data-effect-intensity="normal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070a">
+<meta name="description" content="灰灯山庄 2D 正式版启动界面：主菜单、模式选择、游戏介绍、角色介绍、设置与保存退出。">
+<title>灰灯山庄 · GREY LAMP MANOR</title>
+<link rel="icon" type="image/png" href="assets/launcher/favicon.png">
+<link rel="preload" as="image" href="assets/launcher/bg/kv_rivalry_gate.webp">
+<link rel="preload" as="image" href="assets/launcher/menu/menu_normal@2x.png">
+<link rel="preload" as="image" href="assets/launcher/menu/menu_hover@2x.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/chapter.css">
+<link rel="stylesheet" href="css/prologue.css">
+<link rel="stylesheet" href="css/chapter-one.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="is-booting">
+
+<!-- Boot overlay ------------------------------------------------------->
+<div id="bootScreen" class="boot-screen" role="status" aria-live="polite">
+  <div class="boot-grain" aria-hidden="true"></div>
+  <div class="boot-content">
+    <img class="boot-ornament" src="assets/launcher/title/ornament_title_lamp.webp" alt="" draggable="false">
+    <p class="boot-kicker">GREY LAMP MANOR</p>
+    <h1 class="boot-title">灰灯山庄</h1>
+    <div class="boot-progress" aria-hidden="true"><i></i></div>
+    <p class="boot-line"><span id="bootLine">正在校验手稿</span><span class="boot-ellipsis">…</span></p>
+  </div>
+  <p class="boot-skip">点击任意处 / 按任意键跳过</p>
+</div>
+
+<div id="app" class="app">
+
+  <!-- MAIN MENU -------------------------------------------------------->
+  <section class="screen screen-main" data-screen="main" aria-label="主菜单">
+    <div class="screen-bg" aria-hidden="true">
+      <img class="scene-kv" src="assets/launcher/bg/kv_rivalry_gate.webp" alt="" draggable="false">
+      <div class="scene-shade scene-shade--main"></div>
+      <img class="scene-fx scene-fog" src="assets/launcher/fx/fx_fog.webp" alt="" draggable="false">
+      <img class="scene-fx scene-dust" src="assets/launcher/fx/fx_dust_ink.webp" alt="" draggable="false">
+      <div class="scene-vignette"></div>
+      <div class="scene-grain"></div>
+    </div>
+
+    <div class="main-content">
+      <header class="brand">
+        <p class="brand-kicker"><span class="kicker-rule"></span> MANUSCRIPT · CASE FILE 00</p>
+        <h1 class="brand-title" aria-label="灰灯山庄">
+          <span class="brand-title-outline" aria-hidden="true">灰灯山庄</span>
+          <span class="brand-title-face" aria-hidden="true">灰灯山庄</span>
+        </h1>
+        <div class="brand-sub">
+          <p class="brand-en">GREY LAMP MANOR</p>
+          <p class="brand-tagline">为一笔不存在的赏金，进入一座未写完的山庄</p>
+        </div>
+      </header>
+
+      <nav id="mainMenu" class="main-menu" aria-label="主菜单">
+        <button class="menu-item is-active" type="button" data-menu-action="start" data-menu-index="0" aria-label="开始游戏，进入模式选择">
+          <img class="menu-bg menu-bg-normal" src="assets/launcher/menu/menu_normal@2x.png" alt="" draggable="false">
+          <img class="menu-bg menu-bg-hover" src="assets/launcher/menu/menu_hover@2x.png" alt="" draggable="false">
+          <img class="menu-bg menu-bg-active" src="assets/launcher/menu/menu_active@2x.png" alt="" draggable="false">
+          <span class="mi-index">01</span>
+          <span class="mi-label">开始游戏</span>
+          <span class="mi-en">START</span>
+        </button>
+        <button class="menu-item" type="button" data-menu-action="intro" data-menu-index="1" aria-label="游戏介绍">
+          <img class="menu-bg menu-bg-normal" src="assets/launcher/menu/menu_normal@2x.png" alt="" draggable="false">
+          <img class="menu-bg menu-bg-hover" src="assets/launcher/menu/menu_hover@2x.png" alt="" draggable="false">
+          <img class="menu-bg menu-bg-active" src="assets/launcher/menu/menu_active@2x.png" alt="" draggable="false">
+          <span class="mi-index">02</span>
+          <span class="mi-label">游戏介绍</span>
+          <span class="mi-en">DOSSIER</span>
+        </button>
+        <button class="menu-item" type="button" data-menu-action="characters" data-menu-index="2" aria-label="角色介绍">
+          <img class="menu-bg menu-bg-normal" src="assets/launcher/menu/menu_normal@2x.png" alt="" draggable="false">
+          <img class="menu-bg menu-bg-hover" src="assets/launcher/menu/menu_hover@2x.png" alt="" draggable="false">
+          <img class="menu-bg menu-bg-active" src="assets/launcher/menu/menu_active@2x.png" alt="" draggable="false">
+          <span class="mi-index">03</span>
+          <span class="mi-label">角色介绍</span>
+          <span class="mi-en">AGENTS</span>
+        </button>
+        <button class="menu-item" type="button" data-menu-action="settings" data-menu-index="3" aria-label="设置">
+          <img class="menu-bg menu-bg-normal" src="assets/launcher/menu/menu_normal@2x.png" alt="" draggable="false">
+          <img class="menu-bg menu-bg-hover" src="assets/launcher/menu/menu_hover@2x.png" alt="" draggable="false">
+          <img class="menu-bg menu-bg-active" src="assets/launcher/menu/menu_active@2x.png" alt="" draggable="false">
+          <span class="mi-index">04</span>
+          <span class="mi-label">设置</span>
+          <span class="mi-en">SETTINGS</span>
+        </button>
+        <button class="menu-item" type="button" data-menu-action="exit" data-menu-index="4" aria-label="保存并退出">
+          <img class="menu-bg menu-bg-normal" src="assets/launcher/menu/menu_normal@2x.png" alt="" draggable="false">
+          <img class="menu-bg menu-bg-hover" src="assets/launcher/menu/menu_hover@2x.png" alt="" draggable="false">
+          <img class="menu-bg menu-bg-active" src="assets/launcher/menu/menu_active@2x.png" alt="" draggable="false">
+          <span class="mi-index">05</span>
+          <span class="mi-label">保存并退出</span>
+          <span class="mi-en">EXIT</span>
+        </button>
+      </nav>
+    </div>
+
+    <button id="soundToggle" class="sound-toggle" type="button" aria-label="静音主菜单音乐" aria-pressed="false">
+      <span class="sound-dot" aria-hidden="true"></span>
+      <span id="soundLabel">SOUND ON</span>
+    </button>
+
+    <footer class="main-footer">
+      <div class="main-hints">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 确认</span>
+        <span><kbd>Esc</kbd> 返回</span>
+        <span><kbd>M</kbd> 静音</span>
+      </div>
+      <div class="main-build">MENU V2 · <span data-version>v0.4.2</span></div>
+    </footer>
+  </section>
+
+  <!-- MODE SELECT ------------------------------------------------------>
+  <section class="screen screen-modes" data-screen="modes" hidden aria-label="选择模式">
+    <div class="screen-bg" aria-hidden="true">
+      <img class="scene-kv scene-kv--modes" src="assets/launcher/bg/kv_manuscript_board.webp" alt="" draggable="false">
+      <div class="scene-shade scene-shade--page"></div>
+      <img class="scene-fx scene-fog" src="assets/launcher/fx/fx_fog.webp" alt="" draggable="false">
+      <div class="scene-vignette"></div>
+      <div class="scene-grain"></div>
+    </div>
+
+    <header class="page-bar">
+      <button class="back-link" type="button" data-nav="main"><span class="back-chev" aria-hidden="true">‹</span> 主菜单</button>
+      <span class="page-code">MANUSCRIPT · 01 / MODE SELECT</span>
+      <span class="page-corner" aria-hidden="true"></span>
+    </header>
+
+    <div class="modes-wrap">
+      <div class="page-heading page-heading--modes">
+        <p class="eyebrow">CHOOSE YOUR CHAPTER</p>
+        <h2>选择模式</h2>
+      </div>
+
+      <div class="ornate-panel modes-panel">
+        <div class="panel-inner modes-inner">
+          <button class="mode-card mode-card--story" type="button" data-mode="story" aria-label="剧情模式，进入剧情章节选择">
+            <img class="mode-art" src="assets/launcher/cards/card_story.webp" alt="" draggable="false">
+            <span class="mode-shade" aria-hidden="true"></span>
+            <span class="mode-top">
+              <span class="mode-en">STORY</span>
+              <span class="mode-status">章节选择</span>
+            </span>
+            <span class="mode-copy">
+              <span class="mode-title">剧情模式</span>
+              <span class="mode-desc">沿手稿中的推演路线推进，完成当前章节后解锁后续残稿。</span>
+              <span class="mode-meta">五章走向 · 第一章可游玩 <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+
+          <button class="mode-card mode-card--competitive" type="button" data-mode="competitive" aria-label="自由模式竞技，可进入">
+            <img class="mode-art" src="assets/launcher/cards/card_free_match.webp" alt="" draggable="false">
+            <span class="mode-shade" aria-hidden="true"></span>
+            <span class="mode-top">
+              <span class="mode-en">FREE MATCH</span>
+              <span class="mode-status">可进入</span>
+            </span>
+            <span class="mode-copy">
+              <span class="mode-title">自由模式 · 竞技</span>
+              <span class="mode-desc">1 名恶灵对阵 4 名侦探。在截稿前提交三份真稿，或把对局拖入倒计时。</span>
+              <span class="mode-meta">1 vs 4 · 7:00 截稿 <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+        </div>
+        <button class="plaque-btn modes-back" type="button" data-nav="main">返回</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY PROLOGUE ------------------------------------------------->
+  <section class="screen screen-prologue" data-screen="prologue" hidden aria-label="前置总章 · 未完成之夜">
+    <div class="prologue-stage" id="prologueStage" aria-hidden="true"></div>
+    <div class="prologue-vignette" aria-hidden="true"></div>
+    <div class="prologue-bottom-shade" aria-hidden="true"></div>
+    <div class="prologue-flicker" aria-hidden="true"></div>
+    <div class="prologue-grain" aria-hidden="true"></div>
+    <div class="prologue-opening-veil" aria-hidden="true"></div>
+    <div class="prologue-curtain" aria-hidden="true"></div>
+
+    <header class="prologue-brand">
+      <p class="prologue-brand-kicker">PRELUDE · UNFINISHED NIGHT</p>
+      <p class="prologue-brand-title" id="prologueBrandTitle">前置总章 · 未完成之夜</p>
+    </header>
+
+    <button id="prologueSkip" class="prologue-skip" type="button" aria-label="跳过前置总章，进入章节选择">
+      <span>跳过</span>
+      <span class="prologue-skip-key" aria-hidden="true">Esc</span>
+    </button>
+
+    <div class="prologue-caption" id="prologueCaption">
+      <p class="prologue-caption-title" id="prologueCaptionTitle">S01 · 第一滴墨</p>
+      <div class="prologue-caption-lines" id="prologueCaptionLines"></div>
+    </div>
+    <p class="prologue-counter" id="prologueCounter" aria-hidden="true">01 / 10</p>
+
+    <div class="prologue-title-card" id="prologueTitleCard" aria-hidden="true">
+      <p class="prologue-title-card-kicker">GREY LAMP MANOR</p>
+      <h2>灰灯山庄</h2>
+      <p class="prologue-title-card-sub">前置总章 · 未完成之夜</p>
+    </div>
+
+    <div id="prologueGate" class="prologue-gate" hidden>
+      <button id="prologueGateBtn" class="prologue-gate-btn" type="button">点击进入手稿</button>
+      <p class="prologue-gate-note">开场旁白与配乐将同步播放</p>
+    </div>
+
+    <p id="prologueLive" class="prologue-sr" aria-live="polite" aria-atomic="true"></p>
+  </section>
+
+  <!-- STORY CHAPTER SELECT --------------------------------------------->
+  <section class="screen screen-chapters" data-screen="chapters" hidden aria-label="剧情章节">
+    <div class="chapter-backdrop" aria-hidden="true"></div>
+
+    <div class="chapter-stage">
+      <img class="chapter-map" src="assets/launcher/bg/kv_manuscript_board.webp" alt="" draggable="false">
+      <div class="chapter-map-shade" aria-hidden="true"></div>
+      <div class="chapter-grain" aria-hidden="true"></div>
+      <div id="chapterNodes" class="chapter-nodes" role="group" aria-label="章节节点"></div>
+    </div>
+
+    <button class="back-link chapter-back" type="button" data-nav="main">
+      <span class="back-chev" aria-hidden="true">‹</span> 主菜单
+    </button>
+
+    <header class="chapter-title-block">
+      <p class="eyebrow">STORY ARCHIVE / CHAPTER SELECT</p>
+      <h2>剧情章节</h2>
+      <div class="chapter-title-rule" aria-hidden="true"></div>
+      <p class="chapter-subtitle">沿手稿中的推演路线推进，完成当前章节后解锁后续残稿。</p>
+      <button id="chapterPrologueBtn" class="chapter-prologue" type="button" aria-label="重温前置总章《未完成之夜》">
+        <span class="chapter-prologue-play" aria-hidden="true">▶</span>
+        <span class="chapter-prologue-copy">
+          <b>重温前置总章</b>
+          <small>未完成之夜 · WORLD PRELUDE</small>
+        </span>
+      </button>
+    </header>
+
+    <aside class="chapter-card" id="chapterCard" data-state="current" aria-live="polite">
+      <p class="chapter-eyebrow" id="chapterEyebrow">CHAPTER 01 · 当前可进入</p>
+      <h3 class="chapter-name" id="chapterTitle">第一章 · 生成推演</h3>
+      <p class="chapter-desc" id="chapterDesc">选择侦探，进入第一章的章节推演。</p>
+      <button class="chapter-enter" id="chapterEnterBtn" type="button">
+        <span id="chapterEnterLabel">进入推演</span>
+        <span class="chapter-enter-arrow" aria-hidden="true">→</span>
+      </button>
+    </aside>
+
+    <div class="chapter-hints">
+      <span>点击章节标记选择</span>
+      <span><kbd>Esc</kbd> 返回主菜单</span>
+    </div>
+    <p class="chapter-meta">灰灯山庄 / 第一组实验档案</p>
+  </section>
+
+  <!-- CHAPTER 01 STORY ------------------------------------------------->
+  <section class="screen screen-ch1" data-screen="chapter-one" hidden aria-label="第一章 · 生成推演">
+    <div class="ch1-viewport">
+      <canvas id="ch1Canvas" class="ch1-canvas" aria-label="灰灯山庄探索地图，使用方向键或 WASD 移动角色"></canvas>
+      <div class="ch1-fx ch1-fx--fog" aria-hidden="true"></div>
+      <div class="ch1-fx ch1-fx--grain" aria-hidden="true"></div>
+      <div class="ch1-fx ch1-fx--vignette" aria-hidden="true"></div>
+    </div>
+
+    <header id="ch1Hud" class="ch1-hud" hidden>
+      <div class="ch1-hud-copy">
+        <p class="ch1-kicker">CHAPTER 01 · GENERATED DEDUCTION</p>
+        <h1 class="ch1-hud-title">第一章 · 生成推演</h1>
+        <div class="ch1-objective">
+          <p class="ch1-objective-label">当前推演目标</p>
+          <h2 id="ch1ObjectiveTitle" class="ch1-objective-title">调查异常</h2>
+          <p id="ch1ObjectiveText" class="ch1-objective-text"></p>
+        </div>
+        <p class="ch1-room-line"><span>当前位置</span><b id="ch1RoomLabel">门厅</b></p>
+      </div>
+
+      <div class="ch1-hud-tools">
+        <button id="ch1HistoryBtn" class="ch1-tool-btn" type="button">剧情记录</button>
+        <button id="ch1PauseBtn" class="ch1-tool-btn" type="button">暂停</button>
+      </div>
+
+      <div class="ch1-hud-bottom">
+        <p id="ch1Controls" class="ch1-controls"></p>
+        <div class="ch1-minimap-wrap" aria-label="山庄迷你地图">
+          <canvas id="ch1Minimap" class="ch1-minimap"></canvas>
+        </div>
+      </div>
+
+      <div id="ch1Prompt" class="ch1-prompt" hidden>
+        <kbd id="ch1PromptKey">E</kbd>
+        <span id="ch1PromptText"></span>
+      </div>
+
+      <div id="ch1ChaseHud" class="ch1-chase-hud" hidden>
+        <div class="ch1-chase-head">
+          <span class="ch1-chase-label">THE INKBOUND · 污身追击</span>
+          <span id="ch1ChaseTimer" class="ch1-chase-timer">18.0s</span>
+        </div>
+        <p class="ch1-chase-goal">坚持到校验回传完成</p>
+        <div class="ch1-stability">
+          <span>推演稳定度</span>
+          <div class="ch1-stability-track"><i id="ch1StabilityFill"></i></div>
+          <b id="ch1StabilityText">100</b>
+        </div>
+        <p class="ch1-stun-line"><kbd id="ch1StunKey">Space / F</kbd> 牵制污身 <span id="ch1StunState">就绪</span></p>
+      </div>
+
+      <div id="ch1Touch" class="ch1-touch" aria-hidden="true">
+        <div id="ch1Joy" class="ch1-joy"><i id="ch1JoyKnob"></i></div>
+        <button id="ch1TouchAction" class="ch1-touch-action" type="button">调查</button>
+      </div>
+    </header>
+
+    <div id="ch1DamageFlash" class="ch1-damage-flash" aria-hidden="true"></div>
+
+    <div id="ch1Loading" class="ch1-loading" role="status" aria-live="polite">
+      <img class="ch1-loading-art" src="assets/chapter01/keyart.webp" alt="">
+      <div class="ch1-loading-shade" aria-hidden="true"></div>
+      <div class="ch1-loading-copy">
+        <p class="ch1-kicker">CHAPTER 01 · GENERATED DEDUCTION</p>
+        <h1>第一章 · 生成推演</h1>
+        <p class="ch1-loading-sub">第一组实验档案</p>
+        <div class="ch1-loading-bar"><i id="ch1LoadingBar"></i></div>
+        <p id="ch1LoadingText" class="ch1-loading-text">正在校验山庄手稿…</p>
+      </div>
+    </div>
+
+    <div id="ch1Select" class="ch1-select" hidden>
+      <div class="ch1-select-inner">
+        <header class="ch1-select-head">
+          <p class="ch1-kicker">PERSPECTIVE SELECT · 第一章 · 生成推演</p>
+          <h2>选择你的视角</h2>
+          <p>四名侦探共用同一条主线。选择只会改变主视角台词、专属异常线索和回滚后的既视感。</p>
+        </header>
+        <div id="ch1SelectGrid" class="ch1-select-grid" role="group" aria-label="选择侦探视角"></div>
+        <footer class="ch1-select-foot">
+          <p id="ch1SelectHint" class="ch1-select-hint">选择一名侦探，确认后进入门厅。</p>
+          <div class="ch1-select-actions">
+            <button id="ch1SelectBack" class="ch1-btn ch1-btn--ghost" type="button">返回章节地图</button>
+            <button id="ch1SelectConfirm" class="ch1-btn ch1-btn--primary" type="button" disabled>确认视角</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <div id="ch1Cutscene" class="ch1-cutscene" data-shot="" hidden>
+      <img id="ch1CutsceneImage" class="ch1-cutscene-image" alt="">
+      <div class="ch1-cutscene-shade" aria-hidden="true"></div>
+      <div class="ch1-cutscene-scan" aria-hidden="true"></div>
+      <div class="ch1-cutscene-grain" aria-hidden="true"></div>
+      <div class="ch1-cutscene-top">
+        <p id="ch1CutsceneKicker" class="ch1-cutscene-kicker"></p>
+        <button id="ch1CutsceneSkip" class="ch1-skip-btn" type="button">跳过动画</button>
+      </div>
+      <div class="ch1-cutscene-copy">
+        <p id="ch1CutsceneTitle" class="ch1-cutscene-title"></p>
+        <p id="ch1CutsceneLine" class="ch1-cutscene-line"></p>
+        <div class="ch1-cutscene-actions">
+          <span id="ch1CutsceneProgress" class="ch1-progress"></span>
+          <button id="ch1CutsceneNext" class="ch1-btn ch1-btn--primary" type="button">继续</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ch1Stage" class="ch1-stage-dialogue" hidden>
+      <img id="ch1StageBg" class="ch1-stage-bg" alt="">
+      <div class="ch1-stage-shade" aria-hidden="true"></div>
+      <div class="ch1-stage-aura" aria-hidden="true"></div>
+      <div class="ch1-stage-top">
+        <p id="ch1StageContext" class="ch1-stage-context">第一章 · 生成推演</p>
+        <button id="ch1StageSkip" class="ch1-skip-btn" type="button">跳过本段</button>
+      </div>
+      <div class="ch1-stage-portrait-wrap">
+        <img id="ch1StagePortrait" class="ch1-stage-portrait" alt="">
+      </div>
+      <div class="ch1-stage-box">
+        <p id="ch1StageName" class="ch1-stage-name"></p>
+        <p id="ch1StageText" class="ch1-stage-text"></p>
+        <div class="ch1-stage-actions">
+          <span id="ch1StageProgress" class="ch1-progress"></span>
+          <button id="ch1StageNext" class="ch1-btn ch1-btn--primary" type="button">继续</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ch1Bar" class="ch1-bar" hidden>
+      <div class="ch1-bar-avatar"><img id="ch1BarAvatar" alt=""></div>
+      <div class="ch1-bar-copy">
+        <p class="ch1-bar-meta"><span id="ch1BarName"></span><span id="ch1BarTag" class="ch1-bar-tag"></span></p>
+        <p id="ch1BarText" class="ch1-bar-text"></p>
+      </div>
+      <div class="ch1-bar-side">
+        <span id="ch1BarProgress" class="ch1-progress"></span>
+        <button id="ch1BarNext" class="ch1-btn ch1-btn--primary" type="button">继续</button>
+      </div>
+    </div>
+
+    <div id="ch1Archive" class="ch1-archive" hidden></div>
+
+    <div id="ch1Pause" class="ch1-pause" hidden>
+      <div class="ch1-pause-card" role="dialog" aria-modal="true" aria-labelledby="ch1PauseTitle">
+        <p class="ch1-kicker">SIMULATION PAUSED</p>
+        <h2 id="ch1PauseTitle">推演暂停</h2>
+        <p id="ch1PauseNote" class="ch1-pause-note">当前推演停在原处，尚未写入章节完成标记。</p>
+        <div class="ch1-pause-actions">
+          <button id="ch1PauseResume" class="ch1-btn ch1-btn--primary" type="button">继续推演</button>
+          <button id="ch1PauseHistory" class="ch1-btn ch1-btn--ghost" type="button">剧情记录</button>
+          <button id="ch1PauseReturn" class="ch1-btn ch1-btn--ghost" type="button">返回章节地图</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ch1History" class="ch1-history" hidden>
+      <div class="ch1-history-card" role="dialog" aria-modal="true" aria-labelledby="ch1HistoryTitle">
+        <header class="ch1-history-head">
+          <div>
+            <p class="ch1-kicker">SCRIPT LOG</p>
+            <h2 id="ch1HistoryTitle">剧情记录</h2>
+          </div>
+          <button id="ch1HistoryClose" class="ch1-btn ch1-btn--ghost" type="button">关闭</button>
+        </header>
+        <div id="ch1HistoryList" class="ch1-history-list"></div>
+      </div>
+    </div>
+
+    <div id="ch1Ending" class="ch1-ending" hidden>
+      <img class="ch1-ending-bg" src="assets/chapter01/keyart.webp" alt="">
+      <div class="ch1-ending-shade" aria-hidden="true"></div>
+      <div class="ch1-ending-card">
+        <p class="ch1-kicker">CHAPTER 01 · COMPLETE</p>
+        <h2>第一章 · 生成推演</h2>
+        <p class="ch1-ending-sub">第一组实验档案 · 推演记录已归档</p>
+        <div id="ch1EndingCopy" class="ch1-ending-copy"></div>
+        <div class="ch1-ending-actions">
+          <button id="ch1EndingReturn" class="ch1-btn ch1-btn--primary" type="button">返回章节地图</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME INTRO ------------------------------------------------------->
+  <section class="screen screen-intro" data-screen="intro" hidden aria-label="游戏介绍">
+    <div class="screen-bg" aria-hidden="true">
+      <img class="scene-kv scene-kv--intro" src="assets/launcher/bg/kv_manuscript_board.webp" alt="" draggable="false">
+      <div class="scene-shade scene-shade--page"></div>
+      <div class="scene-vignette"></div>
+      <div class="scene-grain"></div>
+    </div>
+
+    <header class="page-bar">
+      <button class="back-link" type="button" data-nav="main"><span class="back-chev" aria-hidden="true">‹</span> 主菜单</button>
+      <span class="page-code">DOSSIER · 02 / GAME GUIDE</span>
+      <span class="page-corner" aria-hidden="true"></span>
+    </header>
+
+    <div class="dossier-layout">
+      <aside class="dossier-nav">
+        <p class="eyebrow">THE UNWRITTEN DOSSIER</p>
+        <h2>游戏介绍</h2>
+        <p class="dossier-lead">一座还没写完的山庄，<br>一场关于记忆、恶念与截稿的博弈。</p>
+
+        <div id="introTabs" class="intro-tabs" role="tablist" aria-label="游戏介绍章节" aria-orientation="vertical">
+          <button class="intro-tab is-active" type="button" role="tab" id="intro-tab-world" data-intro-tab="world" aria-selected="true" aria-controls="intro-panel-world" tabindex="0">
+            <span class="tab-no">I</span>
+            <span class="tab-copy"><b>世界观</b><small>THE UNWRITTEN WORLD</small></span>
+          </button>
+          <button class="intro-tab" type="button" role="tab" id="intro-tab-rules" data-intro-tab="rules" aria-selected="false" aria-controls="intro-panel-rules" tabindex="-1">
+            <span class="tab-no">II</span>
+            <span class="tab-copy"><b>竞技规则</b><small>1 vs 4 · 7:00</small></span>
+          </button>
+          <button class="intro-tab" type="button" role="tab" id="intro-tab-controls" data-intro-tab="controls" aria-selected="false" aria-controls="intro-panel-controls" tabindex="-1">
+            <span class="tab-no">III</span>
+            <span class="tab-copy"><b>操作说明</b><small>KEYS &amp; TOUCH</small></span>
+          </button>
+        </div>
+
+        <div class="dossier-aside-note">
+          <span class="aside-rule"></span>
+          <p>“为一笔不存在的赏金，<br>进入一座未写完的山庄。”</p>
+        </div>
+      </aside>
+
+      <div class="dossier-sheet">
+        <div class="sheet-head">
+          <div>
+            <span class="sheet-kicker">ARCHIVE EXTRACT</span>
+            <strong id="introStamp">WORLDVIEW</strong>
+          </div>
+          <span class="sheet-no" id="introStampNo">01</span>
+        </div>
+
+        <div class="sheet-scroll" tabindex="0" aria-label="介绍正文">
+          <article class="intro-panel" id="intro-panel-world" data-intro-panel="world" role="tabpanel" aria-labelledby="intro-tab-world">
+            <div class="world-quote">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <p>这个世界没有真正的天空。抬头是一张灰色的纸，太阳是一滴没干的墨，走到尽头会看见装订线。</p>
+              <span class="quote-source">— 手稿残页 · 第一章草稿</span>
+            </div>
+
+            <div class="chapter-grid">
+              <section class="chapter-card">
+                <span class="chapter-no">I</span>
+                <h3>世界是写出来的</h3>
+                <p>城市、山庄、人和记忆，都是悬疑小说家手稿里的文字。幻墨市是唯一被完整写好的城市，郊区的灰灯山庄则像一处没写完的草稿。</p>
+              </section>
+              <section class="chapter-card">
+                <span class="chapter-no">II</span>
+                <h3>一笔不存在的赏金</h3>
+                <p>山庄账房 INK 以一笔不存在的巨款，把侦探骗进未完成的山庄。赏金只是诱饵，INK 是作者留在故事里的发令工具。</p>
+              </section>
+              <section class="chapter-card">
+                <span class="chapter-no">III</span>
+                <h3>凶手就是侦探自己</h3>
+                <p>傲慢、多疑、暴戾与冷漠脱离宿主，和未完成的手稿碎片一起汇成活墨怪物「污身」。它分裂出的碎片，会轮流附到侦探身上。</p>
+              </section>
+              <section class="chapter-card">
+                <span class="chapter-no">IV</span>
+                <h3>写完之后，门才打开</h3>
+                <p>每净化一块碎片，故事就翻过一章。只有所有恶灵魂碎片散尽，污身彻底消失，作者的结局才算写完，山庄的门才会打开。</p>
+              </section>
+            </div>
+
+            <p class="panel-footnote">世界是写出来的，连“想反抗”这个念头也是作者安排的。</p>
+          </article>
+
+          <article class="intro-panel" id="intro-panel-rules" data-intro-panel="rules" role="tabpanel" aria-labelledby="intro-tab-rules" hidden>
+            <div class="rule-hero">
+              <div class="rule-goal">
+                <span class="rule-kicker">核心目标</span>
+                <strong>3</strong>
+                <p>份不同档案的真稿</p>
+              </div>
+              <div class="rule-facts">
+                <span>1 名恶灵</span>
+                <span>4 名侦探</span>
+                <span>7:00 截稿</span>
+                <span>5 份档案 A–E</span>
+              </div>
+            </div>
+
+            <div class="rule-grid">
+              <article class="rule-card">
+                <span class="rule-no">01</span>
+                <h3>取盘与破译</h3>
+                <p>A、B 两台开局已破译，可直接取走 U 盘；C、D、E 各需约 60 秒破译。进度共享、单人操作，中断后保留。</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-no">02</span>
+                <h3>校验：相信、反选、复核</h3>
+                <p>校验约 3 秒。恶灵可主动改写校验，结果只显示「正常 / 异常」。异常时，推荐可能是真稿，也可能是伪稿。</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-no">03</span>
+                <h3>定稿与倒计时</h3>
+                <p>提交约 2 秒。第 3 份不同档案正确提交，立即获胜；错稿立即扣 10 秒、U 盘作废，需回原机器重新导出。</p>
+              </article>
+              <article class="rule-card">
+                <span class="rule-no">04</span>
+                <h3>恶灵只争夺时间</h3>
+                <p>两刀击倒，使 U 盘落地；毁盘约 4 秒，可被抢盘打断。恶灵不携带、不提交真稿，也没有独立分数。</p>
+              </article>
+            </div>
+
+            <div class="rule-strip">
+              <span><b>倒地</b>约 8 秒后在客房满状态复活</span>
+              <span><b>保护</b>客房禁区 · 离开后约 1 秒保护</span>
+              <span><b>改写</b>同一时间最多一处待生效改写</span>
+            </div>
+            <p class="panel-footnote">当前采用《灰灯山庄_竞技玩法规则》讨论稿：身份固定，不设处决、永久死亡、治疗与地下室库存；角色技能后续另案接入。</p>
+          </article>
+
+          <article class="intro-panel" id="intro-panel-controls" data-intro-panel="controls" role="tabpanel" aria-labelledby="intro-tab-controls" hidden>
+            <p class="section-lead">桌面键位与设置页实时同步。所有按键都可以在「设置 → 键位」中重新绑定，触屏端则沿用屏幕控件。</p>
+            <div id="introControls" class="intro-key-grid"></div>
+            <p class="key-note">移动键始终保留方向键作为备用键。 Esc 在菜单中始终用于返回。</p>
+
+            <div class="touch-card">
+              <div>
+                <span class="touch-kicker">TOUCH CONTROLS</span>
+                <h3>触屏操作</h3>
+                <p>左下虚拟摇杆移动；右下主按钮根据当前目标变化为取盘、校验、定稿或取消；丢盘、板窗与取消保留独立按钮。</p>
+              </div>
+              <div class="touch-badges" aria-hidden="true">
+                <span>摇杆</span><span>交互</span><span>丢盘</span><span>板窗</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARACTERS ------------------------------------------------------->
+  <section class="screen screen-characters" data-screen="characters" hidden aria-label="角色介绍">
+    <div class="screen-bg" aria-hidden="true">
+      <img class="scene-kv scene-kv--characters" src="assets/launcher/bg/kv_manuscript_board.webp" alt="" draggable="false">
+      <div class="scene-shade scene-shade--characters"></div>
+      <div class="character-ambient"></div>
+      <div class="scene-vignette"></div>
+      <div class="scene-grain"></div>
+    </div>
+
+    <header class="page-bar">
+      <button class="back-link" type="button" data-nav="main"><span class="back-chev" aria-hidden="true">‹</span> 主菜单</button>
+      <span class="page-code">ROSTER · 03 / CHARACTER FILES</span>
+      <span class="page-corner" aria-hidden="true"></span>
+    </header>
+
+    <div class="character-layout">
+      <div class="poster-stage">
+        <span class="poster-ghost-no" id="posterGhostNo" aria-hidden="true">01</span>
+        <figure class="poster-frame" id="characterPoster">
+          <img id="characterImage" src="assets/launcher/characters/keyart_fengyi.webp" alt="风衣侦探角色海报" draggable="false">
+          <figcaption class="poster-caption">
+            <span id="posterFile">DETECTIVE FILE · 01</span>
+            <span class="poster-caption-line" aria-hidden="true"></span>
+            <span>KEY ART</span>
+          </figcaption>
+        </figure>
+        <div class="poster-ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+      </div>
+
+      <div class="character-copy" id="characterCopy" aria-live="polite">
+        <div class="character-topline">
+          <span id="characterIndex">卷宗 01 / 05</span>
+          <span class="character-line" aria-hidden="true"></span>
+          <span class="character-type">CHARACTER DOSSIER</span>
+        </div>
+        <h2 id="characterName">风衣侦探</h2>
+        <p class="character-en" id="characterEn">TRENCH COAT</p>
+        <p class="character-role" id="characterRole">侦探 · 行走的地图记忆</p>
+        <p class="character-summary" id="characterSummary">冷静、过目不忘，脑中保存着整座山庄的路径。</p>
+
+        <div class="character-section">
+          <div class="section-label"><span>技能构想</span><span class="section-tag">DISPLAY ONLY</span></div>
+          <h3 id="characterSkillTitle">复活特性｜随机角落重生</h3>
+          <p id="characterSkillDesc">死亡后可利用自身技能绕过客房复活流程，直接出生在地图的随机角落。</p>
+        </div>
+
+        <div class="character-section character-section--bio">
+          <div class="section-label"><span>档案摘录</span><span class="section-tag">BIOGRAPHY</span></div>
+          <p class="character-bio" id="characterBio">头脑冷静的男人，话不多，习惯先观察再行动。他的大脑像一台精密的地图记忆机器，走过的房间、门廊、转角与捷径都会被完整记下。即使被污身击倒，他也能凭借对地形的记忆从山庄某处重新找到方向，而不是按常规路线回到客房。</p>
+        </div>
+
+        <p class="character-note" id="characterNote">技能构想只用于角色展示，尚未写入竞技规则。当前基础流程以《灰灯山庄_竞技玩法规则》为准。</p>
+      </div>
+    </div>
+
+    <footer class="character-footer">
+      <div class="character-nav-buttons">
+        <button id="characterPrev" class="char-nav" type="button"><span aria-hidden="true">‹</span> 上一位</button>
+        <button id="characterNext" class="char-nav" type="button">下一位 <span aria-hidden="true">›</span></button>
+      </div>
+      <nav id="characterRoster" class="character-roster" aria-label="角色列表"></nav>
+      <div class="character-count" aria-hidden="true"><span id="characterCount">01</span><span id="characterTotal">/ 05</span></div>
+    </footer>
+  </section>
+
+  <!-- SETTINGS --------------------------------------------------------->
+  <section class="screen screen-settings" data-screen="settings" hidden aria-label="设置">
+    <div class="screen-bg" aria-hidden="true">
+      <img class="scene-kv scene-kv--settings" src="assets/launcher/bg/kv_manuscript_board.webp" alt="" draggable="false">
+      <div class="scene-shade scene-shade--page"></div>
+      <img class="scene-fx scene-fog" src="assets/launcher/fx/fx_fog.webp" alt="" draggable="false">
+      <div class="scene-vignette"></div>
+      <div class="scene-grain"></div>
+    </div>
+
+    <header class="page-bar">
+      <button class="back-link" type="button" data-nav="main"><span class="back-chev" aria-hidden="true">‹</span> 主菜单</button>
+      <span class="page-code">SYSTEM · 04 / PREFERENCES</span>
+      <span class="page-corner" aria-hidden="true"></span>
+    </header>
+
+    <div class="settings-wrap">
+      <div class="page-heading page-heading--settings">
+        <p class="eyebrow">SYSTEM &amp; PREFERENCES</p>
+        <h2>设置</h2>
+      </div>
+
+      <div class="ornate-panel settings-frame">
+        <div class="settings-inner">
+          <div id="settingsTabs" class="settings-tabs" role="tablist" aria-label="设置分类">
+            <button class="settings-tab is-active" type="button" role="tab" id="settings-tab-video" data-settings-tab="video" aria-selected="true" aria-controls="settings-panel-video" tabindex="0">画面 <small>VIDEO</small></button>
+            <button class="settings-tab" type="button" role="tab" id="settings-tab-audio" data-settings-tab="audio" aria-selected="false" aria-controls="settings-panel-audio" tabindex="-1">声音 <small>AUDIO</small></button>
+            <button class="settings-tab" type="button" role="tab" id="settings-tab-keys" data-settings-tab="keys" aria-selected="false" aria-controls="settings-panel-keys" tabindex="-1">键位 <small>KEYS</small></button>
+            <button class="settings-tab" type="button" role="tab" id="settings-tab-game" data-settings-tab="game" aria-selected="false" aria-controls="settings-panel-game" tabindex="-1">游戏 <small>GAME</small></button>
+          </div>
+
+          <div id="settingsScroll" class="settings-scroll">
+            <section class="settings-pane" id="settings-panel-video" data-settings-panel="video" role="tabpanel" aria-labelledby="settings-tab-video">
+              <div class="settings-rows">
+                <div class="setting-row">
+                  <div class="setting-copy"><h3>显示模式</h3><p>由浏览器托管；工作台窗口与全屏之间切换。</p></div>
+                  <div id="displayModeGroup" class="segmented segmented--wide" role="radiogroup" aria-label="显示模式">
+                    <button type="button" role="radio" data-display-mode="window" aria-checked="true" class="is-active">窗口</button>
+                    <button type="button" role="radio" data-display-mode="fullscreen" aria-checked="false">全屏</button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-copy"><h3>界面缩放</h3><p>统一调整启动界面的字号与控件比例。</p></div>
+                  <div class="range-wrap">
+                    <input type="range" data-setting="video.uiScale" min="0.85" max="1.2" step="0.05" value="1" aria-label="界面缩放">
+                    <output data-output-for="video.uiScale">100%</output>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-copy"><h3>画面质量</h3><p>控制雾层、墨尘与实时模糊的密度。</p></div>
+                  <div class="segmented" data-setting="video.quality" role="radiogroup" aria-label="画面质量">
+                    <button type="button" role="radio" data-value="high" aria-checked="true" class="is-active">高</button>
+                    <button type="button" role="radio" data-value="medium" aria-checked="false">中</button>
+                    <button type="button" role="radio" data-value="low" aria-checked="false">低</button>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-copy"><h3>减少动态效果</h3><p>关闭推镜、漂移与呼吸光，只保留必要的淡入淡出。</p></div>
+                  <button class="switch" type="button" role="switch" aria-checked="false" data-setting="video.reducedMotion" aria-label="减少动态效果">
+                    <span class="switch-track" aria-hidden="true"><i></i></span>
+                    <span class="switch-state">关闭</span>
+                  </button>
+                </div>
+              </div>
+              <p class="panel-hint">系统检测到「减少动态效果」偏好时会自动采用低动态方案，可在这里覆盖。</p>
+            </section>
+
+            <section class="settings-pane" id="settings-panel-audio" data-settings-panel="audio" role="tabpanel" aria-labelledby="settings-tab-audio" hidden>
+              <div class="settings-rows">
+                <div class="setting-row">
+                  <div class="setting-copy"><h3>主音量</h3><p>同时作用于音乐与所有界面音效。</p></div>
+                  <div class="range-wrap">
+                    <input type="range" data-setting="audio.master" min="0" max="1" step="0.01" value="0.85" aria-label="主音量">
+                    <output data-output-for="audio.master">85</output>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><h3>音乐</h3><p>主菜单氛围音乐的音量比例。</p></div>
+                  <div class="range-wrap">
+                    <input type="range" data-setting="audio.music" min="0" max="1" step="0.01" value="0.72" aria-label="音乐音量">
+                    <output data-output-for="audio.music">72</output>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><h3>音效</h3><p>预留：对局内校验、毁盘与异常提示音。</p></div>
+                  <div class="range-wrap">
+                    <input type="range" data-setting="audio.sfx" min="0" max="1" step="0.01" value="0.9" aria-label="音效音量">
+                    <output data-output-for="audio.sfx">90</output>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><h3>界面音</h3><p>悬停、确认与返回的菜单反馈音量。</p></div>
+                  <div class="range-wrap">
+                    <input type="range" data-setting="audio.ui" min="0" max="1" step="0.01" value="0.85" aria-label="界面音音量">
+                    <output data-output-for="audio.ui">85</output>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-inline-actions">
+                <button id="audioPreviewBtn" class="btn-ink btn-ink--small" type="button">试听界面音</button>
+                <span class="panel-hint panel-hint--inline">首次点击或按键后，主菜单氛围音乐会开始播放。</span>
+              </div>
+            </section>
+
+            <section class="settings-pane" id="settings-panel-keys" data-settings-panel="keys" role="tabpanel" aria-labelledby="settings-tab-keys" hidden>
+              <div class="keys-head">
+                <div>
+                  <h3>键位映射</h3>
+                  <p>点击键帽后按下新按键。冲突时可选择交换，Esc 取消本次改键。</p>
+                </div>
+                <button id="resetKeysBtn" class="btn-ink btn-ink--small" type="button">恢复默认键位</button>
+              </div>
+              <div id="keyGroupsRoot" class="key-groups"></div>
+              <p id="keyboardHint" class="keyboard-hint">点击任意键位后按下新按键即可改键。移动键始终保留方向键作为备用键；Esc 取消改键。</p>
+            </section>
+
+            <section class="settings-pane" id="settings-panel-game" data-settings-panel="game" role="tabpanel" aria-labelledby="settings-tab-game" hidden>
+              <div class="settings-rows">
+                <div class="setting-row">
+                  <div class="setting-copy"><h3>屏幕震动</h3><p>预留：对局命中、异常与噩梦反馈的震动开关。</p></div>
+                  <button class="switch" type="button" role="switch" aria-checked="true" data-setting="game.screenShake" aria-label="屏幕震动">
+                    <span class="switch-track" aria-hidden="true"><i></i></span>
+                    <span class="switch-state">开启</span>
+                  </button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-copy"><h3>异常特效强度</h3><p>预留：受击红色暗角与故障抖动的强度档位。</p></div>
+                  <div class="segmented segmented--wide" data-setting="game.effectIntensity" role="radiogroup" aria-label="异常特效强度">
+                    <button type="button" role="radio" data-value="low" aria-checked="false">克制</button>
+                    <button type="button" role="radio" data-value="normal" aria-checked="true" class="is-active">标准</button>
+                    <button type="button" role="radio" data-value="strong" aria-checked="false">强烈</button>
+                  </div>
+                </div>
+                <div class="setting-row setting-row--readonly">
+                  <div class="setting-copy"><h3>语言</h3><p>当前版本仅提供简体中文，多语言字段已预留。</p></div>
+                  <span class="readonly-value">简体中文 · zh-CN</span>
+                </div>
+                <div class="setting-row setting-row--readonly">
+                  <div class="setting-copy"><h3>版本</h3><p>启动器阶段版本，详情见项目文档与更新记录。</p></div>
+                  <span class="readonly-value">LAUNCHER <span data-version>v0.4.2</span></span>
+                </div>
+              </div>
+              <div class="settings-inline-actions settings-inline-actions--danger">
+                <div>
+                  <h3>恢复全部默认设置</h3>
+                  <p>重置画面、声音、键位与游戏设置；不会删除未来的剧情存档。</p>
+                </div>
+                <button id="resetAllBtn" class="btn-danger" type="button">恢复全部默认</button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <p id="settingsSaveState" class="settings-save">所有更改即时生效并保存到本机</p>
+        <button class="plaque-btn settings-back" type="button" data-nav="main">返回</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATCH BRIDGE PLACEHOLDER ----------------------------------------->
+  <section class="screen screen-match" data-screen="match" hidden aria-label="对局入口">
+    <div class="screen-bg" aria-hidden="true">
+      <img class="scene-kv scene-kv--match" src="assets/launcher/bg/kv_rivalry_gate.webp" alt="" draggable="false">
+      <div class="scene-shade scene-shade--page"></div>
+      <img class="scene-fx scene-fog" src="assets/launcher/fx/fx_fog.webp" alt="" draggable="false">
+      <div class="scene-vignette"></div>
+      <div class="scene-grain"></div>
+    </div>
+
+    <div class="match-wrap">
+      <p class="eyebrow">ENCOUNTER · NEXT CHAPTER</p>
+      <h2 class="match-title">对局场景尚未写入</h2>
+      <p id="matchSummary" class="match-summary"></p>
+
+      <div class="match-card">
+        <div class="match-statusline">
+          <span class="match-dot" aria-hidden="true"></span>
+          <span id="matchStatus">对局启动参数已提交，等待 2D 对局模块接入。</span>
+        </div>
+        <div id="matchFacts" class="match-facts">
+          <div><span>阵营</span><strong data-match-fact="sides">1 vs 4</strong></div>
+          <div><span>截稿</span><strong data-match-fact="duration">07:00</strong></div>
+          <div><span>胜利目标</span><strong data-match-fact="required">3 份</strong></div>
+          <div><span>档案</span><strong data-match-fact="archives">5 份</strong></div>
+        </div>
+        <div class="match-actions">
+          <button id="matchRulesBtn" class="btn-brass" type="button">查看竞技规则</button>
+          <button id="matchBackBtn" class="btn-ghost" type="button">返回模式选择</button>
+        </div>
+      </div>
+
+      <p class="match-devnote">启动器阶段已完成模式、设置与输入映射。下一阶段把 2D 对局模块接到 <code>GameBridge</code>，即可沿用同一启动入口。</p>
+    </div>
+  </section>
+
+  <!-- FAREWELL --------------------------------------------------------->
+  <section class="screen screen-farewell" data-screen="farewell" hidden aria-label="已保存退出">
+    <div class="screen-bg" aria-hidden="true">
+      <img class="scene-kv scene-kv--farewell" src="assets/launcher/bg/kv_manuscript_board.webp" alt="" draggable="false">
+      <div class="scene-shade scene-shade--page"></div>
+      <div class="scene-vignette"></div>
+      <div class="scene-grain"></div>
+    </div>
+
+    <div class="farewell-wrap">
+      <img class="farewell-ornament" src="assets/launcher/title/ornament_title_lamp.webp" alt="" draggable="false">
+      <p class="eyebrow">THE MANUSCRIPT IS SEALED</p>
+      <h2>手稿已封存</h2>
+      <p class="farewell-lead">设置已经保存到本机。<br>当前窗口停留在本页时，可以直接关闭浏览器标签页。</p>
+      <button id="farewellBack" class="btn-brass" type="button" data-nav="main">返回主菜单</button>
+      <p class="farewell-note">下一次进入山庄时，灰灯仍会为你亮起。</p>
+    </div>
+  </section>
+
+</div><!-- /#app -->
+
+<div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+<div id="modalRoot" class="modal-layer" hidden>
+  <div class="modal-backdrop" data-modal-dismiss aria-hidden="true"></div>
+  <div id="modalDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <button id="modalClose" class="modal-close" type="button" aria-label="关闭" data-modal-dismiss>×</button>
+    <p id="modalEyebrow" class="modal-eyebrow"></p>
+    <h2 id="modalTitle" class="modal-title"></h2>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalActions" class="modal-actions"></div>
+  </div>
+</div>
+
+<script src="js/core/utils.js"></script>
+<script src="js/data/content.js"></script>
+<script src="js/data/prologue.js"></script>
+<script src="js/data/chapter-one.js"></script>
+<script src="js/core/settings.js"></script>
+<script src="js/core/progress.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/router.js"></script>
+<script src="js/ui/toast.js"></script>
+<script src="js/ui/modal.js"></script>
+<script src="js/game/game-bridge.js"></script>
+<script src="js/game/chapter-one-world.js"></script>
+<script src="js/game/chapter-one-audio.js"></script>
+<script src="js/pages/main-menu.js"></script>
+<script src="js/pages/mode-select.js"></script>
+<script src="js/pages/chapter-one.js"></script>
+<script src="js/pages/prologue.js"></script>
+<script src="js/pages/chapters.js"></script>
+<script src="js/pages/intro.js"></script>
+<script src="js/pages/characters.js"></script>
+<script src="js/pages/settings.js"></script>
+<script src="js/pages/match-placeholder.js"></script>
+<script src="js/pages/exit.js"></script>
+<script src="js/tests/self-test.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Local test / screenshot outputs
+_smoke/
+_shots/
+_ch1_review/
+
+# Python build cache
+__pycache__/
+*.pyc
+
+# OS noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1594 @@
+/* ==================================================================
+   COMPACT DESKTOP / TABLET
+   ================================================================== */
+@media (max-width: 1200px) {
+  .dossier-layout {
+    grid-template-columns: minmax(12.5rem, 18rem) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .dossier-nav h2 {
+    font-size: 2.65rem;
+  }
+
+  .character-layout {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+    gap: 2.1rem;
+  }
+
+  .roster-item {
+    padding-right: .38rem;
+  }
+
+  .roster-name {
+    font-size: .75rem;
+  }
+
+  .char-nav {
+    padding: 0 .65rem;
+    font-size: .7rem;
+  }
+}
+
+@media (max-width: 1080px) and (min-width: 901px) {
+  .settings-save {
+    display: none;
+  }
+
+  .settings-back {
+    left: 50%;
+  }
+}
+
+/* Keep the two-column key grid readable when the ornate panel narrows. */
+@media (max-width: 1500px) and (min-width: 901px) {
+  .key-groups {
+    gap: .5rem .75rem;
+  }
+
+  .key-row {
+    gap: .45rem;
+    padding: .35rem .5rem .35rem .7rem;
+  }
+
+  .key-row-label {
+    font-size: .8rem;
+  }
+
+  .key-row-keys {
+    gap: .22rem;
+  }
+
+  .key-row .keycap {
+    min-width: 2.2rem;
+    padding: 0 .32rem;
+  }
+
+  .key-row .keycap--editable.is-capturing {
+    min-width: 7rem;
+  }
+}
+
+/* ==================================================================
+   MOBILE PORTRAIT
+   ================================================================== */
+@media (max-width: 900px) and (orientation: portrait) {
+  :root {
+    --base-font: 15px;
+    --page-pad-x: 1.25rem;
+  }
+
+  html, body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .app {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .screen {
+    position: relative;
+    inset: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+
+  .screen-bg {
+    position: fixed;
+  }
+
+  .scene-dust {
+    display: none;
+  }
+
+  .page-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: .9rem 1.25rem;
+    background: linear-gradient(180deg, rgba(5, 7, 10, .92) 0%, rgba(5, 7, 10, .55) 70%, transparent 100%);
+  }
+
+  .page-code,
+  .page-corner {
+    display: none;
+  }
+
+  .back-link {
+    font-size: .74rem;
+  }
+
+  .eyebrow {
+    font-size: .58rem;
+    letter-spacing: .2em;
+  }
+
+  .page-heading h2 {
+    font-size: 2.45rem;
+  }
+
+  /* Main */
+  .screen-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .main-content {
+    flex: 1 0 auto;
+    align-items: stretch;
+    justify-content: center;
+    height: auto;
+    min-height: 0;
+    padding: 2.5rem 1.25rem 1.6rem;
+  }
+
+  .brand {
+    padding-top: 1.2rem;
+  }
+
+  .brand-title {
+    font-size: 3.75rem;
+    margin-top: .7rem;
+  }
+
+  .brand-en {
+    font-size: .66rem;
+    letter-spacing: .4em;
+  }
+
+  .brand-tagline {
+    margin-top: .55rem;
+    font-size: .88rem;
+    letter-spacing: .06em;
+  }
+
+  .main-menu {
+    width: 100%;
+    max-width: 25rem;
+    margin: 1.7rem auto 0;
+    gap: .7rem;
+  }
+
+  .menu-item {
+    width: 100%;
+    height: 4.9rem;
+    padding: 0 2.1rem 0 2.9rem;
+  }
+
+  .menu-bg-hover,
+  .menu-bg-active {
+    top: -.75rem;
+    left: -.75rem;
+    width: calc(100% + 1.5rem);
+    height: calc(100% + 1.5rem);
+  }
+
+  .mi-index {
+    flex-basis: 1.65rem;
+    font-size: .62rem;
+  }
+
+  .mi-label {
+    font-size: 1.42rem;
+  }
+
+  .mi-en {
+    font-size: .5rem;
+    letter-spacing: .12em;
+  }
+
+  .sound-toggle {
+    top: .9rem;
+    right: 1rem;
+  }
+
+  .main-footer {
+    position: relative;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .55rem;
+    padding: .7rem 1.25rem 1.2rem;
+    background: rgba(5, 7, 10, .82);
+  }
+
+  .main-hints {
+    gap: .4rem .8rem;
+    font-size: .62rem;
+  }
+
+  .main-build {
+    display: none;
+  }
+
+  /* Modes */
+  .modes-wrap {
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    gap: .5rem;
+    padding: .7rem 1.25rem 2rem;
+  }
+
+  .page-heading--modes {
+    margin-bottom: .35rem;
+  }
+
+  .modes-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    background: none;
+    filter: none;
+  }
+
+  .modes-inner {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1rem;
+    width: 100%;
+    height: auto;
+  }
+
+  .mode-card {
+    width: 100%;
+    max-width: 28rem;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .mode-title {
+    font-size: 1.65rem;
+  }
+
+  .mode-desc {
+    font-size: .9rem;
+  }
+
+  .intro-tab {
+    min-height: 2.75rem;
+  }
+
+  .char-nav {
+    min-height: 2.8rem;
+  }
+
+  .plaque-btn {
+    position: static;
+    display: flex;
+    transform: none;
+    width: 100%;
+    max-width: 16rem;
+    margin: .2rem auto 0;
+  }
+
+  .plaque-btn::before,
+  .plaque-btn::after {
+    display: none;
+  }
+
+  .plaque-btn:hover,
+  .plaque-btn:focus-visible {
+    transform: translateY(-.1rem);
+  }
+
+  .plaque-btn:active {
+    transform: translateY(.03rem) scale(.985);
+  }
+
+  /* Intro */
+  .dossier-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: auto;
+    min-height: 0;
+    padding: .7rem 1.25rem 2rem;
+  }
+
+  .dossier-nav {
+    padding-top: .4rem;
+  }
+
+  .dossier-nav h2 {
+    font-size: 2.55rem;
+  }
+
+  .dossier-lead {
+    font-size: .84rem;
+  }
+
+  .intro-tabs {
+    flex-direction: row;
+    gap: .4rem;
+    margin-top: 1rem;
+    padding-bottom: .25rem;
+    overflow-x: auto;
+  }
+
+  .intro-tab {
+    flex: 0 0 auto;
+    width: auto;
+    gap: .5rem;
+    padding: .62rem .75rem;
+    border: 1px solid rgba(176, 141, 87, .2);
+  }
+
+  .intro-tab.is-active {
+    border-color: var(--brass-hi);
+  }
+
+  .tab-copy b {
+    font-size: 1rem;
+  }
+
+  .tab-copy small {
+    display: none;
+  }
+
+  .tab-no {
+    flex: 0 0 auto;
+    font-size: .64rem;
+  }
+
+  .dossier-aside-note {
+    display: none;
+  }
+
+  .sheet-head {
+    padding: .9rem 1rem .8rem;
+  }
+
+  .sheet-no {
+    font-size: 2rem;
+  }
+
+  .sheet-scroll {
+    overflow: visible;
+    padding: 1rem 1rem 1.2rem;
+  }
+
+  .world-quote {
+    padding-left: 2rem;
+  }
+
+  .world-quote p {
+    font-size: 1.02rem;
+    line-height: 1.85;
+  }
+
+  .chapter-card p,
+  .rule-card p {
+    font-size: .88rem;
+  }
+
+  .intro-key-label {
+    font-size: .88rem;
+  }
+
+  .chapter-grid,
+  .rule-grid,
+  .intro-key-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rule-hero {
+    align-items: flex-start;
+  }
+
+  .rule-facts {
+    justify-content: flex-start;
+  }
+
+  .rule-goal strong {
+    font-size: 2.7rem;
+  }
+
+  .touch-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .touch-badges {
+    justify-content: flex-start;
+    max-width: none;
+  }
+
+  /* Characters */
+  .character-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    height: auto;
+    padding: .6rem 1.25rem 1.4rem;
+  }
+
+  .poster-stage {
+    height: auto;
+  }
+
+  .poster-frame {
+    width: min(78vw, 21rem);
+    max-height: none;
+    margin: 0 auto;
+  }
+
+  .poster-ghost-no {
+    left: .2rem;
+    font-size: 10rem;
+  }
+
+  .poster-ornament {
+    display: none;
+  }
+
+  .character-copy {
+    align-self: stretch;
+    max-width: none;
+  }
+
+  #characterName {
+    font-size: 2.85rem;
+  }
+
+  .character-en {
+    font-size: .8rem;
+    letter-spacing: .22em;
+  }
+
+  .character-summary {
+    font-size: 1rem;
+  }
+
+  .character-footer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    padding: .8rem 1.25rem 1.5rem;
+    background: rgba(5, 7, 10, .9);
+  }
+
+  .character-roster {
+    order: 1;
+    justify-content: flex-start;
+    width: 100%;
+    padding: .2rem .1rem .45rem;
+    overflow-x: auto;
+  }
+
+  .character-nav-buttons {
+    order: 2;
+    justify-self: center;
+  }
+
+  .character-count {
+    display: none;
+  }
+
+  /* Settings */
+  .settings-wrap {
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    gap: .35rem;
+    padding: .7rem 1.25rem 2rem;
+  }
+
+  .settings-frame {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    background: none;
+    filter: none;
+  }
+
+  .settings-inner {
+    position: static;
+    display: block;
+    min-height: 0;
+  }
+
+  .settings-tabs {
+    position: static;
+    top: auto;
+    left: auto;
+    max-width: none;
+    transform: none;
+    justify-content: flex-start;
+    gap: .4rem;
+    margin: 0 0 .7rem;
+    padding: 0 0 .25rem;
+    overflow-x: auto;
+  }
+
+  .settings-tab {
+    flex: 0 0 auto;
+    height: 2.75rem;
+    padding: 0 .85rem;
+    line-height: 2.6rem;
+  }
+
+  .settings-scroll {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .setting-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: .55rem 1rem;
+    padding: .75rem .85rem;
+  }
+
+  .setting-copy h3 {
+    font-size: 1.04rem;
+  }
+
+  .setting-copy p {
+    font-size: .77rem;
+  }
+
+  .setting-row .range-wrap input[type="range"] {
+    height: 2.3rem;
+  }
+
+  .switch {
+    min-height: 2.7rem;
+  }
+
+  .key-row-label {
+    font-size: .92rem;
+  }
+
+  .key-row .keycap {
+    min-width: 3rem;
+    height: 2.85rem;
+    font-size: .88rem;
+  }
+
+  .keyboard-hint {
+    font-size: .76rem;
+  }
+
+  .panel-hint {
+    font-size: .78rem;
+  }
+
+  .keys-head p,
+  .settings-inline-actions--danger p {
+    font-size: .77rem;
+  }
+
+  .setting-row .segmented,
+  .setting-row .range-wrap,
+  .setting-row .readonly-value {
+    width: 100%;
+  }
+
+  .setting-row .segmented {
+    min-width: 0;
+  }
+
+  .setting-row .switch {
+    align-self: flex-start;
+  }
+
+  .keys-head {
+    flex-wrap: wrap;
+  }
+
+  .key-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-inline-actions--danger {
+    flex-wrap: wrap;
+  }
+
+  .settings-save {
+    position: static;
+    display: block;
+    max-width: none;
+    margin-top: .8rem;
+    text-align: center;
+  }
+
+  .settings-back {
+    position: static;
+    display: flex;
+    transform: none;
+    margin: .9rem auto 0;
+    width: 100%;
+    max-width: 16rem;
+  }
+
+  /* Match + farewell */
+  .match-wrap {
+    justify-content: flex-start;
+    height: auto;
+    min-height: 0;
+    padding: 4.8rem 1.25rem 2rem;
+  }
+
+  .match-title {
+    font-size: 2.5rem;
+  }
+
+  .match-summary {
+    font-size: .9rem;
+  }
+
+  .match-card {
+    width: 100%;
+    padding: 1.15rem 1.05rem 1.2rem;
+  }
+
+  .match-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+  }
+
+  .match-actions {
+    flex-direction: column;
+  }
+
+  .match-actions .btn-brass,
+  .match-actions .btn-ghost {
+    width: 100%;
+  }
+
+  .farewell-wrap {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    padding: 2rem 1.25rem 2.5rem;
+  }
+
+  .farewell-ornament {
+    width: min(86vw, 26rem);
+    margin-bottom: .9rem;
+  }
+
+  .farewell-wrap h2 {
+    font-size: 2.6rem;
+  }
+
+  /* Modal + toast */
+  .modal-layer {
+    padding: .8rem;
+  }
+
+  .modal-dialog {
+    width: 100%;
+    max-height: 92dvh;
+    padding: 1.7rem 1.3rem 1.4rem;
+  }
+
+  .modal-title {
+    font-size: 1.65rem;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-btn {
+    width: 100%;
+  }
+
+  .brief-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brief-list li {
+    align-items: flex-start;
+  }
+
+  .toast-root {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    align-items: stretch;
+  }
+
+  .toast {
+    max-width: none;
+  }
+
+  .boot-ornament {
+    width: min(88vw, 26rem);
+  }
+
+  .boot-title {
+    font-size: 1.9rem;
+  }
+}
+
+/* ==================================================================
+   MOBILE LANDSCAPE / SHORT WIDE
+   ================================================================== */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1000px) {
+  :root {
+    --base-font: 12px;
+    --page-pad-x: 1.25rem;
+  }
+
+  html, body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .app {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .screen {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .screen-bg {
+    position: fixed;
+  }
+
+  .page-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: .65rem 1.25rem;
+    background: linear-gradient(180deg, rgba(5, 7, 10, .92), transparent);
+  }
+
+  .page-code,
+  .page-corner {
+    display: none;
+  }
+
+  /* Main: brand and menu sit side by side. */
+  .screen-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-content {
+    flex: 1 0 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.7rem;
+    height: auto;
+    min-height: 0;
+    padding: 1rem 4.8rem 1rem 1.25rem;
+  }
+
+  .brand {
+    flex: 0 1 44%;
+    min-width: 0;
+  }
+
+  .brand-kicker {
+    font-size: .52rem;
+    letter-spacing: .14em;
+  }
+
+  .brand-title {
+    margin-top: .45rem;
+    font-size: 3.35rem;
+  }
+
+  .brand-sub {
+    margin-top: .6rem;
+  }
+
+  .brand-en {
+    font-size: .6rem;
+    letter-spacing: .28em;
+  }
+
+  .brand-tagline {
+    margin-top: .3rem;
+    font-size: .76rem;
+    letter-spacing: .02em;
+    line-height: 1.5;
+  }
+
+  .main-menu {
+    flex: 1 1 54%;
+    width: auto;
+    max-width: none;
+    margin-top: 0;
+    gap: .3rem;
+  }
+
+  .menu-item {
+    width: 100%;
+    height: 3.65rem;
+    padding: 0 1.7rem 0 2.5rem;
+  }
+
+  .menu-bg-hover,
+  .menu-bg-active {
+    top: -.75rem;
+    left: -.75rem;
+    width: calc(100% + 1.5rem);
+    height: calc(100% + 1.5rem);
+  }
+
+  .mi-index {
+    flex-basis: 1.45rem;
+    font-size: .58rem;
+  }
+
+  .mi-label {
+    font-size: 1.26rem;
+  }
+
+  .mi-en {
+    display: none;
+  }
+
+  .sound-toggle {
+    top: .55rem;
+    right: 1rem;
+  }
+
+  .main-footer {
+    display: none;
+  }
+
+  /* Modes */
+  .modes-wrap {
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    gap: .25rem;
+    padding: .35rem 1.25rem 1.5rem;
+  }
+
+  .page-heading h2 {
+    font-size: 2.25rem;
+  }
+
+  .modes-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    background: none;
+    filter: none;
+  }
+
+  .modes-inner {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+    width: 100%;
+    height: auto;
+  }
+
+  .mode-card {
+    height: 22rem;
+  }
+
+  .mode-title {
+    font-size: 1.45rem;
+  }
+
+  .mode-desc {
+    font-size: .75rem;
+  }
+
+  .plaque-btn {
+    position: static;
+    display: flex;
+    transform: none;
+    margin: .6rem auto 0;
+  }
+
+  .plaque-btn::before,
+  .plaque-btn::after {
+    display: none;
+  }
+
+  /* Intro */
+  .dossier-layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 1.2rem;
+    height: auto;
+    min-height: 0;
+    padding: .5rem 1.25rem 1.5rem;
+  }
+
+  .dossier-nav {
+    padding-top: .5rem;
+  }
+
+  .dossier-nav h2 {
+    font-size: 2.3rem;
+  }
+
+  .dossier-lead,
+  .dossier-aside-note {
+    display: none;
+  }
+
+  .intro-tabs {
+    margin-top: .8rem;
+  }
+
+  .intro-tab {
+    padding: .55rem .5rem;
+  }
+
+  .tab-copy b {
+    font-size: 1rem;
+  }
+
+  .dossier-sheet {
+    min-height: 0;
+  }
+
+  .sheet-scroll {
+    overflow: visible;
+    padding: 1rem 1.1rem 1.2rem;
+  }
+
+  .chapter-grid,
+  .rule-grid,
+  .intro-key-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Characters */
+  .character-layout {
+    grid-template-columns: minmax(0, .66fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: 1.2rem;
+    height: auto;
+    min-height: 0;
+    padding: .5rem 1.25rem 1rem;
+  }
+
+  .poster-stage {
+    height: auto;
+  }
+
+  .poster-frame {
+    width: min(100%, 15rem);
+    max-height: none;
+  }
+
+  .poster-ghost-no,
+  .poster-ornament {
+    display: none;
+  }
+
+  #characterName {
+    font-size: 2.55rem;
+  }
+
+  .character-summary {
+    margin-top: .6rem;
+    font-size: .92rem;
+  }
+
+  .character-section {
+    margin-top: .65rem;
+    padding-top: .55rem;
+  }
+
+  .character-section h3 {
+    font-size: 1rem;
+  }
+
+  .character-section p {
+    font-size: .78rem;
+    line-height: 1.75;
+  }
+
+  .character-note {
+    display: none;
+  }
+
+  .character-footer {
+    position: relative;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .5rem;
+    padding: .6rem 1.25rem .9rem;
+  }
+
+  .char-nav {
+    height: 2rem;
+    padding: 0 .6rem;
+    font-size: .66rem;
+  }
+
+  .character-roster {
+    justify-content: flex-start;
+    gap: .25rem;
+    overflow-x: auto;
+  }
+
+  .roster-item {
+    flex: 0 0 auto;
+    height: 3.4rem;
+    padding: .2rem .35rem .2rem .2rem;
+  }
+
+  .roster-thumb {
+    width: 1.9rem;
+    height: 2.62rem;
+  }
+
+  .roster-name {
+    font-size: .72rem;
+  }
+
+  .roster-no {
+    display: none;
+  }
+
+  .character-count {
+    display: none;
+  }
+
+  /* Settings */
+  .settings-wrap {
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    gap: .25rem;
+    padding: .35rem 1.25rem 1.5rem;
+  }
+
+  .settings-frame {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    background: none;
+    filter: none;
+  }
+
+  .settings-inner {
+    position: static;
+    min-height: 0;
+  }
+
+  .settings-tabs {
+    position: static;
+    top: auto;
+    left: auto;
+    max-width: none;
+    transform: none;
+    justify-content: flex-start;
+    margin: 0 0 .55rem;
+    padding: 0 0 .2rem;
+    overflow-x: auto;
+  }
+
+  .settings-tab {
+    flex: 0 0 auto;
+  }
+
+  .settings-scroll {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .settings-save {
+    position: static;
+    max-width: none;
+    margin: .7rem 0 0;
+    text-align: center;
+  }
+
+  .settings-back {
+    position: static;
+    display: flex;
+    transform: none;
+    margin: .7rem auto 0;
+  }
+
+  .setting-row {
+    min-height: 3.5rem;
+  }
+
+  .key-row {
+    min-height: 3rem;
+  }
+
+  .key-groups {
+    gap: .45rem .7rem;
+  }
+
+  /* Match + farewell */
+  .match-wrap {
+    justify-content: flex-start;
+    height: auto;
+    min-height: 0;
+    padding: .8rem 1.25rem 1.5rem;
+  }
+
+  .match-title {
+    font-size: 2.4rem;
+  }
+
+  .match-summary {
+    margin-top: .5rem;
+    font-size: .86rem;
+  }
+
+  .match-card {
+    margin-top: .9rem;
+    padding: 1rem 1.2rem;
+  }
+
+  .match-facts {
+    padding: .7rem 0;
+  }
+
+  .match-facts strong {
+    font-size: 1.2rem;
+  }
+
+  .match-devnote {
+    display: none;
+  }
+
+  .farewell-wrap {
+    padding: 1rem 1.25rem;
+  }
+
+  .farewell-ornament {
+    width: min(60vw, 22rem);
+    margin-bottom: .5rem;
+  }
+
+  .farewell-wrap h2 {
+    font-size: 2.4rem;
+  }
+
+  .farewell-lead {
+    font-size: .86rem;
+    line-height: 1.8;
+  }
+
+  .farewell-note {
+    display: none;
+  }
+
+  .modal-dialog {
+    max-height: 92dvh;
+    padding: 1.35rem 1.5rem 1.25rem;
+  }
+
+  .modal-title {
+    font-size: 1.55rem;
+  }
+
+  .modal-actions {
+    margin-top: 1rem;
+  }
+}
+
+/* ==================================================================
+   STORY CHAPTER SELECT · MOBILE PORTRAIT
+   ================================================================== */
+@media (max-width: 900px) and (orientation: portrait) {
+  .screen-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 3.7rem 1.25rem 2rem;
+    overflow-y: visible;
+    background: #05070a;
+  }
+
+  .chapter-backdrop {
+    display: none;
+  }
+
+  .chapter-back {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    z-index: 40;
+    font-size: .72rem;
+  }
+
+  .chapter-title-block {
+    position: static;
+    order: 1;
+    max-width: none;
+    padding: 0 .05rem;
+  }
+
+  .chapter-title-block .eyebrow {
+    margin-bottom: .25rem;
+    font-size: .56rem;
+    letter-spacing: .13em;
+  }
+
+  .chapter-title-block h2 {
+    font-size: 2.9rem;
+  }
+
+  .chapter-title-rule {
+    width: 3.2rem;
+    margin-top: .4rem;
+  }
+
+  .chapter-subtitle {
+    margin-top: .55rem;
+    font-size: .88rem;
+    line-height: 1.75;
+  }
+
+  .chapter-stage {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: 2;
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(176, 141, 87, .35);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, .45);
+    transform: none;
+  }
+
+  .chapter-map-shade {
+    background: linear-gradient(180deg, rgba(5, 7, 10, .12) 0%, transparent 28%, rgba(5, 7, 10, .28) 100%);
+  }
+
+  .chapter-grain {
+    opacity: .05;
+  }
+
+  .chapter-node {
+    width: clamp(2rem, 5.2vw, 2.75rem);
+    height: clamp(2rem, 5.2vw, 2.75rem);
+    font-size: .78rem;
+  }
+
+  .chapter-node::after {
+    content: "";
+    position: absolute;
+    inset: -.35rem;
+    border-radius: 50%;
+  }
+
+  .chapter-node-badge {
+    right: -.2rem;
+    bottom: -.2rem;
+    width: clamp(.82rem, 2.1vw, 1.05rem);
+    height: clamp(.82rem, 2.1vw, 1.05rem);
+    font-size: .55rem;
+  }
+
+  .chapter-node-badge svg {
+    width: .46rem;
+    height: .46rem;
+  }
+
+  .chapter-card {
+    position: static;
+    order: 3;
+    width: 100%;
+    padding: 1rem 1rem .95rem;
+    backdrop-filter: none;
+  }
+
+  .chapter-card::before {
+    left: 1rem;
+    width: 2.5rem;
+  }
+
+  .chapter-eyebrow {
+    margin-bottom: .35rem;
+    font-size: .55rem;
+  }
+
+  .chapter-name {
+    font-size: 1.65rem;
+  }
+
+  .chapter-desc {
+    font-size: .86rem;
+  }
+
+  .chapter-enter {
+    height: 2.75rem;
+    padding: 0 1.1rem;
+  }
+
+  .chapter-hints {
+    position: static;
+    order: 4;
+    margin-top: .05rem;
+    padding: 0 .05rem;
+    font-size: .68rem;
+  }
+
+  .chapter-meta {
+    display: none;
+  }
+}
+
+/* ==================================================================
+   STORY CHAPTER SELECT · SHORT LANDSCAPE
+   ================================================================== */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1000px) {
+  .screen-chapters {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .chapter-title-block {
+    top: 2.45rem;
+    left: 1.25rem;
+    max-width: 23rem;
+  }
+
+  .chapter-title-block .eyebrow {
+    margin-bottom: .2rem;
+    font-size: .5rem;
+  }
+
+  .chapter-title-block h2 {
+    font-size: 2.9rem;
+  }
+
+  .chapter-title-rule {
+    width: 3rem;
+    margin-top: .3rem;
+  }
+
+  .chapter-subtitle {
+    display: none;
+  }
+
+  .chapter-back {
+    top: .65rem;
+    right: 1rem;
+    font-size: .66rem;
+  }
+
+  .chapter-card {
+    left: 1.25rem;
+    bottom: 2.1rem;
+    width: 23rem;
+    max-width: none;
+    padding: .75rem .9rem .7rem;
+  }
+
+  .chapter-card::before {
+    left: .85rem;
+    width: 2rem;
+  }
+
+  .chapter-eyebrow {
+    margin-bottom: .25rem;
+    font-size: .5rem;
+  }
+
+  .chapter-name {
+    margin-bottom: .1rem;
+    font-size: 1.45rem;
+  }
+
+  .chapter-desc {
+    margin-bottom: .45rem;
+    font-size: .73rem;
+    line-height: 1.55;
+  }
+
+  .chapter-enter {
+    height: 2.15rem;
+    padding: 0 .8rem;
+    font-size: .68rem;
+  }
+
+  .chapter-hints,
+  .chapter-meta {
+    display: none;
+  }
+
+  .chapter-node {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: .86rem;
+  }
+
+  .chapter-node-badge {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+}
+
+/* ==================================================================
+   QUALITY TIERS
+   ================================================================== */
+html[data-quality="medium"] .scene-fog {
+  opacity: .08;
+  animation: none;
+}
+
+html[data-quality="medium"] .scene-dust {
+  opacity: .05;
+  animation: none;
+}
+
+html[data-quality="medium"] .scene-kv {
+  animation-duration: 70s;
+}
+
+html[data-quality="medium"] .modal-backdrop {
+  backdrop-filter: blur(2px);
+}
+
+html[data-quality="low"] .scene-fog,
+html[data-quality="low"] .scene-dust,
+html[data-quality="low"] .boot-grain,
+html[data-quality="low"] .boot-progress i {
+  display: none;
+}
+
+html[data-quality="low"] .scene-kv {
+  animation: none;
+  transform: none;
+  filter: brightness(.88) saturate(.8);
+}
+
+html[data-quality="low"] .scene-kv--modes,
+html[data-quality="low"] .scene-kv--intro,
+html[data-quality="low"] .scene-kv--settings,
+html[data-quality="low"] .scene-kv--characters,
+html[data-quality="low"] .scene-kv--match,
+html[data-quality="low"] .scene-kv--farewell {
+  filter: brightness(.34) saturate(.7);
+}
+
+html[data-quality="low"] *,
+html[data-quality="low"] *::before,
+html[data-quality="low"] *::after {
+  backdrop-filter: none !important;
+}
+
+html[data-quality="low"] .scene-grain {
+  opacity: .05;
+}
+
+html[data-quality="low"] .poster-stage:hover .poster-frame img {
+  transform: none;
+}
+
+/* ==================================================================
+   REDUCED MOTION
+   ================================================================== */
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-reduced-motion="true"] .scene-kv,
+html[data-reduced-motion="true"] .scene-fog,
+html[data-reduced-motion="true"] .scene-dust,
+html[data-reduced-motion="true"] .brand-title,
+html[data-reduced-motion="true"] .boot-ornament,
+html[data-reduced-motion="true"] .boot-grain,
+html[data-reduced-motion="true"] .boot-progress i,
+html[data-reduced-motion="true"] .match-dot,
+html[data-reduced-motion="true"] .keycap--editable.is-capturing {
+  animation: none !important;
+}
+
+html[data-reduced-motion="true"] .scene-kv {
+  transform: none !important;
+}
+
+html[data-reduced-motion="true"] .boot-progress i {
+  transform: scaleX(1) !important;
+}
+
+html[data-reduced-motion="true"] .brand-title {
+  filter: drop-shadow(0 .5rem .85rem rgba(0, 0, 0, .82)) drop-shadow(0 0 1.8rem rgba(206, 160, 82, .28));
+}
+
+html[data-reduced-motion="true"] .screen.is-entering > .main-content,
+html[data-reduced-motion="true"] .screen.is-entering > .modes-wrap,
+html[data-reduced-motion="true"] .screen.is-entering > .dossier-layout,
+html[data-reduced-motion="true"] .screen.is-entering > .settings-wrap,
+html[data-reduced-motion="true"] .screen.is-entering > .character-layout,
+html[data-reduced-motion="true"] .screen.is-entering > .match-wrap,
+html[data-reduced-motion="true"] .screen.is-entering > .farewell-wrap,
+html[data-reduced-motion="true"] .poster-frame.is-swapping,
+html[data-reduced-motion="true"] .character-copy.is-swapping,
+html[data-reduced-motion="true"] .intro-panel,
+html[data-reduced-motion="true"] .settings-pane {
+  animation: none !important;
+}
+
+html[data-reduced-motion="true"] .menu-item,
+html[data-reduced-motion="true"] .mode-card,
+html[data-reduced-motion="true"] .mode-art,
+html[data-reduced-motion="true"] .poster-frame img,
+html[data-reduced-motion="true"] .btn-brass,
+html[data-reduced-motion="true"] .btn-ghost {
+  transition-duration: .01s !important;
+}
+
+html[data-reduced-motion="true"] .mode-card.is-active,
+html[data-reduced-motion="true"] .mode-card.is-active .mode-art,
+html[data-reduced-motion="true"] .poster-stage:hover .poster-frame img {
+  transform: none !important;
+}
+
+html[data-reduced-motion="true"] .boot-screen {
+  transition-duration: .15s;
+}
