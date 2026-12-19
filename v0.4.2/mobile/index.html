@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#05070a">
+<title>灰灯山庄 · 临时手玩模式</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #05070a; overflow: hidden; overscroll-behavior: none;
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  #fit { position: fixed; left: 0; top: 0; width: 100%; height: 100%; background: #05070a; overflow: hidden; }
+  #game { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; display: block; background: #05070a; }
+
+  #veil {
+    position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+    padding: 24px; box-sizing: border-box; text-align: center; color: #e8d7ab;
+    font-family: Georgia, "Songti SC", "Noto Serif SC", "SimSun", serif;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(38, 30, 16, .55), transparent 55%),
+      radial-gradient(circle at 50% 50%, #0c1218 0%, #05070a 72%);
+  }
+  #veil.is-gone { display: none; }
+  .eyebrow { font-size: 11px; letter-spacing: .28em; color: rgba(226, 196, 122, .62); margin: 0 0 14px; }
+  #veil h1 { font-size: clamp(28px, 8vw, 44px); letter-spacing: .12em; margin: 0 0 14px; color: #f0e2bd; text-shadow: 0 3px 24px rgba(0,0,0,.7); }
+  #veil p.lead { font-size: 14px; line-height: 1.8; color: rgba(236, 224, 196, .82); margin: 0 0 22px; }
+  #enter {
+    display: inline-block; min-width: 200px; padding: 14px 30px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(236, 208, 146, .8); background: linear-gradient(180deg, rgba(104, 78, 38, .85), rgba(52, 38, 18, .9));
+    color: #f6ead0; font: inherit; font-size: 17px; letter-spacing: .12em;
+    box-shadow: 0 6px 26px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
+    touch-action: manipulation;
+  }
+  #enter:active { transform: scale(.97); }
+  .hint { font-size: 12px; line-height: 1.7; color: rgba(210, 196, 160, .52); margin: 18px 0 0; }
+  .hint a { color: rgba(230, 206, 150, .78); text-decoration: underline; text-underline-offset: 3px; }
+  .badge { display: inline-block; margin: 0 0 16px; padding: 3px 10px; border: 1px solid rgba(226,196,122,.35); border-radius: 999px; font-size: 11px; letter-spacing: .16em; color: rgba(226,196,122,.75); }
+  #veilMsg { min-height: 18px; font-size: 12px; color: #e0b060; margin: 10px 0 0; word-break: break-word; }
+</style>
+</head>
+<body>
+  <div id="fit">
+    <iframe id="game" title="灰灯山庄 · 临时手玩模式" src="../index.html?skipBoot=1" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+
+  <div id="veil">
+    <div>
+      <span class="badge">TEMPORARY MOBILE ADAPTER · v1.0</span>
+      <p class="eyebrow">GREY LAMP MANOR</p>
+      <h1>临时手玩模式</h1>
+      <p class="lead">进入后按手机可见区域铺满，底部出现方向键与「交互 / 牵制」键。<br>竖屏、横屏都能玩，建议横屏。</p>
+      <button id="enter" type="button">进入手玩模式</button>
+      <p class="hint">仅临时适配，不改动正式版文件。进入后进入第一章探索即可看到虚拟按键。<br>想用原生界面：<a href="../index.html?skipBoot=1">直接打开正式版</a></p>
+      <p id="veilMsg"></p>
+    </div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+  var fit = document.getElementById('fit');
+  var frame = document.getElementById('game');
+  var veil = document.getElementById('veil');
+  var enterBtn = document.getElementById('enter');
+  var msg = document.getElementById('veilMsg');
+  var PLUGIN_SRC = 'mobile/mobile-plugin.js?v=1';
+  var injected = false;
+
+  function sizeStage() {
+    var vv = window.visualViewport;
+    var w = Math.round((vv && vv.width) ? vv.width : window.innerWidth);
+    var h = Math.round((vv && vv.height) ? vv.height : window.innerHeight);
+    if (!w || !h) return;
+    fit.style.left = Math.round(vv && vv.offsetLeft ? vv.offsetLeft : 0) + 'px';
+    fit.style.top = Math.round(vv && vv.offsetTop ? vv.offsetTop : 0) + 'px';
+    fit.style.width = w + 'px';
+    fit.style.height = h + 'px';
+  }
+
+  function injectPlugin() {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc) { msg.textContent = '无法访问游戏页面（跨域）。请通过 GitHub Pages 链接打开。'; return; }
+      if (doc.getElementById('glm-injected-flag')) { return; }
+      var flag = doc.createElement('meta');
+      flag.id = 'glm-injected-flag';
+      doc.head.appendChild(flag);
+      var s = doc.createElement('script');
+      s.id = 'glm-plugin-script';
+      s.src = PLUGIN_SRC;
+      s.onerror = function () { msg.textContent = '插件脚本加载失败，请刷新重试。'; };
+      (doc.body || doc.head).appendChild(s);
+      injected = true;
+    } catch (e) {
+      msg.textContent = '插件注入失败：' + (e && e.message ? e.message : e);
+    }
+  }
+
+  frame.addEventListener('load', function () {
+    injected = false;
+    msg.textContent = '';
+    injectPlugin();
+    // 某些内核在 load 后异步完成解析，稍后再补一次
+    window.setTimeout(injectPlugin, 600);
+  });
+
+  function enterPlay() {
+    veil.classList.add('is-gone');
+    sizeStage();
+    try {
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        var p = req.call(el);
+        if (p && p.catch) p.catch(function () {});
+      }
+    } catch (e) {}
+    window.setTimeout(sizeStage, 120);
+    window.setTimeout(sizeStage, 420);
+    // 尽量让页面进入横屏全屏
+    try {
+      if (screen.orientation && screen.orientation.lock) {
+        var lp = screen.orientation.lock('landscape');
+        if (lp && lp.catch) lp.catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  enterBtn.addEventListener('click', enterPlay);
+  window.addEventListener('resize', sizeStage);
+  window.addEventListener('orientationchange', function () {
+    window.setTimeout(sizeStage, 100);
+    window.setTimeout(sizeStage, 400);
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', sizeStage);
+    window.visualViewport.addEventListener('scroll', sizeStage);
+  }
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  document.addEventListener('dblclick', function (e) { e.preventDefault(); });
+  sizeStage();
+})();
+</script>
+</body>
+</html>
