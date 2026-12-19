@@ -85,8 +85,11 @@
   function injectPlugin() {
     try {
       var doc = frame.contentDocument;
-      if (!doc) { msg.textContent = '无法访问游戏页面（跨域）。请通过 GitHub Pages 链接打开。'; return; }
-      if (doc.getElementById('glm-injected-flag')) { return; }
+      if (!doc) { msg.textContent = '无法访问游戏页面（跨域）。请通过 GitHub Pages 链接打开。'; return true; }
+      // 只注入真正的游戏文档，跳过 about:blank / 其他页面
+      if (!doc.URL || doc.URL.indexOf('index.html') === -1) return false;
+      if (doc.getElementById('glm-injected-flag')) return true;
+      if (!doc.head) return false;
       var flag = doc.createElement('meta');
       flag.id = 'glm-injected-flag';
       doc.head.appendChild(flag);
@@ -96,8 +99,10 @@
       s.onerror = function () { msg.textContent = '插件脚本加载失败，请刷新重试。'; };
       (doc.body || doc.head).appendChild(s);
       injected = true;
+      return true;
     } catch (e) {
       msg.textContent = '插件注入失败：' + (e && e.message ? e.message : e);
+      return true;
     }
   }
 
@@ -108,6 +113,11 @@
     // 某些内核在 load 后异步完成解析，稍后再补一次
     window.setTimeout(injectPlugin, 600);
   });
+
+  // 尽早注入：不等 iframe 的 load（图片/字体加载完才触发），DOM 可用就注入
+  var injectPoll = window.setInterval(function () {
+    if (injectPlugin()) window.clearInterval(injectPoll);
+  }, 100);
 
   function enterPlay() {
     veil.classList.add('is-gone');
