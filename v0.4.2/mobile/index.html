@@ -45,17 +45,17 @@
 </head>
 <body>
   <div id="fit">
-    <iframe id="game" title="灰灯山庄 · 临时手玩模式" src="../index.html?skipBoot=1" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <iframe id="game" title="灰灯山庄 · 临时手玩模式" src="play.html?v=2" allow="autoplay; fullscreen" allowfullscreen></iframe>
   </div>
 
   <div id="veil">
     <div>
-      <span class="badge">TEMPORARY MOBILE ADAPTER · v1.0</span>
+      <span class="badge">TEMPORARY MOBILE ADAPTER · v2</span>
       <p class="eyebrow">GREY LAMP MANOR</p>
       <h1>临时手玩模式</h1>
       <p class="lead">进入后按手机可见区域铺满，底部出现方向键与「交互 / 牵制」键。<br>竖屏、横屏都能玩，建议横屏。</p>
       <button id="enter" type="button">进入手玩模式</button>
-      <p class="hint">仅临时适配，不改动正式版文件。进入后进入第一章探索即可看到虚拟按键。<br>想用原生界面：<a href="../index.html?skipBoot=1">直接打开正式版</a></p>
+      <p class="hint">单文件版已经内联全部脚本，不再依赖 20 多个脚本请求。<br>仅临时适配，不改动正式版文件。</p>
       <p id="veilMsg"></p>
     </div>
   </div>
@@ -68,8 +68,6 @@
   var veil = document.getElementById('veil');
   var enterBtn = document.getElementById('enter');
   var msg = document.getElementById('veilMsg');
-  var PLUGIN_SRC = 'mobile/mobile-plugin.js?v=1';
-  var injected = false;
 
   function sizeStage() {
     var vv = window.visualViewport;
@@ -82,42 +80,9 @@
     fit.style.height = h + 'px';
   }
 
-  function injectPlugin() {
-    try {
-      var doc = frame.contentDocument;
-      if (!doc) { msg.textContent = '无法访问游戏页面（跨域）。请通过 GitHub Pages 链接打开。'; return true; }
-      // 只注入真正的游戏文档，跳过 about:blank / 其他页面
-      if (!doc.URL || doc.URL.indexOf('index.html') === -1) return false;
-      if (doc.getElementById('glm-injected-flag')) return true;
-      if (!doc.head) return false;
-      var flag = doc.createElement('meta');
-      flag.id = 'glm-injected-flag';
-      doc.head.appendChild(flag);
-      var s = doc.createElement('script');
-      s.id = 'glm-plugin-script';
-      s.src = PLUGIN_SRC;
-      s.onerror = function () { msg.textContent = '插件脚本加载失败，请刷新重试。'; };
-      (doc.body || doc.head).appendChild(s);
-      injected = true;
-      return true;
-    } catch (e) {
-      msg.textContent = '插件注入失败：' + (e && e.message ? e.message : e);
-      return true;
-    }
-  }
-
   frame.addEventListener('load', function () {
-    injected = false;
     msg.textContent = '';
-    injectPlugin();
-    // 某些内核在 load 后异步完成解析，稍后再补一次
-    window.setTimeout(injectPlugin, 600);
   });
-
-  // 尽早注入：不等 iframe 的 load（图片/字体加载完才触发），DOM 可用就注入
-  var injectPoll = window.setInterval(function () {
-    if (injectPlugin()) window.clearInterval(injectPoll);
-  }, 100);
 
   function enterPlay() {
     veil.classList.add('is-gone');
@@ -132,7 +97,6 @@
     } catch (e) {}
     window.setTimeout(sizeStage, 120);
     window.setTimeout(sizeStage, 420);
-    // 尽量让页面进入横屏全屏
     try {
       if (screen.orientation && screen.orientation.lock) {
         var lp = screen.orientation.lock('landscape');
